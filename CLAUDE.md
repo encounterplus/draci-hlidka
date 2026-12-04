@@ -25,5 +25,5 @@ Design decisions for the Dračí Hlídka system (`draci-hlidka`). General system
 
 ## Views
 
-- Look: dark brown ink (`#3A2203`) on parchment, gold rules, Crimson Text. Entity names and the labels of label/value lists (`dl.properties`, boxed between red rules; `dl.stats`) are ink, like the native views. Dragon red (`#9C2B1B`) is for section and rule page headings, attribute captions and roll pills. Monster and character stat blocks list stats in the bestiary's order.
+- Look: dark brown ink (`#3A2203`) on parchment, gold rules, Crimson Text. All headings, entity names and list labels (`dl.properties`, `dl.stats`) are ink, like the native views. The primary color is a darker gold (`--dark-gold-color`, `#97701F`) for the rules under h2 and h4, the box rules, attribute captions and roll pills; the plain gold (`--decor-color`) is for thin decorative rules. Monster and character stat blocks list stats in the bestiary's order.
 - Not shipped yet: change schemas freely, and tell the user which existing data to fix by hand.

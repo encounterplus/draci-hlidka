@@ -7,24 +7,27 @@
     <p class="subtitle">{{'Entity.Race'|l}}</p>
   </hgroup>
 
-  <dl class="properties">
-    {% if data.size %}<div><dt>{{'Common.Size'|l}}</dt><dd>{{data.size}} ({{data.size|map: 'Size'}})</dd></div>{% endif %}
-    {% if data.height.min or data.height.max %}<div><dt>{{'Common.Height'|l}}</dt><dd>{{data.height.min}}–{{data.height.max}} m</dd></div>{% endif %}
-    {% if data.weight.min or data.weight.max %}<div><dt>{{'Common.Weight'|l}}</dt><dd>{{data.weight.min}}–{{data.weight.max}} kg</dd></div>{% endif %}
-    {% if data.speed %}<div><dt>{{'Common.Speed'|l}}</dt><dd>{{data.speed}} + {{'AttributeAbr.Dexterity'|l}}</dd></div>{% endif %}
-    {% if data.ability.name %}<div><dt>{{'Race.Ability'|l}}</dt><dd>{{data.ability.name}}</dd></div>{% endif %}
-  </dl>
+  {# one box: build, speed and the racial ability, then the base attributes at the end (the value
+     each starts at before the roll, so no modifiers or rolls) #}
+  <div class="stats-grid">
+    <dl class="stats">
+      {% if data.size %}<div><dt>{{'Common.Size'|l}}</dt><dd>{{data.size}} ({{data.size|map: 'Size'}})</dd></div>{% endif %}
+      {% if data.height.min or data.height.max %}<div><dt>{{'Common.Height'|l}}</dt><dd>{{data.height.min}}–{{data.height.max}} m</dd></div>{% endif %}
+      {% if data.weight.min or data.weight.max %}<div><dt>{{'Common.Weight'|l}}</dt><dd>{{data.weight.min}}–{{data.weight.max}} kg</dd></div>{% endif %}
+      {% if data.speed %}<div><dt>{{'Common.Speed'|l}}</dt><dd>{{data.speed}} + {{'AttributeAbr.Dexterity'|l}}</dd></div>{% endif %}
+      {% if data.ability.name %}<div><dt>{{'Race.Ability'|l}}</dt><dd>{{data.ability.name}}</dd></div>{% endif %}
+    </dl>
 
-  {% if data.attributes %}
-  <h4>{{'Race.BaseAttributes'|l}}</h4>
-  <div class="attributes base">
-    <div><span class="caption">{{'AttributeAbr.Strength'|l}}</span><span class="value">{{data.attributes.strength|default: '–'}}</span></div>
-    <div><span class="caption">{{'AttributeAbr.Dexterity'|l}}</span><span class="value">{{data.attributes.dexterity|default: '–'}}</span></div>
-    <div><span class="caption">{{'AttributeAbr.Constitution'|l}}</span><span class="value">{{data.attributes.constitution|default: '–'}}</span></div>
-    <div><span class="caption">{{'AttributeAbr.Intelligence'|l}}</span><span class="value">{{data.attributes.intelligence|default: '–'}}</span></div>
-    <div><span class="caption">{{'AttributeAbr.Charisma'|l}}</span><span class="value">{{data.attributes.charisma|default: '–'}}</span></div>
+    {% if data.attributes %}
+    <div class="attributes">
+      <div><span class="caption">{{'AttributeAbr.Strength'|l}}</span><span class="value">{{data.attributes.strength|default: '–'}}</span></div>
+      <div><span class="caption">{{'AttributeAbr.Dexterity'|l}}</span><span class="value">{{data.attributes.dexterity|default: '–'}}</span></div>
+      <div><span class="caption">{{'AttributeAbr.Constitution'|l}}</span><span class="value">{{data.attributes.constitution|default: '–'}}</span></div>
+      <div><span class="caption">{{'AttributeAbr.Intelligence'|l}}</span><span class="value">{{data.attributes.intelligence|default: '–'}}</span></div>
+      <div><span class="caption">{{'AttributeAbr.Charisma'|l}}</span><span class="value">{{data.attributes.charisma|default: '–'}}</span></div>
+    </div>
+    {% endif %}
   </div>
-  {% endif %}
 
   {% if descr %}{{descr|md}}{% endif %}
 

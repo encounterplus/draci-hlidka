@@ -42,7 +42,7 @@
   line-height: 1.2;
   overscroll-behavior-x: none;
 
-  /* the handbooks: dark brown ink on parchment, headings and rules in dragon red */
+  /* the handbooks: dark brown ink on parchment, gold rules; headings in ink */
   --ink-color: #3A2203;
   --paper-color: #F3EAD0;
   --parchment-color: #E6D7AE;
@@ -93,10 +93,11 @@
 main {
   --primary-bg-color: color-mix(in srgb, var(--primary-color) var(--tint-amount), var(--tint-base-color));
 
-  --pico-h1-color: var(--primary-color);
-  --pico-h2-color: var(--primary-color);
-  --pico-h3-color: var(--primary-color);
-  --pico-h4-color: var(--primary-color);
+  /* every heading in ink; the primary color is only in the rule under h2 and h4 */
+  --pico-h1-color: var(--ink-color);
+  --pico-h2-color: var(--ink-color);
+  --pico-h3-color: var(--ink-color);
+  --pico-h4-color: var(--ink-color);
   --pico-h5-color: var(--ink-color);
   --pico-h6-color: var(--ink-color);
 
@@ -171,10 +172,9 @@ main :is(h1, h2, h3, h4, h5, h6):not(hgroup *) {
   margin-bottom: 0.25rem;
 }
 
-/* entity name, in ink like the native views and the bestiary; rule page headings stay red */
+/* entity name */
 h1.title {
   --pico-font-size: 1.4rem;
-  --pico-h1-color: var(--ink-color);
 }
 
 /* a Latin spell name or a skill's attributes after the title, in lowercase italic */
@@ -296,7 +296,8 @@ dl.properties,
   /* box-shadow: 0 1px 4px color-mix(in srgb, var(--ink-color) 18%, transparent); */
 }
 
-dl.properties:empty {
+/* no rows (every field empty): the template still leaves whitespace, so :empty wouldn't match */
+dl.properties:not(:has(> div)) {
   display: none;
 }
 
@@ -461,8 +462,6 @@ main > .token {
    bestiary's order, followed by the special abilities */
 .stat-block {
   --pico-typography-spacing-vertical: 0.3rem;
-  /* SPECIAL ABILITIES, SKILLS: the normal section heading on its red rule, in ink */
-  --pico-h4-color: var(--ink-color);
 
   margin: 0 0 1rem;
 
@@ -486,6 +485,13 @@ main > .token {
 
   > .attributes {
     grid-column: 1 / -1;
+  }
+
+  /* a row closing the box (a race's attributes) sits on the box's own rule, without a second one */
+  > .attributes:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
   }
 }
 
@@ -588,7 +594,6 @@ main > .token {
 
   h5 {
     margin-bottom: 0.15rem;
-    color: var(--primary-color);
   }
 
   h6 {
@@ -628,7 +633,4 @@ main#page {
     }
   }
 
-  h3 {
-    color: var(--primary-color);
-  }
 }

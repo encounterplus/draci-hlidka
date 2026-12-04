@@ -1,7 +1,7 @@
 /*
   night view theme: the dark version for the dark app interface; in the light interface the theme
-  steps aside and default.css applies. Headings and labels keep the dragon red, lightened enough to
-  read; the parchment turns to dark leather.
+  steps aside and default.css applies. Text and headings turn light, the accent gold stays light
+  enough to read; the parchment turns to dark leather.
 */
 @media (prefers-color-scheme: dark) {
 
@@ -32,8 +32,6 @@
 
     main {
       background: transparent;
-      --pico-h5-color: var(--night-text-color);
-      --pico-h6-color: var(--night-text-color);
     }
 
     .tags .tag {

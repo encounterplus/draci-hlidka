@@ -1,0 +1,9 @@
+// Values the combat tracker needs that a stat block doesn't print.
+{
+  "attributes": [
+    {
+      // Iniciativa = 1k6 + OBR (config.json rolls it); a creature without Obratnost rolls the die alone
+      "data.initiativeBonus": "#{% if data.attributes.dexterity != nil %}{{data.attributes.dexterity|modifier}}{% else %}0{% endif %}"
+    }
+  ]
+}

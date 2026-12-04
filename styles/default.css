@@ -1,0 +1,531 @@
+/*
+ Dračí Hlídka views
+ ----------------
+ contents
+   1. fonts
+   2. variables
+   3. color schemes
+   4. page layout & typography
+   5. content elements: lists, properties, tables, blockquotes
+   6. generic components: tags, artwork, footer, table header
+   7. stat block: monsters and the hero GM card
+   8. attributes row
+   9. abilities
+  10. rules pages (module pages, HTML from the Sirael API)
+ */
+
+/******** 1. Fonts ********/
+
+/* Crimson Text (SIL Open Font License, fonts/OFL-CrimsonText.txt), a book serif close to the
+   handbooks' text face */
+@font-face { font-family: "Crimson Text"; src: url("../fonts/CrimsonText-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Crimson Text"; src: url("../fonts/CrimsonText-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Crimson Text"; src: url("../fonts/CrimsonText-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; }
+@font-face { font-family: "Crimson Text"; src: url("../fonts/CrimsonText-SemiBoldItalic.ttf") format("truetype"); font-weight: 600; font-style: italic; }
+@font-face { font-family: "Crimson Text"; src: url("../fonts/CrimsonText-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Crimson Text"; src: url("../fonts/CrimsonText-BoldItalic.ttf") format("truetype"); font-weight: 700; font-style: italic; }
+
+
+/******** 2. Variables ********/
+
+:root {
+  --pico-font-family: "Crimson Text", Georgia, serif;
+  --pico-font-weight: 400;
+  --pico-typography-spacing-vertical: 0.6rem;
+
+  /* default font size, scaled by the app's --font-scale; the serif sets small, so a step up */
+  --font-size: 100%;
+  --pico-font-size: calc(var(--font-size, 100%) * var(--font-scale, 1));
+
+  line-height: 1.4;
+  overscroll-behavior-x: none;
+
+  /* the handbooks: dark brown ink on parchment, headings and rules in dragon red */
+  --ink-color: #3A2203;
+  --paper-color: #F3EAD0;
+  --parchment-color: #E6D7AE;
+  --red-color: #9C2B1B;
+  --gold-color: #B98A2E;
+  --gray-color: #A89A7A;
+
+  --primary-color: var(--red-color);
+  --decor-color: var(--gold-color);
+
+  /* light tint of the accent behind properties, table rows and panels; color-mix resolves where
+     it's declared, so it's declared again in main */
+  --tint-base-color: var(--paper-color);
+  --tint-amount: 9%;
+  --primary-bg-color: color-mix(in srgb, var(--primary-color) var(--tint-amount), var(--tint-base-color));
+
+  --ep-ui-danger: var(--red-color);
+}
+
+
+/******** 3. Color Schemes ********/
+
+/* the page keeps the light parchment in either scheme (night.css is the dark version); only the
+   canvas follows the system, it colors the app's navigation bar */
+[data-theme=light],
+:root:not([data-theme=dark]),
+:host(:not([data-theme=dark])) {
+  --pico-color: var(--ink-color);
+  --pico-primary: var(--ink-color);
+  --pico-primary-underline: color-mix(in srgb, var(--ink-color) 40%, transparent);
+  --pico-primary-hover: var(--primary-color);
+  --pico-primary-hover-underline: var(--primary-color);
+  --pico-table-border-color: var(--gray-color);
+  --pico-muted-color: color-mix(in srgb, var(--ink-color) 70%, transparent);
+  --pico-background-color: Canvas;
+}
+
+[data-theme="dark"] {
+  --pico-background-color: Canvas;
+}
+
+
+/******** 4. Page Layout & Typography ********/
+
+main {
+  --primary-bg-color: color-mix(in srgb, var(--primary-color) var(--tint-amount), var(--tint-base-color));
+
+  --pico-h1-color: var(--primary-color);
+  --pico-h2-color: var(--primary-color);
+  --pico-h3-color: var(--primary-color);
+  --pico-h4-color: var(--primary-color);
+  --pico-h5-color: var(--ink-color);
+  --pico-h6-color: var(--ink-color);
+
+  --pico-primary-hover: var(--primary-color);
+  --pico-primary-hover-underline: var(--primary-color);
+
+  color: var(--ink-color);
+  /* wide content is cut off instead of widening (and zooming out) the page */
+  overflow-x: clip;
+  background: var(--paper-color) url("../images/paper5.png");
+  background-size: 256px;
+  background-blend-mode: multiply;
+}
+
+p:last-child {
+  margin: 0;
+}
+
+/* headings: bold capitals, as the handbooks set them */
+h1, h2, h3, h4 {
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+h1 { --pico-font-size: 2rem; --pico-line-height: 1.1; --pico-font-weight: 700; --pico-typography-spacing-top: 0rem; }
+h2 { --pico-font-size: 1.65rem; --pico-line-height: 1.15; --pico-font-weight: 700; --pico-typography-spacing-top: 1.5rem; }
+h3 { --pico-font-size: 1.35rem; --pico-line-height: 1.2; --pico-font-weight: 700; --pico-typography-spacing-top: 1.2rem; }
+h4 { --pico-font-size: 1.15rem; --pico-line-height: 1.2; --pico-font-weight: 700; --pico-typography-spacing-top: 0.9rem; }
+h5 { --pico-font-size: 1.05rem; --pico-line-height: 1.25; --pico-font-weight: 700; --pico-typography-spacing-top: 0.6rem; }
+h6 { --pico-font-size: 1rem; --pico-line-height: 1.25; --pico-font-weight: 700; --pico-typography-spacing-top: 0.4rem; }
+
+/* section headings sit on a red rule, set off from the text above */
+main h2,
+main h4:not(.stat-block *) {
+  padding-bottom: 0.15rem;
+  border-bottom: 1.5px solid var(--primary-color);
+}
+
+main h4:not(.stat-block *) {
+  margin-top: 1.2rem;
+}
+
+/* the text follows a heading closely */
+main :is(h1, h2, h3, h4, h5, h6):not(hgroup *) {
+  margin-bottom: 0.25rem;
+}
+
+/* entity name */
+h1.title {
+  --pico-font-size: 1.9rem;
+}
+
+/* a Latin spell name or a skill's attributes after the title, in lowercase italic */
+h1 .latin {
+  text-transform: none;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-size: 0.75em;
+}
+
+hgroup {
+  margin-bottom: 0.8rem;
+
+  h1 {
+    margin-bottom: 0.2rem;
+  }
+}
+
+/* :last-child to outrank Pico's muted hgroup subtitle rule */
+hgroup > .subtitle:last-child {
+  --pico-color: inherit;
+  color: var(--ink-color);
+  font-size: 1.05rem;
+  line-height: 1.25;
+  font-style: italic;
+}
+
+/* a paragraph in italics opening the text is the handbooks' flavor text; set it off a little */
+main > p:first-of-type > em:only-child {
+  color: color-mix(in srgb, var(--ink-color) 85%, transparent);
+}
+
+main > footer {
+  margin-top: 1.2rem;
+}
+
+
+/******** 5. Content Elements ********/
+
+ul, ol {
+  margin: 0 0 var(--pico-typography-spacing-vertical);
+  padding-left: 1.5em;
+
+  li {
+    margin-bottom: calc(var(--pico-typography-spacing-vertical) * 0.25);
+  }
+}
+
+ul li {
+  list-style-type: disc;
+}
+
+/* inline list of spans: "Lov, Orientace, Stopování"; the commas are drawn, so a template can leave
+   out any item without a stray separator */
+.list > span:not(:first-child)::before {
+  content: ", ";
+}
+
+/* coins and attributes separated by a space or a slash instead */
+.list.coins > span:not(:first-child)::before {
+  content: " ";
+}
+
+.list.slash > span:not(:first-child)::before {
+  content: "/";
+}
+
+.list:empty::before {
+  content: "–";
+}
+
+/* label and value pairs, two columns: the specification block of spells, items, races,
+   professions and skills */
+dl.properties {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.2rem 1rem;
+  margin: 0 0 1rem;
+  padding: 0.5rem 0.8rem;
+  border-top: 1.5px solid var(--primary-color);
+  border-bottom: 1.5px solid var(--primary-color);
+  background-color: var(--primary-bg-color);
+
+  dt {
+    font-weight: 700;
+    color: var(--primary-color);
+    align-self: baseline;
+  }
+
+  dt::after {
+    content: ":";
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+dl.properties:empty {
+  display: none;
+}
+
+/* sidebar box ("PŘÍKLAD", "DŮLEŽITÉ"): rules above and below, tinted background */
+blockquote {
+  padding: var(--pico-spacing);
+  border-top: 1.5px solid var(--primary-color);
+  border-bottom: 1.5px solid var(--primary-color);
+  border-inline: none;
+  background-color: var(--primary-bg-color);
+  font-style: normal;
+}
+
+/* full width, header on the accent color, every other row tinted with it */
+table {
+  --pico-background-color: none;
+  margin-bottom: var(--pico-spacing);
+  width: 100%;
+  font-size: 0.95rem;
+
+  td,
+  th {
+    padding: 0.3rem 0.5rem;
+    border: none;
+    background-color: transparent;
+    color: inherit;
+  }
+
+  thead :is(td, th) {
+    --pico-font-weight: 700;
+    background-color: var(--primary-color);
+    color: white;
+  }
+
+  tbody tr:nth-child(odd) {
+    background-color: var(--primary-bg-color);
+  }
+}
+
+/* a table too wide for the screen scrolls on its own instead of widening the page */
+.table-responsive {
+  overflow-x: auto;
+}
+
+hr {
+  border: none;
+  border-top: 1.5px solid var(--decor-color);
+}
+
+
+/******** 6. Generic Components ********/
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  .tag {
+    display: inline-block;
+    border: 1px solid var(--primary-color);
+    border-radius: 6px;
+    background-color: var(--paper-color);
+    padding: 0.2rem 0.5rem;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--primary-color);
+  }
+}
+
+/* the entity's image below its text, centered, opens full size on tap */
+.artwork {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+
+  img {
+    max-height: 512px;
+  }
+}
+
+/* the token beside the source and location: views/partials/footer.html */
+footer .source {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  margin-bottom: 0.4rem;
+
+  > a {
+    flex: none;
+  }
+
+  img {
+    display: block;
+    height: 50px;
+    width: auto;
+  }
+
+  p {
+    margin-bottom: 0;
+  }
+}
+
+/* table entity: title left, roll button top right */
+.table-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* an ability's action length, as a small pill in the accent color */
+.cost {
+  display: inline-block;
+  padding: 0 0.45em;
+  border-radius: 0.6em;
+  background-color: var(--primary-color);
+  color: white;
+  font-size: 0.7em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  vertical-align: 0.15em;
+}
+
+
+/******** 7. Stat Block ********/
+
+/* monsters and the hero GM card: a parchment panel framed by gold rules above and below, the
+   stats as label and value lines in the bestiary's order */
+.stat-block {
+  --pico-typography-spacing-vertical: 0.3rem;
+
+  margin: 0 0 1rem;
+  padding: 0.8rem 0.9rem;
+  border-top: 3px double var(--decor-color);
+  border-bottom: 3px double var(--decor-color);
+  background-color: color-mix(in srgb, var(--parchment-color) 70%, transparent);
+
+  .token {
+    float: right;
+    margin-left: 1rem;
+
+    img {
+      width: 4rem;
+      height: 4rem;
+      object-fit: contain;
+    }
+  }
+
+  hgroup {
+    margin-bottom: 0.5rem;
+  }
+
+  /* SPECIAL ABILITIES, SKILLS: centered, tracked out, over a gold rule */
+  h4 {
+    --pico-font-size: 0.95rem;
+    margin: 0.8rem 0 0.4rem;
+    padding-bottom: 0.2rem;
+    text-align: center;
+    letter-spacing: 0.12em;
+    border-bottom: 1.5px solid var(--decor-color);
+  }
+
+  a {
+    color: inherit;
+    text-decoration-color: color-mix(in srgb, var(--decor-color) 70%, transparent);
+  }
+}
+
+/* "Životy: 10", one stat per line, labels in red; the label column has a fixed width so the lists
+   above and below the attributes line up (the longest label, Zvláštní schopnosti, fits) */
+dl.stats {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: 0.1rem 0.8rem;
+  margin: 0 0 0.5rem;
+
+  dt {
+    font-weight: 700;
+    color: var(--primary-color);
+  }
+
+  dt::after {
+    content: ":";
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+
+/******** 8. Attributes Row ********/
+
+/* SIL OBR ODO INT CHAR: the base value large, its modifier below */
+.attributes {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.4rem;
+  margin: 0.4rem 0 0.7rem;
+  text-align: center;
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    padding: 0.25rem 0;
+    border-top: 1.5px solid var(--decor-color);
+    border-bottom: 1.5px solid var(--decor-color);
+  }
+
+  .caption {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--primary-color);
+  }
+
+  .value {
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .modifier {
+    font-size: 0.9rem;
+    min-height: 1.2em;
+  }
+}
+
+/* a race's base attributes have no modifier line */
+.attributes.base .value {
+  padding-bottom: 0.15rem;
+}
+
+
+/******** 9. Abilities ********/
+
+.ability {
+  margin-bottom: 0.6rem;
+
+  h5 {
+    margin-bottom: 0.15rem;
+    color: var(--primary-color);
+  }
+
+  h6 {
+    margin-bottom: 0;
+  }
+
+  p {
+    margin-bottom: 0.3rem;
+  }
+
+  /* the check it asks for: "Lov (OBR) vs. X" */
+  .check {
+    font-style: italic;
+  }
+
+  .ability-skill {
+    margin-left: 0.8rem;
+  }
+}
+
+
+/******** 10. Rules Pages ********/
+
+/* module pages carry the handbooks' HTML: h2 chapters, h3 sections, h4 small headings, bordered
+   tables. The tables keep their own spans (colspan, rowspan), so cells get a light grid */
+main#page {
+  table {
+    td,
+    th {
+      border: 1px solid color-mix(in srgb, var(--gray-color) 60%, transparent);
+    }
+
+    /* a first row of bold cells is a header row */
+    tr:first-child td:has(> b:only-child) {
+      background-color: var(--primary-color);
+      color: white;
+    }
+  }
+
+  h3 {
+    color: var(--primary-color);
+  }
+}

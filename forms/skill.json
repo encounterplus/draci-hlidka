@@ -1,0 +1,30 @@
+{
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        { "title": "Common.Type", "type": "picker", "attribute": "data.type", "attributeType": "SkillType" },
+        { "title": "Skill.Knowledge", "type": "toggle", "attribute": "data.knowledge" },
+        { "title": "Common.Attributes", "type": "multiPicker", "attribute": "data.attributes", "attributeType": "Attribute" },
+        { "title": "Spell.Check", "attribute": "data.check" },
+        { "title": "Common.Level", "type": "number", "attribute": "data.level" }
+      ]
+    },
+    {
+      // a professional skill's profession and the ability that grants it
+      "type": "group",
+      "visibleIf": "data.type == 'professional'",
+      "fields": [
+        { "title": "Entity.Profession", "attribute": "data.profession" },
+        { "title": "Skill.Ability", "attribute": "data.ability" }
+      ]
+    },
+    {
+      "title": "Common.Description",
+      "type": "group",
+      "fields": [
+        { "type": "textArea", "attribute": "descr" }
+      ]
+    }
+  ]
+}

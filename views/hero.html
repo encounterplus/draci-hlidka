@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<main id="hero" class="container-fluid">
+
+  {# the GM card: what the table needs at a glance; forms/hero.json edits it #}
+  <section class="stat-block">
+    {% if token %}
+    <a class="token" href="{{token|resolvePath}}" target="_blank"><img src="{{token|resolvePath}}" /></a>
+    {% endif %}
+
+    <hgroup>
+      <h1 class="title">{{name}}</h1>
+      <p class="subtitle"><span class="list">{% if data.race.name %}<span>{% include "reference-link.html" data.race %}</span>{% endif %}{% if data.profession.name %}<span>{% include "reference-link.html" data.profession %}</span>{% endif %}<span>{{'Common.Level'|l}} {{data.level|default: 1}}</span>{% if data.player %}<span>{{data.player}}</span>{% endif %}</span></p>
+    </hgroup>
+
+    <dl class="stats">
+      <dt>{{'Common.HitPoints'|l}}</dt><dd>{% if data.hp.current != nil %}{{data.hp.current}}{% else %}{{data.hp.maximum|default: '–'}}{% endif %} / {{data.hp.maximum|default: '–'}}</dd>
+      {% if data.mana.maximum %}<dt>{% if data.resource %}{{data.resource}}{% else %}{{'Common.Mana'|l}}{% endif %}</dt><dd>{% if data.mana.current != nil %}{{data.mana.current}}{% else %}{{data.mana.maximum}}{% endif %} / {{data.mana.maximum}}</dd>{% endif %}
+      {% if data.speed %}<dt>{{'Common.Speed'|l}}</dt><dd>{{data.speed}}</dd>{% endif %}
+      <dt>{{'Common.Initiative'|l}}</dt><dd>1k6 {{data.initiativeBonus|default: 0|signed}}</dd>
+      {% if data.xp %}<dt>{{'Common.Experience'|l}}</dt><dd>{{data.xp}}</dd>{% endif %}
+    </dl>
+
+    {% include "attributes.html" data %}
+
+    {% if data.skills %}
+    <h4>{{'Common.Skills'|l}}</h4>
+    <p><span class="list">{% for skill in data.skills %}<span>{{skill.name}} {{skill.value}}</span>{% endfor %}</span></p>
+    {% endif %}
+
+    {% if data.race.ability.name or data.profession.abilities or data.abilities %}
+    <div class="abilities">
+      <h4>{{'Common.SpecialAbilities'|l}}</h4>
+      {% if data.race.ability.name %}{% include "ability.html" data.race %}{% endif %}
+      {% for ability in data.profession.abilities %}{% include "ability.html" %}{% endfor %}
+      {% for ability in data.abilities %}{% include "ability.html" %}{% endfor %}
+    </div>
+    {% endif %}
+
+    {% if data.spells %}
+    <h4>{{'Entity.Spell.many'|l}}</h4>
+    <p><span class="list">{% for spell in data.spells %}<span>{{spell}}</span>{% endfor %}</span></p>
+    {% endif %}
+
+    {% if data.equipment or data.money.gold or data.money.silver or data.money.copper %}
+    <h4>{{'Hero.Equipment'|l}}</h4>
+    {% if data.equipment %}<p><span class="list">{% for item in data.equipment %}<span>{{item.name}}{% if item.quantity > 1 %} ({{item.quantity}}×){% endif %}</span>{% endfor %}</span></p>{% endif %}
+    {% if data.money.gold or data.money.silver or data.money.copper %}<p><strong>{{'Hero.Money'|l}}:</strong> <span class="list coins">{% if data.money.gold %}<span>{{data.money.gold}} {{'Abr.Gold'|l}}</span>{% endif %}{% if data.money.silver %}<span>{{data.money.silver}} {{'Abr.Silver'|l}}</span>{% endif %}{% if data.money.copper %}<span>{{data.money.copper}} {{'Abr.Copper'|l}}</span>{% endif %}</span></p>{% endif %}
+    {% endif %}
+  </section>
+
+  {% if data.appearance %}<h4>{{'Hero.Appearance'|l}}</h4>{{data.appearance|md}}{% endif %}
+  {% if data.backstory %}<h4>{{'Hero.Backstory'|l}}</h4>{{data.backstory|md}}{% endif %}
+  {% if descr %}{{descr|md}}{% endif %}
+
+  {% include "artwork.html" %}
+  {% include "footer.html" %}
+</main>
+{% endblock %}

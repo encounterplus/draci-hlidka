@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<main id="race" class="container-fluid">
+
+  <hgroup>
+    <h1 class="title">{{name}}</h1>
+    <p class="subtitle">{{'Entity.Race'|l}}</p>
+  </hgroup>
+
+  <dl class="properties">
+    {% if data.size %}<dt>{{'Common.Size'|l}}</dt><dd>{{data.size}} ({{data.size|map: 'Size'}})</dd>{% endif %}
+    {% if data.height.min or data.height.max %}<dt>{{'Common.Height'|l}}</dt><dd>{{data.height.min}}–{{data.height.max}} m</dd>{% endif %}
+    {% if data.weight.min or data.weight.max %}<dt>{{'Common.Weight'|l}}</dt><dd>{{data.weight.min}}–{{data.weight.max}} kg</dd>{% endif %}
+    {% if data.speed %}<dt>{{'Common.Speed'|l}}</dt><dd>{{data.speed}} + {{'AttributeAbr.Dexterity'|l}}</dd>{% endif %}
+    {% if data.ability.name %}<dt>{{'Race.Ability'|l}}</dt><dd>{{data.ability.name}}</dd>{% endif %}
+  </dl>
+
+  {% if data.attributes %}
+  <h4>{{'Race.BaseAttributes'|l}}</h4>
+  <div class="attributes base">
+    <div><span class="caption">{{'AttributeAbr.Strength'|l}}</span><span class="value">{{data.attributes.strength|default: '–'}}</span></div>
+    <div><span class="caption">{{'AttributeAbr.Dexterity'|l}}</span><span class="value">{{data.attributes.dexterity|default: '–'}}</span></div>
+    <div><span class="caption">{{'AttributeAbr.Constitution'|l}}</span><span class="value">{{data.attributes.constitution|default: '–'}}</span></div>
+    <div><span class="caption">{{'AttributeAbr.Intelligence'|l}}</span><span class="value">{{data.attributes.intelligence|default: '–'}}</span></div>
+    <div><span class="caption">{{'AttributeAbr.Charisma'|l}}</span><span class="value">{{data.attributes.charisma|default: '–'}}</span></div>
+  </div>
+  {% endif %}
+
+  {% if descr %}{{descr|md}}{% endif %}
+
+  {% if data.ability.name %}
+  <div class="abilities">
+    <h4>{{'Race.Ability'|l}}</h4>
+    {% include "ability.html" data %}
+  </div>
+  {% endif %}
+
+  {% include "artwork.html" %}
+  {% include "footer.html" %}
+</main>
+{% endblock %}

@@ -1,0 +1,71 @@
+// Definitions shared by every Dračí Hlídka schema.
+{
+  // a special ability (zvláštní schopnost) of a race, profession or monster. level is the
+  // character level it is gained at; check is the roll it asks for ("ODO vs. 7").
+  "Ability": {
+    "name": "string",
+    "level": { "type": "integer", "min": 0 },
+    "actionLength": "ActionLength",
+    "check": "string",
+    "text": "text",
+    // the professional skills the ability grants (Hraničářské umění: Lov, Orientace…)
+    "skills": ["AbilitySkill"]
+  },
+  // a professional skill as an ability lists it: its name and check ("Lov (OBR) vs. X")
+  "AbilitySkill": {
+    "name": "string",
+    "check": "string"
+  },
+  // a monster's attack line, "ÚČ: (0 +4/+1) = 4/+1 (krátký meč)": the attribute modifier plus
+  // the weapon's attack and damage, with any bonus. text is the line as printed.
+  "Attack": {
+    "name": "string",
+    "type": "AttackType",
+    "text": "string",
+    "attributeBonus": "integer",
+    "attack": "integer",
+    "attackBonus": "integer",
+    "damage": "integer",
+    "damageBonus": "integer",
+    "damageTypes": ["DamageType"],
+    // attacks per round
+    "times": { "type": "integer", "min": 0 },
+    "hands": "Hands",
+    "twoHanded": "boolean",
+    "combined": "boolean",
+    "usesStrength": "boolean",
+    // reach in sáhy for melee attacks, short and long range in sáhy for ranged ones
+    "reach": { "type": "number", "min": 0 },
+    "shortRange": { "type": "integer", "min": 0 },
+    "longRange": { "type": "integer", "min": 0 }
+  },
+  // a monster's defense line, "ZO: (2 +2) = 4 (kožešiny)": the attribute modifier plus armor,
+  // weapon and shield. text is the line as printed.
+  "Defense": {
+    "name": "string",
+    "type": "DefenseType",
+    "text": "string",
+    "attributeBonus": "integer",
+    "armor": "integer",
+    "weapon": "integer",
+    "shield": "integer",
+    "defenseBonus": "integer",
+    "times": { "type": "integer", "min": 0 }
+  },
+  // a price in zlaťáky, stříbrňáky and měďáky (1 zl = 10 st = 100 md)
+  "Price": {
+    "gold": { "type": "integer", "min": 0 },
+    "silver": { "type": "integer", "min": 0 },
+    "copper": { "type": "integer", "min": 0 }
+  },
+  // a skill a monster or hero has, with its value (stupeň zvládnutí for heroes)
+  "SkillValue": {
+    "name": "string",
+    "value": "integer"
+  },
+  // an item and how many: a profession's starting equipment, a hero's inventory
+  "ItemCount": {
+    "name": "string",
+    "quantity": { "type": "integer", "min": 0 }
+  }
+}

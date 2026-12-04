@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<main id="item" class="container-fluid">
+
+  <hgroup>
+    <h1 class="title">{{name}}</h1>
+    <p class="subtitle"><span class="list">{% if data.category %}<span>{{data.category|map: 'ItemCategory'}}</span>{% else %}<span>{{'Entity.Item'|l}}</span>{% endif %}{% if data.rarity and data.rarity != 'common' %}<span>{{data.rarity|map: 'ItemRarity'}}</span>{% endif %}</span></p>
+  </hgroup>
+
+  <dl class="properties">
+    {% if data.price.gold or data.price.silver or data.price.copper %}<dt>{{'Common.Price'|l}}</dt><dd>{% include "price.html" data %}{% if data.quantity > 1 %} / {{data.quantity}} {{'Abr.Pieces'|l}}{% endif %}</dd>{% endif %}
+    {% if data.weight %}<dt>{{'Common.Weight'|l}}</dt><dd>{{data.weight}} kg</dd>{% endif %}
+    {% if data.weightClass and data.weightClass != 'none' %}<dt>{{'Item.WeightClass'|l}}</dt><dd>{{data.weightClass|map: 'WeightClass'}}</dd>{% endif %}
+    {% if data.properties %}<dt>{{'Item.Properties'|l}}</dt><dd><span class="list">{% for property in data.properties %}<span>{{property|map: 'ItemProperty'}}</span>{% endfor %}</span></dd>{% endif %}
+    {% if data.attack != nil %}<dt>{{'Item.Attack'|l}}</dt><dd>{{data.attack|signed}}</dd>{% endif %}
+    {% if data.damage != nil %}<dt>{{'Item.Damage'|l}}</dt><dd>{{data.damage|signed}}{% if data.damageTypes %} (<span class="list">{% for type in data.damageTypes %}<span>{{type|map: 'DamageType'}}</span>{% endfor %}</span>){% endif %}</dd>{% endif %}
+    {% if data.defense != nil %}<dt>{{'Item.Defense'|l}}</dt><dd>{{data.defense|signed}}</dd>{% endif %}
+    {% if data.reach %}<dt>{{'Item.Reach'|l}}</dt><dd>{{data.reach}} {{'Abr.Fathoms'|l}}</dd>{% endif %}
+    {% if data.shortRange or data.longRange %}<dt>{{'Item.Range'|l}}</dt><dd>{{data.shortRange|default: '–'}} / {{data.longRange|default: '–'}} {{'Abr.Fathoms'|l}}</dd>{% endif %}
+    {% if data.armorQuality != nil %}<dt>{{'Item.ArmorQuality'|l}}</dt><dd>{{data.armorQuality}}</dd>{% endif %}
+    {% if data.shieldQuality != nil %}<dt>{{'Item.ShieldQuality'|l}}</dt><dd>{{data.shieldQuality}}</dd>{% endif %}
+  </dl>
+
+  {% if descr %}{{descr|md}}{% endif %}
+
+  {% include "artwork.html" %}
+  {% include "footer.html" %}
+</main>
+{% endblock %}

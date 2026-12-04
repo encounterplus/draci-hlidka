@@ -1,0 +1,43 @@
+// A monster or NPC stat block, as the bestiary prints it. Everything is written as printed:
+// attack and defense lines already include the attribute modifiers.
+{
+  "data": {
+    "type": "MonsterType",
+    "kinds": ["MonsterKind"],
+    "level": { "type": "integer", "min": 0 },
+    // experience for defeating it
+    "xp": { "type": "integer", "min": 0 },
+    // the size, and a range when the kind varies ("A–C")
+    "size": "Size",
+    "sizeMin": "Size",
+    "sizeMax": "Size",
+    // životy: the maximum, which the combatant bar counts down from; hpText when the book
+    // prints more than a number
+    "hp": { "type": "integer", "min": 0 },
+    "hpText": "string",
+    "mana": { "type": "integer", "min": 0 },
+    "manaText": "string",
+    // Vyšší moc of supernatural beings, undead and unseen: the difficulty of exorcising or
+    // turning them
+    "higherPower": { "type": "integer", "min": 0 },
+    "challenge": "string",
+    // base attribute values; an empty one is "–" (the creature has none)
+    "attributes": { "map": { "type": "integer", "min": 0 }, "keys": "Attribute" },
+    // pohyblivost in sáhy per round on the ground, in the air and in water
+    "speed": { "type": "integer", "min": 0 },
+    "speedAir": { "type": "integer", "min": 0 },
+    "speedWater": { "type": "integer", "min": 0 },
+    "speedText": "string",
+    "attacks": ["Attack"],
+    "defenses": ["Defense"],
+    "abilities": ["Ability"],
+    "skills": ["SkillValue"],
+    "immunities": ["string"],
+    "resistances": ["string"],
+    "weaknesses": ["string"],
+    "places": ["string"],
+    "spellsText": "string",
+    "frequency": "string",
+    "domesticationDifficulty": { "type": "integer", "min": 0 }
+  }
+}

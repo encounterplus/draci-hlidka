@@ -1,0 +1,24 @@
+{
+  // a monster's defense line: Defense in schemas/partials/common.json
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        { "placeholder": "Common.Name", "attribute": "name" },
+        { "title": "Common.Type", "type": "picker", "attribute": "type", "attributeType": "DefenseType" },
+        { "title": "Attack.Text", "attribute": "text" }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        { "title": "Attack.AttributeBonus", "type": "number", "attribute": "attributeBonus" },
+        { "title": "Defense.Armor", "type": "number", "attribute": "armor" },
+        { "title": "Defense.Weapon", "type": "number", "attribute": "weapon" },
+        { "title": "Defense.Shield", "type": "number", "attribute": "shield" },
+        { "title": "Defense.Bonus", "type": "number", "attribute": "defenseBonus" },
+        { "title": "Defense.Times", "type": "number", "attribute": "times" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        { "title": "Profession.Parent", "attribute": "data.parent" },
+        { "title": "Common.Level", "type": "number", "attribute": "data.level" },
+        { "title": "Profession.HitDice", "attribute": "data.hitDice" },
+        { "title": "Profession.SkillPointsPerLevel", "type": "number", "attribute": "data.skillPointsPerLevel" },
+        { "title": "Profession.SpellsPerLevel", "type": "number", "attribute": "data.spellsPerLevel" }
+      ]
+    },
+    {
+      "title": "Profession.AttributeBonus",
+      "type": "group",
+      "fields": [
+        {
+          "type": "hStack",
+          "fields": [
+            { "title": "AttributeAbr.Strength", "type": "number", "alignment": "top", "attribute": "data.attributes.strength" },
+            { "title": "AttributeAbr.Dexterity", "type": "number", "alignment": "top", "attribute": "data.attributes.dexterity" },
+            { "title": "AttributeAbr.Constitution", "type": "number", "alignment": "top", "attribute": "data.attributes.constitution" },
+            { "title": "AttributeAbr.Intelligence", "type": "number", "alignment": "top", "attribute": "data.attributes.intelligence" },
+            { "title": "AttributeAbr.Charisma", "type": "number", "alignment": "top", "attribute": "data.attributes.charisma" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Profession.StartingMoney",
+      "type": "group",
+      "fields": [
+        {
+          "type": "hStack",
+          "fields": [
+            { "title": "Coin.Gold", "type": "number", "alignment": "top", "attribute": "data.money.gold" },
+            { "title": "Coin.Silver", "type": "number", "alignment": "top", "attribute": "data.money.silver" },
+            { "title": "Coin.Copper", "type": "number", "alignment": "top", "attribute": "data.money.copper" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Common.Skills",
+      "type": "list",
+      "attribute": "data.skills",
+      "fields": [
+        { "placeholder": "Common.Name", "attribute": "name" },
+        { "type": "picker", "placeholder": "Common.Type", "attribute": "type", "attributeType": "ProfessionSkillType" }
+      ]
+    },
+    {
+      "title": "Common.SpecialAbilities",
+      "type": "list",
+      "attribute": "data.abilities",
+      "custom": { "itemDetail": "{% if level %}{{ 'Common.Level'|l }} {{ level }}{% endif %}" },
+      "form": { "title": "Common.SpecialAbility", "partial": "ability" }
+    },
+    {
+      // adrenalin, duševní síla, mana, přízeň…
+      "title": "Profession.Resources",
+      "type": "list",
+      "attribute": "data.resources",
+      "form": {
+        "title": "Profession.Resource",
+        "sections": [
+          {
+            "type": "group",
+            "fields": [
+              { "placeholder": "Common.Name", "attribute": "name" },
+              { "title": "Common.Attribute", "type": "picker", "attribute": "attribute", "attributeType": "Attribute" },
+              { "title": "Profession.ResourceMaximum", "type": "toggle", "attribute": "maximum" }
+            ]
+          },
+          {
+            "title": "Common.Description",
+            "type": "group",
+            "fields": [
+              { "type": "textArea", "attribute": "text" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Profession.Equipment",
+      "type": "list",
+      "attribute": "data.equipment",
+      "fields": [
+        { "placeholder": "Common.Name", "attribute": "name" },
+        { "placeholder": "Item.Count", "type": "number", "attribute": "quantity" }
+      ]
+    },
+    {
+      "title": "Common.Description",
+      "type": "group",
+      "fields": [
+        { "type": "textArea", "attribute": "descr" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  // a special ability: Ability in schemas/partials/common.json
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        { "placeholder": "Common.Name", "attribute": "name" },
+        { "title": "Common.Level", "type": "number", "attribute": "level" },
+        { "title": "Ability.ActionLength", "type": "picker", "attribute": "actionLength", "attributeType": "ActionLength" },
+        { "title": "Spell.Check", "attribute": "check" }
+      ]
+    },
+    {
+      "title": "Common.Description",
+      "type": "group",
+      "fields": [
+        { "type": "textArea", "attribute": "text", "custom": { "lines": 10 } }
+      ]
+    },
+    {
+      // the professional skills the ability grants
+      "title": "Common.Skills",
+      "type": "list",
+      "attribute": "skills",
+      "fields": [
+        { "placeholder": "Common.Name", "attribute": "name" },
+        { "placeholder": "Spell.Check", "attribute": "check" }
+      ]
+    }
+  ]
+}

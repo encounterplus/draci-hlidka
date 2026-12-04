@@ -1,0 +1,38 @@
+// A spell, prayer, trick or recipe, with the specification block the books print above the text.
+// The fields are text as printed ("20 sáhů", "půl kola", "6 (+2 za každý blesk navíc)").
+{
+  "defs": {
+    // what casting costs from one of the profession's resources ("Mana 4", "Suroviny 35")
+    "Cost": {
+      "resource": "string",
+      "cost": "string",
+      "additional": "string"
+    }
+  },
+  "data": {
+    "type": "SpellType",
+    "profession": "ProfessionKey",
+    // the school or discipline it belongs to ("obor Divoká magie")
+    "specialization": "string",
+    "latinName": "string",
+    "level": { "type": "integer", "min": 0 },
+    "costs": ["Cost"],
+    // an alchemist's base ingredients
+    "base": "string",
+    "range": "string",
+    "target": "string",
+    "duration": "string",
+    "castingTime": "string",
+    // the casting time in rounds, for sorting
+    "castingTimeRounds": { "type": "number", "min": 0 },
+    "frequency": "string",
+    "usage": "string",
+    "difficulty": "string",
+    "additionalDifficulty": "integer",
+    "check": "string",
+    "damageTypes": ["DamageType"],
+    // what a recipe makes, and how many
+    "item": "string",
+    "itemCount": { "type": "integer", "min": 0 }
+  }
+}

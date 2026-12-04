@@ -1,0 +1,101 @@
+{
+  // laid out as the bestiary prints a stat block (views/monster.html)
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        { "title": "Common.Type", "type": "picker", "attribute": "data.type", "attributeType": "MonsterType" },
+        { "title": "Monster.Kinds", "type": "multiPicker", "attribute": "data.kinds", "attributeType": "MonsterKind" },
+        { "title": "Common.Level", "type": "number", "attribute": "data.level" },
+        { "title": "Common.Experience", "type": "number", "attribute": "data.xp" }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        { "title": "Common.HitPoints", "type": "number", "attribute": "data.hp" },
+        { "title": "Monster.HitPointsText", "attribute": "data.hpText" },
+        { "title": "Common.Mana", "type": "number", "attribute": "data.mana" },
+        { "title": "Monster.ManaText", "attribute": "data.manaText" },
+        { "title": "Monster.HigherPower", "type": "number", "attribute": "data.higherPower" },
+        { "title": "Monster.Challenge", "attribute": "data.challenge" }
+      ]
+    },
+    {
+      "title": "Common.Attributes",
+      "type": "group",
+      "fields": [
+        {
+          "type": "hStack",
+          "fields": [
+            { "title": "AttributeAbr.Strength", "type": "number", "alignment": "top", "attribute": "data.attributes.strength" },
+            { "title": "AttributeAbr.Dexterity", "type": "number", "alignment": "top", "attribute": "data.attributes.dexterity" },
+            { "title": "AttributeAbr.Constitution", "type": "number", "alignment": "top", "attribute": "data.attributes.constitution" },
+            { "title": "AttributeAbr.Intelligence", "type": "number", "alignment": "top", "attribute": "data.attributes.intelligence" },
+            { "title": "AttributeAbr.Charisma", "type": "number", "alignment": "top", "attribute": "data.attributes.charisma" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        { "title": "Common.Speed", "type": "number", "attribute": "data.speed" },
+        { "title": "Speed.Air", "type": "number", "attribute": "data.speedAir" },
+        { "title": "Speed.Water", "type": "number", "attribute": "data.speedWater" },
+        { "title": "Monster.SpeedText", "attribute": "data.speedText" },
+        { "title": "Common.Size", "type": "picker", "attribute": "data.size", "attributeType": "Size" },
+        { "title": "Monster.SizeMin", "type": "picker", "attribute": "data.sizeMin", "attributeType": "Size" },
+        { "title": "Monster.SizeMax", "type": "picker", "attribute": "data.sizeMax", "attributeType": "Size" }
+      ]
+    },
+    {
+      "title": "Monster.Attacks",
+      "type": "list",
+      "attribute": "data.attacks",
+      "custom": { "itemDetail": "{{ text }}" },
+      "form": { "title": "Monster.Attack", "partial": "attack" }
+    },
+    {
+      "title": "Monster.Defenses",
+      "type": "list",
+      "attribute": "data.defenses",
+      "custom": { "itemDetail": "{{ type|map: 'DefenseType' }} · {{ text }}" },
+      "form": { "title": "Monster.Defense", "partial": "defense" }
+    },
+    {
+      "title": "Common.SpecialAbilities",
+      "type": "list",
+      "attribute": "data.abilities",
+      "form": { "title": "Common.SpecialAbility", "partial": "ability" }
+    },
+    {
+      "title": "Common.Skills",
+      "type": "list",
+      "attribute": "data.skills",
+      "fields": [
+        { "placeholder": "Common.Name", "attribute": "name" },
+        { "placeholder": "Common.Value", "type": "number", "attribute": "value" }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        { "title": "Monster.Resistances", "type": "tags", "attribute": "data.resistances" },
+        { "title": "Monster.Immunities", "type": "tags", "attribute": "data.immunities" },
+        { "title": "Monster.Weaknesses", "type": "tags", "attribute": "data.weaknesses" },
+        { "title": "Monster.Places", "type": "tags", "attribute": "data.places" },
+        { "title": "Monster.Frequency", "attribute": "data.frequency" },
+        { "title": "Entity.Spell.many", "attribute": "data.spellsText" },
+        { "title": "Monster.DomesticationDifficulty", "type": "number", "attribute": "data.domesticationDifficulty" }
+      ]
+    },
+    {
+      "title": "Common.Description",
+      "type": "group",
+      "fields": [
+        { "type": "textArea", "attribute": "descr" }
+      ]
+    }
+  ]
+}

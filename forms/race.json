@@ -1,0 +1,69 @@
+{
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        { "title": "Common.Size", "type": "picker", "attribute": "data.size", "attributeType": "Size" },
+        { "title": "Common.Speed", "type": "number", "attribute": "data.speed" },
+        { "title": "Speed.Air", "type": "number", "attribute": "data.speedAir" },
+        { "title": "Speed.Water", "type": "number", "attribute": "data.speedWater" }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "hStack",
+          "title": "Common.Height",
+          "fields": [
+            { "title": "Common.Minimum", "type": "decimal", "alignment": "top", "attribute": "data.height.min" },
+            { "title": "Common.Maximum", "type": "decimal", "alignment": "top", "attribute": "data.height.max" }
+          ]
+        },
+        {
+          "type": "hStack",
+          "title": "Common.Weight",
+          "fields": [
+            { "title": "Common.Minimum", "type": "decimal", "alignment": "top", "attribute": "data.weight.min" },
+            { "title": "Common.Maximum", "type": "decimal", "alignment": "top", "attribute": "data.weight.max" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Race.BaseAttributes",
+      "type": "group",
+      "fields": [
+        {
+          "type": "hStack",
+          "fields": [
+            { "title": "AttributeAbr.Strength", "type": "number", "alignment": "top", "attribute": "data.attributes.strength" },
+            { "title": "AttributeAbr.Dexterity", "type": "number", "alignment": "top", "attribute": "data.attributes.dexterity" },
+            { "title": "AttributeAbr.Constitution", "type": "number", "alignment": "top", "attribute": "data.attributes.constitution" },
+            { "title": "AttributeAbr.Intelligence", "type": "number", "alignment": "top", "attribute": "data.attributes.intelligence" },
+            { "title": "AttributeAbr.Charisma", "type": "number", "alignment": "top", "attribute": "data.attributes.charisma" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Race.Ability",
+      "type": "group",
+      "fields": [
+        {
+          "type": "form",
+          "title": "{{data.ability.name}}",
+          "attribute": "data.ability",
+          "form": { "title": "Race.Ability", "partial": "ability" }
+        }
+      ]
+    },
+    {
+      "title": "Common.Description",
+      "type": "group",
+      "fields": [
+        { "type": "textArea", "attribute": "descr" }
+      ]
+    }
+  ]
+}

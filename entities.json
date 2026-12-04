@@ -1,0 +1,65 @@
+[
+  {
+    // creatures and NPCs from the bestiary (Příručka vypravěče) and adventures, by data.type
+    "name": "Monster",
+    "label": "monster",
+    "collection": {
+      "label": "monsters"
+    },
+    "loadable": true
+  },
+  {
+    // a player character
+    "name": "Hero",
+    "label": "hero",
+    "collection": {
+      "label": "heroes"
+    },
+    "loadable": true,
+    "standalone": true
+  },
+  {
+    // spells, cleric prayers, warrior tricks and alchemist recipes, by data.type and data.profession
+    "name": "Spell",
+    "label": "spell",
+    "collection": {
+      "label": "spells"
+    }
+  },
+  {
+    "name": "Item",
+    "label": "item",
+    "collection": {
+      "label": "items"
+    }
+  },
+  {
+    "name": "Race",
+    "label": "race",
+    "collection": {
+      "label": "races"
+    }
+  },
+  {
+    "name": "Profession",
+    "label": "profession",
+    "collection": {
+      "label": "professions"
+    }
+  },
+  {
+    // general, knowledge and professional skills (dovednosti)
+    "name": "Skill",
+    "label": "skill",
+    "collection": {
+      "label": "skills"
+    }
+  },
+  {
+    "name": "Table",
+    "label": "table",
+    "collection": {
+      "label": "tables"
+    }
+  }
+]

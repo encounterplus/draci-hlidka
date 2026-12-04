@@ -1,0 +1,8 @@
+{# the five attributes in a row, base value over modifier: `attributes` (include with `data`), a map keyed by Attribute #}
+<div class="attributes">
+  <div><span class="caption">{{'AttributeAbr.Strength'|l}}</span><span class="value">{% if attributes.strength != nil %}{{attributes.strength}}{% else %}–{% endif %}</span><span class="modifier">{% if attributes.strength != nil %}{{attributes.strength|modifier|signed}}{% endif %}</span></div>
+  <div><span class="caption">{{'AttributeAbr.Dexterity'|l}}</span><span class="value">{% if attributes.dexterity != nil %}{{attributes.dexterity}}{% else %}–{% endif %}</span><span class="modifier">{% if attributes.dexterity != nil %}{{attributes.dexterity|modifier|signed}}{% endif %}</span></div>
+  <div><span class="caption">{{'AttributeAbr.Constitution'|l}}</span><span class="value">{% if attributes.constitution != nil %}{{attributes.constitution}}{% else %}–{% endif %}</span><span class="modifier">{% if attributes.constitution != nil %}{{attributes.constitution|modifier|signed}}{% endif %}</span></div>
+  <div><span class="caption">{{'AttributeAbr.Intelligence'|l}}</span><span class="value">{% if attributes.intelligence != nil %}{{attributes.intelligence}}{% else %}–{% endif %}</span><span class="modifier">{% if attributes.intelligence != nil %}{{attributes.intelligence|modifier|signed}}{% endif %}</span></div>
+  <div><span class="caption">{{'AttributeAbr.Charisma'|l}}</span><span class="value">{% if attributes.charisma != nil %}{{attributes.charisma}}{% else %}–{% endif %}</span><span class="modifier">{% if attributes.charisma != nil %}{{attributes.charisma|modifier|signed}}{% endif %}</span></div>
+</div>

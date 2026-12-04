@@ -1,0 +1,15 @@
+// A skill (dovednost). A check rolls 1k10 + the attribute's modifier + the skill's degree.
+{
+  "data": {
+    "type": "SkillType",
+    "knowledge": "boolean",
+    // the attributes it can be checked with ("Mechanika (INT / OBR)")
+    "attributes": ["Attribute"],
+    // the check as printed ("Lov (OBR) vs. X")
+    "check": "string",
+    "level": { "type": "integer", "min": 0 },
+    // a professional skill's profession and the ability that grants it
+    "profession": "string",
+    "ability": "string"
+  }
+}

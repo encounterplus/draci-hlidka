@@ -1,0 +1,173 @@
+{
+  // Keys follow the Sirael API codes wherever the API has them, so imported content needs no
+  // mapping. Labels are lang keys: lang/cs.json (default) and lang/en.json.
+
+  // the five attributes; a stat block lists the base value (Síla 14) and play uses its
+  // modifier (SIL +2), which the `modifier` filter computes: floor(value / 2) - 5
+  "Attribute": {
+    "strength": "Attribute.Strength",
+    "dexterity": "Attribute.Dexterity",
+    "constitution": "Attribute.Constitution",
+    "intelligence": "Attribute.Intelligence",
+    "charisma": "Attribute.Charisma"
+  },
+  // the same keys, as the books abbreviate the modifiers: SIL, OBR, ODO, INT, CHAR
+  "AttributeAbr": {
+    "strength": "AttributeAbr.Strength",
+    "dexterity": "AttributeAbr.Dexterity",
+    "constitution": "AttributeAbr.Constitution",
+    "intelligence": "AttributeAbr.Intelligence",
+    "charisma": "AttributeAbr.Charisma"
+  },
+  // size categories from the smallest (rat) to the gigantic (dragons); the letter is what
+  // stat blocks print
+  "Size": {
+    "A0": "Size.A0",
+    "A1": "Size.A1",
+    "A": "Size.A",
+    "B": "Size.B",
+    "C": "Size.C",
+    "D": "Size.D",
+    "E": "Size.E",
+    "F": "Size.F"
+  },
+  "MonsterType": {
+    "monster": "MonsterType.Monster",
+    "npc": "MonsterType.Npc",
+    "companion": "MonsterType.Companion"
+  },
+  "MonsterKind": {
+    "animal": "MonsterKind.Animal",
+    "beast": "MonsterKind.Beast",
+    "construct": "MonsterKind.Construct",
+    "dark_being": "MonsterKind.DarkBeing",
+    "devil": "MonsterKind.Devil",
+    "dragon": "MonsterKind.Dragon",
+    "elemental": "MonsterKind.Elemental",
+    "humanoid": "MonsterKind.Humanoid",
+    "insect": "MonsterKind.Insect",
+    "intangible": "MonsterKind.Intangible",
+    "light_being": "MonsterKind.LightBeing",
+    "lycanthrope": "MonsterKind.Lycanthrope",
+    "magic_creature": "MonsterKind.MagicCreature",
+    "mushroom": "MonsterKind.Mushroom",
+    "natural_being": "MonsterKind.NaturalBeing",
+    "plant": "MonsterKind.Plant",
+    "rage": "MonsterKind.Rage",
+    "undead": "MonsterKind.Undead",
+    "unseen": "MonsterKind.Unseen"
+  },
+  // the six base professions of the first level; spells name the one that uses them
+  "ProfessionKey": {
+    "warrior": "ProfessionKey.Warrior",
+    "ranger": "ProfessionKey.Ranger",
+    "alchemist": "ProfessionKey.Alchemist",
+    "wizard": "ProfessionKey.Wizard",
+    "thief": "ProfessionKey.Thief",
+    "cleric": "ProfessionKey.Cleric"
+  },
+  // a wizard's or ranger's spell or a cleric's prayer, a warrior's trick, an alchemist's recipe
+  "SpellType": {
+    "spell": "SpellType.Spell",
+    "trick": "SpellType.Trick",
+    "recipe": "SpellType.Recipe"
+  },
+  "ItemCategory": {
+    "basic_equipment": "ItemCategory.BasicEquipment",
+    "weapon": "ItemCategory.Weapon",
+    "weapon_accessory": "ItemCategory.WeaponAccessory",
+    "armor": "ItemCategory.Armor",
+    "shield": "ItemCategory.Shield",
+    "animal": "ItemCategory.Animal",
+    "jewel": "ItemCategory.Jewel",
+    "monster_weapon": "ItemCategory.MonsterWeapon",
+    "monster_armor": "ItemCategory.MonsterArmor",
+    "service": "ItemCategory.Service"
+  },
+  "ItemRarity": {
+    "common": "ItemRarity.Common",
+    "uncommon": "ItemRarity.Uncommon",
+    "rare": "ItemRarity.Rare",
+    "unique": "ItemRarity.Unique"
+  },
+  // where an item is carried: worn, in the backpack (torna) or in a chest left behind
+  "ItemPlacement": {
+    "none": "ItemPlacement.None",
+    "self": "ItemPlacement.Self",
+    "bag": "ItemPlacement.Bag",
+    "chest": "ItemPlacement.Chest"
+  },
+  "WeightClass": {
+    "none": "WeightClass.None",
+    "light": "WeightClass.Light",
+    "medium": "WeightClass.Medium",
+    "heavy": "WeightClass.Heavy",
+    "very_heavy": "WeightClass.VeryHeavy"
+  },
+  // how a weapon or armor is used; the API stores these as item_is_* flags
+  "ItemProperty": {
+    "melee": "ItemProperty.Melee",
+    "throwing": "ItemProperty.Throwing",
+    "ranged": "ItemProperty.Ranged",
+    "ammunition": "ItemProperty.Ammunition",
+    "armor": "ItemProperty.Armor",
+    "shield": "ItemProperty.Shield",
+    "twoHanded": "ItemProperty.TwoHanded"
+  },
+  "DamageType": {
+    "slashing": "DamageType.Slashing",
+    "piercing": "DamageType.Piercing",
+    "bludgeoning": "DamageType.Bludgeoning",
+    "fire": "DamageType.Fire",
+    "cold": "DamageType.Cold",
+    "lightning": "DamageType.Lightning",
+    "necrotic": "DamageType.Necrotic",
+    "holy": "DamageType.Holy",
+    "psychic": "DamageType.Psychic",
+    "magic": "DamageType.Magic",
+    "silver": "DamageType.Silver"
+  },
+  "AttackType": {
+    "melee": "AttackType.Melee",
+    "throwing": "AttackType.Throwing",
+    "ranged": "AttackType.Ranged"
+  },
+  "Hands": {
+    "none": "Hands.None",
+    "left": "Hands.Left",
+    "right": "Hands.Right",
+    "both": "Hands.Both"
+  },
+  // a stat block's defense lines: base defense (ZO), active defense, with a weapon, with a shield
+  "DefenseType": {
+    "basic": "DefenseType.Basic",
+    "defense": "DefenseType.Defense",
+    "weapon": "DefenseType.Weapon",
+    "shield": "DefenseType.Shield"
+  },
+  // how long using an ability takes in combat, or that it is always on
+  "ActionLength": {
+    "passive": "ActionLength.Passive",
+    "reaction": "ActionLength.Reaction",
+    "immediate_action": "ActionLength.ImmediateAction",
+    "short_action": "ActionLength.ShortAction",
+    "long_action": "ActionLength.LongAction",
+    "special_action": "ActionLength.SpecialAction",
+    "turn": "ActionLength.Turn",
+    "quarter": "ActionLength.Quarter",
+    "hour": "ActionLength.Hour",
+    "day": "ActionLength.Day"
+  },
+  // general skills anyone can learn, and professional skills only one profession learns; either
+  // kind can also be a knowledge skill (data.knowledge), which fails outright when not learned
+  "SkillType": {
+    "general": "SkillType.General",
+    "professional": "SkillType.Professional"
+  },
+  // a profession's skills: close skills (cheaper to learn), professional, recommended
+  "ProfessionSkillType": {
+    "close": "ProfessionSkillType.Close",
+    "professional": "ProfessionSkillType.Professional",
+    "recommended": "ProfessionSkillType.Recommended"
+  }
+}

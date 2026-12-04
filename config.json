@@ -1,0 +1,76 @@
+{
+  // the game is Czech: lang/cs.json is the default, lang/en.json the translation; the settings
+  // form (forms/settings.json) switches between them
+  "language": "cs",
+  "entities": {
+    "Default": {
+      "view": {
+        "renderer": "html"
+      },
+      "combatant": {
+        // Životy and mana count down from their maximum. A monster's stat block value (an
+        // integer) is its maximum; a hero stores {current, maximum}.
+        "bars": [
+          {
+            "attribute": "data.hp",
+            "title": "Common.HitPoints",
+            "label": "Abr.HP",
+            "temporary": false
+          },
+          {
+            "attribute": "data.mana",
+            "title": "Common.Mana",
+            "label": "Common.Mana",
+            "temporary": false
+          }
+        ]
+      }
+    },
+    "Monster": {
+      "role": "enemy",
+      "collection": {
+        "detail": "{{data.type|map: 'MonsterType'}}{% if data.level %} · {{'Common.Level'|l}} {{data.level}}{% endif %}{% if data.size %} · {{data.size}}{% endif %}"
+      },
+      "combatant": {
+        "detail": "{{'Abr.HP'|l}} {{data.hp}} · {{'Common.Level'|l}} {{data.level}}"
+      }
+    },
+    "Hero": {
+      "role": "friendly",
+      "collection": {
+        "detail": "{{data.race.name}} {{data.profession.name}}{% if data.level %} · {{'Common.Level'|l}} {{data.level}}{% endif %}"
+      }
+    },
+    "Spell": {
+      "collection": {
+        "detail": "{{data.type|map: 'SpellType'}}{% if data.profession %} · {{data.profession|map: 'ProfessionKey'}}{% endif %}{% if data.level %} · {{'Common.Level'|l}} {{data.level}}{% endif %}"
+      }
+    },
+    "Item": {
+      "collection": {
+        "detail": "{{data.category|map: 'ItemCategory'}}"
+      }
+    },
+    "Profession": {
+      "collection": {
+        "detail": "{% if data.parent %}{{data.parent}}{% else %}{{'Profession.Base'|l}}{% endif %}"
+      }
+    },
+    "Skill": {
+      "collection": {
+        "detail": "{{data.type|map: 'SkillType'}}{% if data.attributes %} · {% for attribute in data.attributes %}{{attribute|map: 'AttributeAbr'}}{% if not forloop.last %}/{% endif %}{% endfor %}{% endif %}"
+      }
+    }
+  },
+  // Iniciativa = 1k6 + OBR, rolled at the start of each fight; views/transforms/*.json compute
+  // data.initiativeBonus from Obratnost
+  "combat": {
+    "initiative": {
+      "mode": "roll",
+      "rollFormula": "1d6 + @entity.data.initiativeBonus"
+    }
+  },
+  "viewThemes": [
+    { "id": "night", "label": "Night (dark interface)" }
+  ]
+}

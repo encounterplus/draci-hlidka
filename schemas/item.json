@@ -1,0 +1,27 @@
+// Equipment, weapons, armor and shields from the equipment tables.
+{
+  "data": {
+    "category": "ItemCategory",
+    "rarity": "ItemRarity",
+    "placement": "ItemPlacement",
+    "weightClass": "WeightClass",
+    "properties": ["ItemProperty"],
+    // weight in kilograms
+    "weight": { "type": "number", "min": 0 },
+    "price": "Price",
+    // how many the price buys (10 arrows)
+    "quantity": { "type": "integer", "min": 0 },
+    // a weapon's útočnost and zranění, and its obrana when parrying
+    "attack": "integer",
+    "damage": "integer",
+    "damageTypes": ["DamageType"],
+    "defense": "integer",
+    // reach in sáhy for melee weapons, short and long range in sáhy for ranged and thrown ones
+    "reach": { "type": "number", "min": 0 },
+    "shortRange": { "type": "integer", "min": 0 },
+    "longRange": { "type": "integer", "min": 0 },
+    // kvalita zbroje and kvalita štítu
+    "armorQuality": "integer",
+    "shieldQuality": "integer"
+  }
+}

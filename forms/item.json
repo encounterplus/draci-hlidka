@@ -1,0 +1,64 @@
+{
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        { "title": "Item.Category", "type": "picker", "attribute": "data.category", "attributeType": "ItemCategory" },
+        { "title": "Item.Rarity", "type": "picker", "attribute": "data.rarity", "attributeType": "ItemRarity" },
+        { "title": "Item.Placement", "type": "picker", "attribute": "data.placement", "attributeType": "ItemPlacement" },
+        { "title": "Item.Properties", "type": "multiPicker", "attribute": "data.properties", "attributeType": "ItemProperty" }
+      ]
+    },
+    {
+      "title": "Common.Price",
+      "type": "group",
+      "fields": [
+        {
+          "type": "hStack",
+          "fields": [
+            { "title": "Coin.Gold", "type": "number", "alignment": "top", "attribute": "data.price.gold" },
+            { "title": "Coin.Silver", "type": "number", "alignment": "top", "attribute": "data.price.silver" },
+            { "title": "Coin.Copper", "type": "number", "alignment": "top", "attribute": "data.price.copper" }
+          ]
+        },
+        { "title": "Item.Count", "type": "number", "attribute": "data.quantity" }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        { "title": "Common.Weight", "type": "decimal", "units": "kg", "attribute": "data.weight" },
+        { "title": "Item.WeightClass", "type": "picker", "attribute": "data.weightClass", "attributeType": "WeightClass" }
+      ]
+    },
+    {
+      // weapons: útočnost, zranění, obrana and reach or range
+      "title": "ItemCategory.Weapon",
+      "type": "group",
+      "fields": [
+        { "title": "Item.Attack", "type": "number", "attribute": "data.attack" },
+        { "title": "Item.Damage", "type": "number", "attribute": "data.damage" },
+        { "title": "Common.DamageType", "type": "multiPicker", "attribute": "data.damageTypes", "attributeType": "DamageType" },
+        { "title": "Item.Defense", "type": "number", "attribute": "data.defense" },
+        { "title": "Item.Reach", "type": "decimal", "attribute": "data.reach" },
+        { "title": "Attack.ShortRange", "type": "number", "attribute": "data.shortRange" },
+        { "title": "Attack.LongRange", "type": "number", "attribute": "data.longRange" }
+      ]
+    },
+    {
+      "title": "ItemCategory.Armor",
+      "type": "group",
+      "fields": [
+        { "title": "Item.ArmorQuality", "type": "number", "attribute": "data.armorQuality" },
+        { "title": "Item.ShieldQuality", "type": "number", "attribute": "data.shieldQuality" }
+      ]
+    },
+    {
+      "title": "Common.Description",
+      "type": "group",
+      "fields": [
+        { "type": "textArea", "attribute": "descr" }
+      ]
+    }
+  ]
+}

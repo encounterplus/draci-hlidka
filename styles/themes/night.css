@@ -1,0 +1,35 @@
+/*
+  night view theme: the dark version for the dark app interface; in the light interface the theme
+  steps aside and default.css applies. Headings and labels keep the dragon red, lightened enough to
+  read; the parchment turns to dark leather.
+*/
+@media (prefers-color-scheme: dark) {
+
+  :root[data-view-theme="night"] {
+    --night-text-color: #EADFC4;
+    --red-color: #D0513C;
+    --gold-color: #C69A45;
+
+    --pico-color: var(--night-text-color);
+    --pico-primary: var(--night-text-color);
+    --pico-primary-underline: color-mix(in srgb, var(--night-text-color) 50%, transparent);
+
+    --ink-color: var(--night-text-color);
+    --paper-color: #1D1712;
+    --parchment-color: #2A2018;
+
+    /* tints mix toward the dark page instead of the parchment */
+    --tint-base-color: #1D1712;
+    --tint-amount: 18%;
+
+    main {
+      background: transparent;
+      --pico-h5-color: var(--night-text-color);
+      --pico-h6-color: var(--night-text-color);
+    }
+
+    .tags .tag {
+      background-color: transparent;
+    }
+  }
+}

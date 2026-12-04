@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<main id="spell" class="container-fluid">
+
+  <hgroup>
+    <h1 class="title">{{name}}{% if data.latinName %} <span class="latin">({{data.latinName}})</span>{% endif %}</h1>
+    <p class="subtitle"><span class="list"><span>{{data.type|map: 'SpellType'}}</span>{% if data.profession %}<span>{{data.profession|map: 'ProfessionKey'}}</span>{% endif %}{% if data.specialization %}<span>{{data.specialization}}</span>{% endif %}{% if data.level %}<span>{{'Common.Level'|l}} {{data.level}}</span>{% endif %}</span></p>
+  </hgroup>
+
+  {# the specification block printed above each spell, prayer, trick and recipe #}
+  <dl class="properties">
+    {% for cost in data.costs %}<dt>{{cost.resource}}</dt><dd>{{cost.cost}}{% if cost.additional %} ({{cost.additional}}){% endif %}</dd>{% endfor %}
+    {% if data.base %}<dt>{{'Spell.Base'|l}}</dt><dd>{{data.base}}</dd>{% endif %}
+    {% if data.range %}<dt>{{'Spell.Range'|l}}</dt><dd>{{data.range}}</dd>{% endif %}
+    {% if data.target %}<dt>{{'Spell.Target'|l}}</dt><dd>{{data.target}}</dd>{% endif %}
+    {% if data.duration %}<dt>{{'Spell.Duration'|l}}</dt><dd>{{data.duration}}</dd>{% endif %}
+    {% if data.castingTime %}<dt>{{'Spell.CastingTime'|l}}</dt><dd>{{data.castingTime}}</dd>{% endif %}
+    {% if data.frequency %}<dt>{{'Spell.Frequency'|l}}</dt><dd>{{data.frequency}}</dd>{% endif %}
+    {% if data.usage %}<dt>{{'Spell.Usage'|l}}</dt><dd>{{data.usage}}</dd>{% endif %}
+    {% if data.difficulty %}<dt>{{'Spell.Difficulty'|l}}</dt><dd>{{data.difficulty}}</dd>{% endif %}
+    {% if data.check %}<dt>{{'Spell.Check'|l}}</dt><dd>{{data.check}}</dd>{% endif %}
+    {% if data.damageTypes %}<dt>{{'Common.DamageType'|l}}</dt><dd><span class="list">{% for type in data.damageTypes %}<span>{{type|map: 'DamageType'}}</span>{% endfor %}</span></dd>{% endif %}
+    {% if data.item %}<dt>{{'Spell.Item'|l}}</dt><dd>{{data.item}}{% if data.itemCount > 1 %} ({{data.itemCount}}×){% endif %}</dd>{% endif %}
+  </dl>
+
+  {% if descr %}{{descr|md}}{% endif %}
+
+  {% include "artwork.html" %}
+  {% include "footer.html" %}
+</main>
+{% endblock %}

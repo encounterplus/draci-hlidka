@@ -1,0 +1,43 @@
+// A player character (herní postava), as forms/hero.json edits it. Attribute modifiers and the
+// initiative bonus are calculated by views/transforms/hero.json.
+{
+  "defs": {
+    "Pool": {
+      "current": "integer",
+      "maximum": { "type": "integer", "min": 0 }
+    }
+  },
+  "data": {
+    "player": "string",
+    "level": { "type": "integer", "min": 1, "max": 30, "default": 1 },
+    "xp": { "type": "integer", "min": 0 },
+    // copies of the chosen library entries
+    "race": {
+      "ref": "Race",
+      "properties": {
+        "size": "Size",
+        "ability": "Ability"
+      }
+    },
+    "profession": {
+      "ref": "Profession",
+      "properties": {
+        "abilities": ["Ability"]
+      }
+    },
+    // base attribute values (Síla 14); the modifiers are calculated
+    "attributes": { "map": { "type": "integer", "min": 0 }, "keys": "Attribute" },
+    // životy, and the profession's resource (mana, přízeň, adrenalin…) named by resource
+    "hp": "Pool",
+    "mana": "Pool",
+    "resource": "string",
+    "speed": { "type": "integer", "min": 0 },
+    "skills": ["SkillValue"],
+    "abilities": ["Ability"],
+    "spells": ["string"],
+    "equipment": ["ItemCount"],
+    "money": "Price",
+    "appearance": "text",
+    "backstory": "text"
+  }
+}

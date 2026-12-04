@@ -1,0 +1,11 @@
+{
+  "author" : "Black Tower",
+  "banner" : "dh-banner.png",
+  "descr" : "Dračí Hlídka je česká hra na hrdiny. Vytvoř si postavu jedné ze sedmi ras a šesti povolání a vydej se s družinou do divočiny, podzemních kobek a ruin zapomenutých měst. Hází se k10 na ověření a k6 v boji; životy, mana a zvláštní schopnosti povolání rozhodují, kdo se z dobrodružství vrátí.",
+  "id" : "draci-hlidka",
+  "name" : "Dračí Hlídka",
+  "shortDescr" : "Česká hra na hrdiny od Black Tower.",
+  "shortName" : "Dračí Hlídka",
+  "version" : "0.1.0",
+  "website" : "https://www.dracihlidka.cz"
+}

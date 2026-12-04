@@ -1,0 +1,28 @@
+# CLAUDE.md
+
+Design decisions for the Dračí Hlídka system (`draci-hlidka`). General system guidance is in [../CLAUDE.md](../CLAUDE.md).
+
+## Sources
+
+- Rules: `rules/dh-lite.md` (players' lite rulebook, Pravidla pro začátečníky, Příručka hráče 1.1) and `rules/dh-lite-pj.md` (the game master's, Příručka vypravěče), first level only, converted to Markdown. They're the publisher's text, so `rules/` is git-ignored: a local reference that's never committed. `resources/` (local test artwork) is ignored too.
+- Content and its structure come from the publisher's Sirael API, through `modules/draci-hlidka-lite` (`npm run fetch`, `npm run convert`). The API needs a personal access token; never write one into a file in this repository or the module.
+
+## Language
+
+- Develop in English: keys, schema fields, enum keys, comments and docs.
+- Czech is the primary language, English the translation. `config.json` sets `language: cs`, but the app (5.3.1) didn't apply it as a default; Czech is picked in the system settings. Every key goes into both `lang/cs.json` and `lang/en.json`.
+- Use the handbooks' Czech terms in `lang/cs.json` (Životy, Útočné číslo, Základní obrana, Vyšší moc, Pohyblivost, Zvláštní schopnosti…). Grep `rules/` for the term before inventing one.
+- Content text is never translated.
+
+## Data model
+
+- Enum keys in `types.json` are the Sirael API codes (`basic_equipment`, `short_action`, `magic_creature`…), so the converter copies values without mapping. Keep it that way when the API adds values.
+- Attributes are base values; modifiers are calculated (`modifier` filter). Don't store modifiers.
+- Monster stat blocks are written as printed, like the bestiary: attack and defense lines keep the API's `text` beside their parts.
+- Spells, prayers, tricks and recipes are one `Spell` type, told apart by `data.type` and `data.profession`. Don't add separate entity types for them.
+- Special abilities are embedded in races, professions and monsters (`Ability` in `schemas/partials/common.json`), not entities of their own.
+
+## Views
+
+- Look: dark brown ink (`#3A2203`) on parchment, dragon red (`#9C2B1B`) headings and labels, gold rules, Crimson Text. Monster and hero stat blocks list stats in the bestiary's order.
+- Not shipped yet: change schemas freely, and tell the user which existing data to fix by hand.

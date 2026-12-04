@@ -1,0 +1,10 @@
+{% if notes %}
+<h3>{{'Common.Notes'|l}}</h3>
+{{notes|md}}
+{% endif %}
+
+{% if image %}
+<div class="artwork">
+  <a href="{{image|resolvePath}}" target="_blank"><img src="{{image|resolvePath}}" /></a>
+</div>
+{% endif %}

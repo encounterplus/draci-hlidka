@@ -1,0 +1,10 @@
+{
+  "id": "draci-hlidka",
+  "name": "Dračí Hlídka",
+  "type": "system",
+  "version": "0.1.0",
+  "description": "Česká hra na hrdiny od Black Tower.",
+  "compatibility": {
+    "minimum": "5.2.0"
+  }
+}

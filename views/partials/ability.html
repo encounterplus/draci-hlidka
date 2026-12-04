@@ -1,0 +1,12 @@
+{# one special ability: schemas/partials/common.json Ability, as `ability` #}
+<div class="ability">
+  <h5>{{ability.name}}{% if ability.actionLength and ability.actionLength != 'passive' %} <span class="cost">{{ability.actionLength|map: 'ActionLength'}}</span>{% endif %}</h5>
+  {% if ability.check %}<p class="check">{{ability.check}}</p>{% endif %}
+  {% if ability.text %}{{ability.text|md}}{% endif %}
+  {% for skill in ability.skills %}
+  <div class="ability-skill">
+    <h6>{{skill.name}}</h6>
+    {% if skill.check %}<p class="check">{{skill.check}}</p>{% endif %}
+  </div>
+  {% endfor %}
+</div>

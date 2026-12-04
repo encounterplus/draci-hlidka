@@ -1,0 +1,26 @@
+// A playable race (rasa): its size, build, base attributes and racial ability.
+{
+  "data": {
+    "size": "Size",
+    // height in metres and weight in kilograms
+    "height": {
+      "properties": {
+        "min": { "type": "number", "min": 0 },
+        "max": { "type": "number", "min": 0 }
+      }
+    },
+    "weight": {
+      "properties": {
+        "min": { "type": "number", "min": 0 },
+        "max": { "type": "number", "min": 0 }
+      }
+    },
+    // pohyblivost in sáhy; a hero adds OBR
+    "speed": { "type": "integer", "min": 0 },
+    "speedAir": { "type": "integer", "min": 0 },
+    "speedWater": { "type": "integer", "min": 0 },
+    // the base each attribute starts at before the roll
+    "attributes": { "map": "integer", "keys": "Attribute" },
+    "ability": "Ability"
+  }
+}

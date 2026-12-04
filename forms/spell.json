@@ -1,0 +1,58 @@
+{
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        { "title": "Common.Type", "type": "picker", "attribute": "data.type", "attributeType": "SpellType" },
+        { "title": "Entity.Profession", "type": "picker", "attribute": "data.profession", "attributeType": "ProfessionKey" },
+        { "title": "Spell.Specialization", "attribute": "data.specialization" },
+        { "title": "Spell.LatinName", "attribute": "data.latinName" },
+        { "title": "Common.Level", "type": "number", "attribute": "data.level" }
+      ]
+    },
+    {
+      // what casting costs, per resource: "Mana 4", "Vázaná mana 0" and "Suroviny 35"
+      "title": "Spell.Costs",
+      "type": "list",
+      "attribute": "data.costs",
+      "fields": [
+        { "placeholder": "Profession.Resource", "attribute": "resource" },
+        { "placeholder": "Spell.Cost", "attribute": "cost" },
+        { "placeholder": "Spell.AdditionalCost", "attribute": "additional" }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        { "title": "Spell.Base", "attribute": "data.base" },
+        { "title": "Spell.Range", "attribute": "data.range" },
+        { "title": "Spell.Target", "attribute": "data.target" },
+        { "title": "Spell.Duration", "attribute": "data.duration" },
+        { "title": "Spell.CastingTime", "attribute": "data.castingTime" },
+        { "title": "Spell.CastingTimeRounds", "type": "decimal", "attribute": "data.castingTimeRounds" },
+        { "title": "Spell.Frequency", "attribute": "data.frequency" },
+        { "title": "Spell.Usage", "attribute": "data.usage" },
+        { "title": "Spell.Difficulty", "attribute": "data.difficulty" },
+        { "title": "Spell.AdditionalDifficulty", "type": "number", "attribute": "data.additionalDifficulty" },
+        { "title": "Spell.Check", "attribute": "data.check" },
+        { "title": "Common.DamageType", "type": "multiPicker", "attribute": "data.damageTypes", "attributeType": "DamageType" }
+      ]
+    },
+    {
+      // what a recipe makes
+      "type": "group",
+      "visibleIf": "data.type == 'recipe'",
+      "fields": [
+        { "title": "Spell.Item", "attribute": "data.item" },
+        { "title": "Spell.ItemCount", "type": "number", "attribute": "data.itemCount" }
+      ]
+    },
+    {
+      "title": "Common.Description",
+      "type": "group",
+      "fields": [
+        { "type": "textArea", "attribute": "descr" }
+      ]
+    }
+  ]
+}

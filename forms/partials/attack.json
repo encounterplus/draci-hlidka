@@ -1,0 +1,37 @@
+{
+  // a monster's attack line: Attack in schemas/partials/common.json. The line as printed is what
+  // the stat block shows; the numbers are its parts.
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        { "placeholder": "Common.Name", "attribute": "name" },
+        { "title": "Common.Type", "type": "picker", "attribute": "type", "attributeType": "AttackType" },
+        { "title": "Attack.Text", "attribute": "text" }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        { "title": "Attack.AttributeBonus", "type": "number", "attribute": "attributeBonus" },
+        { "title": "Item.Attack", "type": "number", "attribute": "attack" },
+        { "title": "Attack.AttackBonus", "type": "number", "attribute": "attackBonus" },
+        { "title": "Item.Damage", "type": "number", "attribute": "damage" },
+        { "title": "Attack.DamageBonus", "type": "number", "attribute": "damageBonus" },
+        { "title": "Common.DamageType", "type": "multiPicker", "attribute": "damageTypes", "attributeType": "DamageType" },
+        { "title": "Attack.Times", "type": "number", "attribute": "times" }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        { "title": "Attack.Hands", "type": "picker", "attribute": "hands", "attributeType": "Hands" },
+        { "title": "ItemProperty.TwoHanded", "type": "toggle", "attribute": "twoHanded" },
+        { "title": "Attack.UsesStrength", "type": "toggle", "attribute": "usesStrength" },
+        { "title": "Item.Reach", "type": "decimal", "attribute": "reach", "visibleIf": "type != 'ranged'" },
+        { "title": "Attack.ShortRange", "type": "number", "attribute": "shortRange", "visibleIf": "type != 'melee'" },
+        { "title": "Attack.LongRange", "type": "number", "attribute": "longRange", "visibleIf": "type != 'melee'" }
+      ]
+    }
+  ]
+}

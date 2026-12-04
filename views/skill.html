@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<main id="skill" class="container-fluid">
+
+  <hgroup>
+    <h1 class="title">{{name}}{% if data.attributes %} <span class="latin">(<span class="list slash">{% for attribute in data.attributes %}<span>{{attribute|map: 'AttributeAbr'}}</span>{% endfor %}</span>)</span>{% endif %}</h1>
+    <p class="subtitle"><span class="list">{% if data.type %}<span>{{data.type|map: 'SkillType'}}</span>{% else %}<span>{{'Entity.Skill'|l}}</span>{% endif %}{% if data.knowledge %}<span>{{'Skill.Knowledge'|l}}</span>{% endif %}{% if data.profession %}<span>{{data.profession}}</span>{% endif %}</span></p>
+  </hgroup>
+
+  <dl class="properties">
+    {% if data.check %}<dt>{{'Spell.Check'|l}}</dt><dd>{{data.check}}</dd>{% endif %}
+    {% if data.ability %}<dt>{{'Skill.Ability'|l}}</dt><dd>{{data.ability}}</dd>{% endif %}
+    {% if data.level > 1 %}<dt>{{'Common.Level'|l}}</dt><dd>{{data.level}}</dd>{% endif %}
+  </dl>
+
+  {% if descr %}{{descr|md}}{% endif %}
+
+  {% include "artwork.html" %}
+  {% include "footer.html" %}
+</main>
+{% endblock %}

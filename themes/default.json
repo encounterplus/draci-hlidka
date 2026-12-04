@@ -1,0 +1,110 @@
+{
+  "debug": false,
+  "tintColor": "#3a2203",
+  "primaryColor": "#9C2B1B",
+  "textColor": "#3a2203",
+  "dividerColor": "#cccccc",
+  "bgColor": "#CEBC8D",
+  "bgImage": "/images/paper5.png",
+  "fieldStyles": {
+    "default": {
+      "layout": "leading",
+      "padding": [0],
+      "alignment": "top",
+      "titleWidth": 120,
+      "titleSuffix": ":",
+      "title": {
+        "font": "Georgia Bold",
+        "size": 16,
+        "lineSpacing": 4,
+        "alignment": "topLeading",
+        "padding": [0, 0, 0, 8],
+      },
+      "body": {
+        "font": "Georgia",
+        "lineSpacing": 4,
+        "size": 16,
+        "alignment": "topLeading",
+      }
+    },
+  },
+  "textStyles": {
+    "body": {
+      "font": "Georgia",
+      "size": 16,
+      "lineSpacing": 6
+      // "lineHeight": 24,
+    },
+    "label": {
+      "font": "Georgia",
+      "color": "#3a2203",
+      "size": 16
+    },
+    "title": {
+      "font": "Georgia-Bold",
+      "color": "#3a2203",
+      "case": "uppercase",
+      "size": 24
+    },
+    "title2": {
+      "font": "Georgia-Italic",
+      "color": "#3a2203",
+      "size": 22
+    },
+    "subtitle": {
+      "font": "Georgia-Italic",
+      "size": 15
+    },
+    "heading": {
+      "font": "Georgia-Bold",
+      "color": "#3a2203",
+      "case": "uppercase",
+    },
+    "heading1": {
+      "font": "Georgia-Bold",
+      "color": "#3a2203",
+      "case": "uppercase",
+      "size": 23
+    },
+    "heading2": {
+      "font": "Georgia-Bold",
+      "color": "#3a2203",
+      "case": "uppercase",
+      "lineHeight": 40,
+      "size": 22,
+    },
+    "heading3": {
+      "font": "Georgia-Bold",
+      "color": "#3a2203",
+      "case": "uppercase",
+      "lineHeight": 40,
+      "size": 20
+    },
+    "heading4": {
+      "font": "Georgia-Bold",
+      "color": "#3a2203",
+      "case": "uppercase",
+      "size": 18
+    },
+    "heading5": {
+      "font": "Georgia-Bold",
+      "color": "#3a2203",
+      "case": "uppercase",
+      "size": 16
+    },
+    "heading6": {
+      "font": "Georgia-Bold",
+      "color": "#3a2203",
+      "size": 16
+    },
+    "footer": {
+      "font": "Georgia",
+      "size": 18,
+      "alignment": "center",
+    },
+    "icons": {
+      "font": "Georgia",
+      "size": 50,
+    },
+  }
+}

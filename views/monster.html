@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<main id="monster" class="container-fluid">
+
+  {# the stat block in the bestiary's order: Životy, Úroveň, Vyšší moc, Atributy, Pohyblivost,
+     Velikost, Útočné číslo, Základní obrana, Obranné číslo, Zvláštní schopnosti, Rezistence,
+     Imunita, Slabina, Výskyt, Zkušenosti; then the description #}
+  <section class="stat-block">
+    {% if token %}
+    <a class="token" href="{{token|resolvePath}}" target="_blank"><img src="{{token|resolvePath}}" /></a>
+    {% endif %}
+
+    <hgroup>
+      <h1 class="title">{{name}}</h1>
+      <p class="subtitle"><span class="list">{% if data.type %}<span>{{data.type|map: 'MonsterType'}}</span>{% endif %}{% for kind in data.kinds %}<span>{{kind|map: 'MonsterKind'}}</span>{% endfor %}</span></p>
+    </hgroup>
+
+    <dl class="stats">
+      <dt>{{'Common.HitPoints'|l}}</dt><dd>{% if data.hpText %}{{data.hpText}}{% else %}{{data.hp|default: '–'}}{% endif %}</dd>
+      {% if data.mana or data.manaText %}<dt>{{'Common.Mana'|l}}</dt><dd>{% if data.manaText %}{{data.manaText}}{% else %}{{data.mana}}{% endif %}</dd>{% endif %}
+      <dt>{{'Common.Level'|l}}</dt><dd>{{data.level|default: '–'}}</dd>
+      {% if data.higherPower %}<dt>{{'Monster.HigherPower'|l}}</dt><dd>{{data.higherPower}}</dd>{% endif %}
+      {% if data.challenge %}<dt>{{'Monster.Challenge'|l}}</dt><dd>{{data.challenge}}</dd>{% endif %}
+    </dl>
+
+    {% include "attributes.html" data %}
+
+    <dl class="stats">
+      <dt>{{'Common.Speed'|l}}</dt>
+      <dd>{% if data.speedText %}{{data.speedText}}{% else %}<span class="list">{% if data.speed %}<span>{{data.speed}}</span>{% endif %}{% if data.speedAir %}<span>{{'Speed.Air'|l}} {{data.speedAir}}</span>{% endif %}{% if data.speedWater %}<span>{{'Speed.Water'|l}} {{data.speedWater}}</span>{% endif %}</span>{% endif %}</dd>
+      <dt>{{'Common.Size'|l}}</dt><dd>{{data.size|default: '–'}}{% if data.sizeMin and data.sizeMax %} ({{data.sizeMin}}–{{data.sizeMax}}){% endif %}</dd>
+
+      {% if data.attacks %}
+      <dt>{{'Monster.AttackNumber'|l}}</dt>
+      <dd>{% for attack in data.attacks %}<div>{{attack.text}}{% if attack.times > 1 %} {{attack.times}}×{% endif %}</div>{% endfor %}</dd>
+      {% endif %}
+
+      {% if data.defenses %}
+      <dt>{{'Monster.BasicDefense'|l}}</dt>
+      <dd>{% for defense in data.defenses %}{% if defense.type == 'basic' %}<div>{{defense.text}}</div>{% endif %}{% endfor %}</dd>
+      <dt>{{'Monster.DefenseNumber'|l}}</dt>
+      <dd>{% for defense in data.defenses %}{% if defense.type != 'basic' %}<div>{{defense.text}}{% if defense.times > 1 %} {{defense.times}}×{% endif %}</div>{% endif %}{% endfor %}</dd>
+      {% endif %}
+
+      {% if data.abilities %}<dt>{{'Common.SpecialAbilities'|l}}</dt><dd><span class="list">{% for ability in data.abilities %}<span>{{ability.name}}</span>{% endfor %}</span></dd>{% endif %}
+      {% if data.skills %}<dt>{{'Common.Skills'|l}}</dt><dd><span class="list">{% for skill in data.skills %}<span>{{skill.name}} {{skill.value}}</span>{% endfor %}</span></dd>{% endif %}
+      {% if data.resistances %}<dt>{{'Monster.Resistances'|l}}</dt><dd>{{data.resistances|join: ', '}}</dd>{% endif %}
+      {% if data.immunities %}<dt>{{'Monster.Immunities'|l}}</dt><dd>{{data.immunities|join: ', '}}</dd>{% endif %}
+      {% if data.weaknesses %}<dt>{{'Monster.Weaknesses'|l}}</dt><dd>{{data.weaknesses|join: ', '}}</dd>{% endif %}
+      {% if data.places %}<dt>{{'Monster.Places'|l}}</dt><dd>{{data.places|join: ', '}}</dd>{% endif %}
+      {% if data.frequency %}<dt>{{'Monster.Frequency'|l}}</dt><dd>{{data.frequency}}</dd>{% endif %}
+      {% if data.domesticationDifficulty %}<dt>{{'Monster.DomesticationDifficulty'|l}}</dt><dd>{{data.domesticationDifficulty}}</dd>{% endif %}
+      <dt>{{'Common.Experience'|l}}</dt><dd>{{data.xp|default: '–'}}</dd>
+    </dl>
+
+    {% if data.spellsText %}<p><strong>{{'Entity.Spell.many'|l}}:</strong> {{data.spellsText}}</p>{% endif %}
+
+    {% if data.abilities %}
+    <div class="abilities">
+      <h4>{{'Common.SpecialAbilities'|l}}</h4>
+      {% for ability in data.abilities %}{% include "ability.html" %}{% endfor %}
+    </div>
+    {% endif %}
+  </section>
+
+  {% if descr %}{{descr|md}}{% endif %}
+
+  {% include "artwork.html" %}
+  {% include "footer.html" %}
+</main>
+{% endblock %}

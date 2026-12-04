@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<main id="profession" class="container-fluid">
+
+  <hgroup>
+    <h1 class="title">{{name}}</h1>
+    <p class="subtitle">{% if data.parent %}{{'Profession.SpecializationOf'|l}} {{data.parent}}{% else %}{{'Profession.Base'|l}}{% endif %}{% if data.level > 1 %} · {{'Common.Level'|l}} {{data.level}}{% endif %}</p>
+  </hgroup>
+
+  <dl class="properties">
+    {% if data.attributes %}<dt>{{'Profession.AttributeBonus'|l}}</dt><dd><span class="list">{% if data.attributes.strength %}<span>{{'AttributeAbr.Strength'|l}} {{data.attributes.strength|signed}}</span>{% endif %}{% if data.attributes.dexterity %}<span>{{'AttributeAbr.Dexterity'|l}} {{data.attributes.dexterity|signed}}</span>{% endif %}{% if data.attributes.constitution %}<span>{{'AttributeAbr.Constitution'|l}} {{data.attributes.constitution|signed}}</span>{% endif %}{% if data.attributes.intelligence %}<span>{{'AttributeAbr.Intelligence'|l}} {{data.attributes.intelligence|signed}}</span>{% endif %}{% if data.attributes.charisma %}<span>{{'AttributeAbr.Charisma'|l}} {{data.attributes.charisma|signed}}</span>{% endif %}</span></dd>{% endif %}
+    {% if data.hitDice %}<dt>{{'Profession.HitDice'|l}}</dt><dd>{{data.hitDice}}</dd>{% endif %}
+    {% if data.skillPointsPerLevel %}<dt>{{'Profession.SkillPointsPerLevel'|l}}</dt><dd>{{data.skillPointsPerLevel}}</dd>{% endif %}
+    {% if data.spellsPerLevel %}<dt>{{'Profession.SpellsPerLevel'|l}}</dt><dd>{{data.spellsPerLevel}}</dd>{% endif %}
+    {% if data.money.gold or data.money.silver or data.money.copper %}<dt>{{'Profession.StartingMoney'|l}}</dt><dd><span class="list coins">{% if data.money.gold %}<span>{{data.money.gold}} {{'Abr.Gold'|l}}</span>{% endif %}{% if data.money.silver %}<span>{{data.money.silver}} {{'Abr.Silver'|l}}</span>{% endif %}{% if data.money.copper %}<span>{{data.money.copper}} {{'Abr.Copper'|l}}</span>{% endif %}</span></dd>{% endif %}
+    {% for resource in data.resources %}<dt>{{'Profession.Resource'|l}}</dt><dd>{{resource.name}}{% if resource.attribute and resource.attribute != 'none' %} ({{resource.attribute|map: 'AttributeAbr'}}){% endif %}</dd>{% endfor %}
+  </dl>
+
+  {% if data.skills %}
+  <dl class="properties skills">
+    <dt>{{'ProfessionSkillType.Close'|l}}</dt><dd><span class="list">{% for skill in data.skills %}{% if skill.type == 'close' %}<span>{{skill.name}}</span>{% endif %}{% endfor %}</span></dd>
+    <dt>{{'ProfessionSkillType.Professional'|l}}</dt><dd><span class="list">{% for skill in data.skills %}{% if skill.type == 'professional' %}<span>{{skill.name}}</span>{% endif %}{% endfor %}</span></dd>
+    <dt>{{'ProfessionSkillType.Recommended'|l}}</dt><dd><span class="list">{% for skill in data.skills %}{% if skill.type == 'recommended' %}<span>{{skill.name}}</span>{% endif %}{% endfor %}</span></dd>
+  </dl>
+  {% endif %}
+
+  {% if descr %}{{descr|md}}{% endif %}
+
+  {% if data.resources %}
+  <div class="resources">
+    {% for resource in data.resources %}
+    <h4>{{resource.name}}</h4>
+    {{resource.text|md}}
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if data.abilities %}
+  <div class="abilities">
+    <h4>{{'Common.SpecialAbilities'|l}}</h4>
+    {% for ability in data.abilities %}{% include "ability.html" %}{% endfor %}
+  </div>
+  {% endif %}
+
+  {% if data.equipment %}
+  <h4>{{'Profession.Equipment'|l}}</h4>
+  <ul class="equipment">
+    {% for item in data.equipment %}<li>{{item.name}}{% if item.quantity > 1 %} ({{item.quantity}}×){% endif %}</li>{% endfor %}
+  </ul>
+  {% endif %}
+
+  {% include "artwork.html" %}
+  {% include "footer.html" %}
+</main>
+{% endblock %}

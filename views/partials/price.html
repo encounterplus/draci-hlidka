@@ -1,0 +1,2 @@
+{# a Price as `price` (include with `data`): "2 zl 5 st"; the comma-free spacing is drawn by .list.coins #}
+<span class="list coins">{% if price.gold %}<span>{{price.gold}} {{'Abr.Gold'|l}}</span>{% endif %}{% if price.silver %}<span>{{price.silver}} {{'Abr.Silver'|l}}</span>{% endif %}{% if price.copper %}<span>{{price.copper}} {{'Abr.Copper'|l}}</span>{% endif %}</span>

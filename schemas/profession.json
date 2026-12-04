@@ -1,0 +1,34 @@
+// A profession (povolání): a base profession of the first level, or a specialization that
+// branches from one (data.parent) at a higher level.
+{
+  "defs": {
+    // a resource the profession's abilities spend: adrenalin, duševní síla, mana, přízeň…
+    // attribute is the one its maximum grows with; maximum is false for a resource with no cap
+    "Resource": {
+      "name": "string",
+      "attribute": "Attribute",
+      "maximum": "boolean",
+      "text": "text"
+    },
+    "ProfessionSkill": {
+      "name": "string",
+      "type": "ProfessionSkillType"
+    }
+  },
+  "data": {
+    "parent": "string",
+    "level": { "type": "integer", "min": 1 },
+    // the bonus each attribute gets from the profession
+    "attributes": { "map": "integer", "keys": "Attribute" },
+    // životy gained per level
+    "hitDice": "dice",
+    "skillPointsPerLevel": { "type": "integer", "min": 0 },
+    "spellsPerLevel": { "type": "integer", "min": 0 },
+    // starting money
+    "money": "Price",
+    "skills": ["ProfessionSkill"],
+    "abilities": ["Ability"],
+    "resources": ["Resource"],
+    "equipment": ["ItemCount"]
+  }
+}

@@ -24,5 +24,5 @@ Design decisions for the Dračí Hlídka system (`draci-hlidka`). General system
 
 ## Views
 
-- Look: dark brown ink (`#3A2203`) on parchment, dragon red (`#9C2B1B`) headings and labels, gold rules, Crimson Text. Monster and hero stat blocks list stats in the bestiary's order.
+- Look: dark brown ink (`#3A2203`) on parchment, dragon red (`#9C2B1B`) headings and labels, gold rules, Crimson Text. Monster and character stat blocks list stats in the bestiary's order.
 - Not shipped yet: change schemas freely, and tell the user which existing data to fix by hand.

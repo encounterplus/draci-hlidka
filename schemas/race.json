@@ -15,7 +15,7 @@
         "max": { "type": "number", "min": 0 }
       }
     },
-    // pohyblivost in sáhy; a hero adds OBR
+    // pohyblivost in sáhy; a character adds OBR
     "speed": { "type": "integer", "min": 0 },
     "speedAir": { "type": "integer", "min": 0 },
     "speedWater": { "type": "integer", "min": 0 },

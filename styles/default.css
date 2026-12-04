@@ -8,7 +8,7 @@
    4. page layout & typography
    5. content elements: lists, properties, tables, blockquotes
    6. generic components: tags, artwork, footer, table header
-   7. stat block: monsters and the hero GM card
+   7. stat block: monsters and the character GM card
    8. attributes row
    9. abilities
   10. rules pages (module pages, HTML from the Sirael API)
@@ -370,7 +370,7 @@ footer .source {
 
 /******** 7. Stat Block ********/
 
-/* monsters and the hero GM card: a parchment panel framed by gold rules above and below, the
+/* monsters and the character GM card: a parchment panel framed by gold rules above and below, the
    stats as label and value lines in the bestiary's order */
 .stat-block {
   --pico-typography-spacing-vertical: 0.3rem;

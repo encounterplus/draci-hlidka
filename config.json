@@ -9,7 +9,7 @@
       },
       "combatant": {
         // Životy and mana count down from their maximum. A monster's stat block value (an
-        // integer) is its maximum; a hero stores {current, maximum}.
+        // integer) is its maximum; a character stores {current, maximum}.
         "bars": [
           {
             "attribute": "data.hp",
@@ -35,7 +35,7 @@
         "detail": "{{'Abr.HP'|l}} {{data.hp}} · {{'Common.Level'|l}} {{data.level}}"
       }
     },
-    "Hero": {
+    "Character": {
       "role": "friendly",
       "collection": {
         "detail": "{{data.race.name}} {{data.profession.name}}{% if data.level %} · {{'Common.Level'|l}} {{data.level}}{% endif %}"

@@ -1,4 +1,4 @@
-// Values calculated from what the hero stores (schemas/hero.json).
+// Values calculated from what the character stores (schemas/character.json).
 {
   "attributes": [
     {

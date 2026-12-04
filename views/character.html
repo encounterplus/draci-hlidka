@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% block content %}
-<main id="hero" class="container-fluid">
+<main id="character" class="container-fluid">
 
-  {# the GM card: what the table needs at a glance; forms/hero.json edits it #}
+  {# the GM card: what the table needs at a glance; forms/character.json edits it #}
   <section class="stat-block">
     {% if token %}
     <a class="token" href="{{token|resolvePath}}" target="_blank"><img src="{{token|resolvePath}}" /></a>
@@ -43,14 +43,14 @@
     {% endif %}
 
     {% if data.equipment or data.money.gold or data.money.silver or data.money.copper %}
-    <h4>{{'Hero.Equipment'|l}}</h4>
+    <h4>{{'Character.Equipment'|l}}</h4>
     {% if data.equipment %}<p><span class="list">{% for item in data.equipment %}<span>{{item.name}}{% if item.quantity > 1 %} ({{item.quantity}}×){% endif %}</span>{% endfor %}</span></p>{% endif %}
-    {% if data.money.gold or data.money.silver or data.money.copper %}<p><strong>{{'Hero.Money'|l}}:</strong> <span class="list coins">{% if data.money.gold %}<span>{{data.money.gold}} {{'Abr.Gold'|l}}</span>{% endif %}{% if data.money.silver %}<span>{{data.money.silver}} {{'Abr.Silver'|l}}</span>{% endif %}{% if data.money.copper %}<span>{{data.money.copper}} {{'Abr.Copper'|l}}</span>{% endif %}</span></p>{% endif %}
+    {% if data.money.gold or data.money.silver or data.money.copper %}<p><strong>{{'Character.Money'|l}}:</strong> <span class="list coins">{% if data.money.gold %}<span>{{data.money.gold}} {{'Abr.Gold'|l}}</span>{% endif %}{% if data.money.silver %}<span>{{data.money.silver}} {{'Abr.Silver'|l}}</span>{% endif %}{% if data.money.copper %}<span>{{data.money.copper}} {{'Abr.Copper'|l}}</span>{% endif %}</span></p>{% endif %}
     {% endif %}
   </section>
 
-  {% if data.appearance %}<h4>{{'Hero.Appearance'|l}}</h4>{{data.appearance|md}}{% endif %}
-  {% if data.backstory %}<h4>{{'Hero.Backstory'|l}}</h4>{{data.backstory|md}}{% endif %}
+  {% if data.appearance %}<h4>{{'Character.Appearance'|l}}</h4>{{data.appearance|md}}{% endif %}
+  {% if data.backstory %}<h4>{{'Character.Backstory'|l}}</h4>{{data.backstory|md}}{% endif %}
   {% if descr %}{{descr|md}}{% endif %}
 
   {% include "artwork.html" %}

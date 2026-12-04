@@ -10,10 +10,10 @@
   },
   {
     // a player character
-    "name": "Hero",
-    "label": "hero",
+    "name": "Character",
+    "label": "character",
     "collection": {
-      "label": "heroes"
+      "label": "characters"
     },
     "loadable": true,
     "standalone": true

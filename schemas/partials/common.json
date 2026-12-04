@@ -58,12 +58,12 @@
     "silver": { "type": "integer", "min": 0 },
     "copper": { "type": "integer", "min": 0 }
   },
-  // a skill a monster or hero has, with its value (stupeň zvládnutí for heroes)
+  // a skill a monster or character has, with its value (stupeň zvládnutí for characters)
   "SkillValue": {
     "name": "string",
     "value": "integer"
   },
-  // an item and how many: a profession's starting equipment, a hero's inventory
+  // an item and how many: a profession's starting equipment, a character's inventory
   "ItemCount": {
     "name": "string",
     "quantity": { "type": "integer", "min": 0 }

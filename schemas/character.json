@@ -1,5 +1,5 @@
-// A player character (herní postava), as forms/hero.json edits it. Attribute modifiers and the
-// initiative bonus are calculated by views/transforms/hero.json.
+// A player character (herní postava), as forms/character.json edits it. Attribute modifiers and the
+// initiative bonus are calculated by views/transforms/character.json.
 {
   "defs": {
     "Pool": {

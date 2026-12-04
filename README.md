@@ -2,7 +2,7 @@
 
 # Dračí Hlídka game system for Encounter+
 
-Game system for **Dračí Hlídka** ("Dragon Watch"), a Czech fantasy roleplaying game published by Black Tower ([dracihlidka.cz](https://www.dracihlidka.cz)). Heroes of seven races and six professions explore the wilderness, dungeons and ruins; checks roll 1k10 + attribute modifier + skill degree, attacks add 1k6 to the attack number.
+Game system for **Dračí Hlídka** ("Dragon Watch"), a Czech fantasy roleplaying game published by Black Tower ([dracihlidka.cz](https://www.dracihlidka.cz)). Characters of seven races and six professions explore the wilderness, dungeons and ruins; checks roll 1k10 + attribute modifier + skill degree, attacks add 1k6 to the attack number.
 
 The game is Czech, so the system is too: Czech is the default language and English is a translation. The system itself, its keys, schemas and code, is written in English.
 
@@ -13,7 +13,7 @@ The system holds definitions only. The rules text and content (races, profession
 | Entity | Label | Contents |
 | --- | --- | --- |
 | Monster | `monster` | Monsters and NPCs (cizí postavy), as the bestiary prints a stat block |
-| Hero | `hero` | Player characters: race and profession copies, attributes, hit points, mana, skills, equipment |
+| Character | `character` | Player characters: race and profession copies, attributes, hit points, mana, skills, equipment |
 | Spell | `spell` | Spells, cleric prayers, warrior tricks and alchemist recipes (`data.type`), by profession (`data.profession`) |
 | Item | `item` | Equipment, weapons, armor and shields |
 | Race | `race` | The seven playable races |
@@ -52,6 +52,6 @@ While the app runs, views render with real data at `http://localhost:8080/<label
 ## Mechanics in the data
 
 - **Attributes** are stored as base values (Síla 14). Modifiers are `floor(value / 2) - 5`, the template filter `modifier`, so views compute them.
-- **Initiative** is 1k6 + OBR: `views/transforms/monster.json` and `hero.json` compute `data.initiativeBonus` from Obratnost.
-- **Combat bars** are `data.hp` (Životy) and `data.mana`. A monster stores the maximum as an integer, a hero stores `{current, maximum}`.
+- **Initiative** is 1k6 + OBR: `views/transforms/monster.json` and `character.json` compute `data.initiativeBonus` from Obratnost.
+- **Combat bars** are `data.hp` (Životy) and `data.mana`. A monster stores the maximum as an integer, a character stores `{current, maximum}`.
 - **Monster attack and defense lines** keep the printed text (`(0 +4/+1) = 4/+1 (krátký meč)`) next to the numbers it's made of.

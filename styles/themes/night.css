@@ -31,5 +31,10 @@
     .tags .tag {
       background-color: transparent;
     }
+
+    /* no shadow under the properties and stats boxes: the ink is light here, so it would glow */
+    :is(dl.properties, .stats-grid) {
+      box-shadow: none;
+    }
   }
 }

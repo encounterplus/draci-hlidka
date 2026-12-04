@@ -118,7 +118,7 @@ main:not(#page) {
   &::after {
     content: "";
     display: block;
-    height: 23px;
+    height: 18px;
     margin-inline: calc(-1 * var(--pico-spacing));
     background-repeat: repeat-x;
     background-size: auto 100%;
@@ -148,18 +148,18 @@ h1, h2, h3, h4 {
 h1 { --pico-font-size: 2rem; --pico-line-height: 1.1; --pico-font-weight: 700; --pico-typography-spacing-top: 0rem; }
 h2 { --pico-font-size: 1.65rem; --pico-line-height: 1.15; --pico-font-weight: 700; --pico-typography-spacing-top: 1.5rem; }
 h3 { --pico-font-size: 1.35rem; --pico-line-height: 1.2; --pico-font-weight: 700; --pico-typography-spacing-top: 1.2rem; }
-h4 { --pico-font-size: 1.15rem; --pico-line-height: 1.2; --pico-font-weight: 700; --pico-typography-spacing-top: 0.9rem; }
+h4 { --pico-font-size: 1.08rem; --pico-line-height: 1.2; --pico-font-weight: 700; --pico-typography-spacing-top: 0.9rem; }
 h5 { --pico-font-size: 1.05rem; --pico-line-height: 1.25; --pico-font-weight: 700; --pico-typography-spacing-top: 0.6rem; }
 h6 { --pico-font-size: 1rem; --pico-line-height: 1.25; --pico-font-weight: 700; --pico-typography-spacing-top: 0.4rem; }
 
 /* section headings sit on a red rule, set off from the text above */
 main h2,
-main h4:not(.stat-block *) {
+main h4 {
   padding-bottom: 0.15rem;
   border-bottom: 1.5px solid var(--primary-color);
 }
 
-main h4:not(.stat-block *) {
+main h4 {
   margin-top: 1.2rem;
 }
 
@@ -258,6 +258,8 @@ dl.stats {
   display: grid;
   grid-template-columns: var(--label-width) 1fr;
   gap: 0rem 0rem;
+  /* the rows sit closer than body text lines; no gap, so the line height is the row spacing */
+  line-height: 1.2;
 
   dt {
     font-weight: 700;
@@ -286,7 +288,9 @@ dl.properties,
   border-top: 1.5px solid var(--primary-color);
   border-bottom: 1.5px solid var(--primary-color);
   /* the tint half see-through, so it stays close to the page */
-  background-color: color-mix(in srgb, var(--primary-bg-color) 45%, transparent);
+  background-color: color-mix(in srgb, var(--primary-bg-color) 65%, transparent);
+  /* a faint ink shadow, lifting the box off the page */
+  /* box-shadow: 0 1px 4px color-mix(in srgb, var(--ink-color) 18%, transparent); */
 }
 
 dl.properties:empty {
@@ -454,20 +458,10 @@ main > .token {
    bestiary's order, followed by the special abilities */
 .stat-block {
   --pico-typography-spacing-vertical: 0.3rem;
-  /* tighter than the body text, so the stat lines read as one block */
-  line-height: 1.25;
+  /* SPECIAL ABILITIES, SKILLS: the normal section heading on its red rule, in ink */
+  --pico-h4-color: var(--ink-color);
 
   margin: 0 0 1rem;
-
-  /* SPECIAL ABILITIES, SKILLS: centered, tracked out, over a gold rule */
-  h4 {
-    --pico-font-size: 0.95rem;
-    margin: 0.8rem 0 0.4rem;
-    padding-bottom: 0.2rem;
-    text-align: center;
-    letter-spacing: 0.12em;
-    border-bottom: 1.5px solid var(--decor-color);
-  }
 
   a {
     color: inherit;

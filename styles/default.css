@@ -35,10 +35,11 @@
   --pico-typography-spacing-vertical: 0.6rem;
 
   /* default font size, scaled by the app's --font-scale; the serif sets small, so a step up */
-  --font-size: 100%;
+  /* --font-size: 106.25%; */
+  --font-size: 112.5%;
   --pico-font-size: calc(var(--font-size, 100%) * var(--font-scale, 1));
 
-  line-height: 1.4;
+  line-height: 1.2;
   overscroll-behavior-x: none;
 
   /* the handbooks: dark brown ink on parchment, headings and rules in dragon red */
@@ -49,7 +50,7 @@
   --gold-color: #B98A2E;
   --gray-color: #A89A7A;
 
-  --primary-color: var(--red-color);
+  --primary-color: var(--gold-color);
   --decor-color: var(--gold-color);
 
   /* light tint of the accent behind properties, table rows and panels; color-mix resolves where
@@ -102,9 +103,36 @@ main {
   color: var(--ink-color);
   /* wide content is cut off instead of widening (and zooming out) the page */
   overflow-x: clip;
-  background: var(--paper-color) url("../images/paper5.png");
+  background: var(--paper-color) url("../images/paper6.png");
   background-size: 256px;
   background-blend-mode: multiply;
+}
+
+/* entity views: the scroll's rolled edges across the top and bottom, as in the native views.
+   Pseudo-elements, not background layers, so the night theme's transparent page keeps them;
+   they reach past main's side padding to the full width */
+main:not(#page) {
+  padding-block: 0;
+
+  &::before,
+  &::after {
+    content: "";
+    display: block;
+    height: 23px;
+    margin-inline: calc(-1 * var(--pico-spacing));
+    background-repeat: repeat-x;
+    background-size: auto 100%;
+  }
+
+  &::before {
+    margin-bottom: var(--pico-block-spacing-vertical);
+    background-image: url("../images/pergamen-top.png");
+  }
+
+  &::after {
+    margin-top: var(--pico-block-spacing-vertical);
+    background-image: url("../images/pergamen-bottom.png");
+  }
 }
 
 p:last-child {
@@ -140,9 +168,10 @@ main :is(h1, h2, h3, h4, h5, h6):not(hgroup *) {
   margin-bottom: 0.25rem;
 }
 
-/* entity name */
+/* entity name, in ink like the native views and the bestiary; rule page headings stay red */
 h1.title {
-  --pico-font-size: 1.9rem;
+  --pico-font-size: 1.4rem;
+  --pico-h1-color: var(--ink-color);
 }
 
 /* a Latin spell name or a skill's attributes after the title, in lowercase italic */
@@ -157,9 +186,9 @@ h1 .latin {
 hgroup {
   margin-bottom: 0.8rem;
 
-  h1 {
+  /* h1 {
     margin-bottom: 0.2rem;
-  }
+  } */
 }
 
 /* :last-child to outrank Pico's muted hgroup subtitle rule */
@@ -217,6 +246,7 @@ ul li {
 
 /* label and value pairs, two columns: monster and character stats (dl.stats, in .stats-grid) and
    the specification block of spells, items, races, professions and skills (dl.properties, boxed).
+   Labels are bold ink, like the native views.
    One fixed label column for every entity, so all views share a layout; it fits the common labels,
    and the long ones (Zvláštní schopnosti, Dovednostní body za úroveň) wrap */
 :root {
@@ -227,11 +257,11 @@ dl.properties,
 dl.stats {
   display: grid;
   grid-template-columns: var(--label-width) 1fr;
-  gap: 0.2rem 0.8rem;
+  gap: 0rem 0rem;
 
   dt {
     font-weight: 700;
-    color: var(--primary-color);
+    color: var(--ink-color);
     align-self: baseline;
   }
 
@@ -254,7 +284,8 @@ dl.properties {
   padding: 0.5rem 0.8rem;
   border-top: 1.5px solid var(--primary-color);
   border-bottom: 1.5px solid var(--primary-color);
-  background-color: var(--primary-bg-color);
+  /* the tint half see-through, so it stays close to the page */
+  background-color: color-mix(in srgb, var(--primary-bg-color) 45%, transparent);
 }
 
 dl.properties:empty {
@@ -409,6 +440,8 @@ a.roll,
    stats as label and value lines in the bestiary's order */
 .stat-block {
   --pico-typography-spacing-vertical: 0.3rem;
+  /* tighter than the body text, so the stat lines read as one block */
+  line-height: 1.25;
 
   margin: 0 0 1rem;
   padding: 0.8rem 0.9rem;

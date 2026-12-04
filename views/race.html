@@ -8,11 +8,11 @@
   </hgroup>
 
   <dl class="properties">
-    {% if data.size %}<dt>{{'Common.Size'|l}}</dt><dd>{{data.size}} ({{data.size|map: 'Size'}})</dd>{% endif %}
-    {% if data.height.min or data.height.max %}<dt>{{'Common.Height'|l}}</dt><dd>{{data.height.min}}–{{data.height.max}} m</dd>{% endif %}
-    {% if data.weight.min or data.weight.max %}<dt>{{'Common.Weight'|l}}</dt><dd>{{data.weight.min}}–{{data.weight.max}} kg</dd>{% endif %}
-    {% if data.speed %}<dt>{{'Common.Speed'|l}}</dt><dd>{{data.speed}} + {{'AttributeAbr.Dexterity'|l}}</dd>{% endif %}
-    {% if data.ability.name %}<dt>{{'Race.Ability'|l}}</dt><dd>{{data.ability.name}}</dd>{% endif %}
+    {% if data.size %}<div><dt>{{'Common.Size'|l}}</dt><dd>{{data.size}} ({{data.size|map: 'Size'}})</dd></div>{% endif %}
+    {% if data.height.min or data.height.max %}<div><dt>{{'Common.Height'|l}}</dt><dd>{{data.height.min}}–{{data.height.max}} m</dd></div>{% endif %}
+    {% if data.weight.min or data.weight.max %}<div><dt>{{'Common.Weight'|l}}</dt><dd>{{data.weight.min}}–{{data.weight.max}} kg</dd></div>{% endif %}
+    {% if data.speed %}<div><dt>{{'Common.Speed'|l}}</dt><dd>{{data.speed}} + {{'AttributeAbr.Dexterity'|l}}</dd></div>{% endif %}
+    {% if data.ability.name %}<div><dt>{{'Race.Ability'|l}}</dt><dd>{{data.ability.name}}</dd></div>{% endif %}
   </dl>
 
   {% if data.attributes %}

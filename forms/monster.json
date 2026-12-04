@@ -4,7 +4,6 @@
     {
       "type": "group",
       "fields": [
-        { "title": "Common.Type", "type": "picker", "attribute": "data.type", "attributeType": "MonsterType" },
         { "title": "Monster.Kinds", "type": "multiPicker", "attribute": "data.kinds", "attributeType": "MonsterKind" },
         { "title": "Common.Level", "type": "number", "attribute": "data.level" },
         { "title": "Common.Experience", "type": "number", "attribute": "data.xp" }

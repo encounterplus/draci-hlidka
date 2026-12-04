@@ -8,9 +8,9 @@
   </hgroup>
 
   <dl class="properties">
-    {% if data.check %}<dt>{{'Spell.Check'|l}}</dt><dd>{{data.check}}</dd>{% endif %}
-    {% if data.ability %}<dt>{{'Skill.Ability'|l}}</dt><dd>{{data.ability}}</dd>{% endif %}
-    {% if data.level > 1 %}<dt>{{'Common.Level'|l}}</dt><dd>{{data.level}}</dd>{% endif %}
+    {% if data.check %}<div><dt>{{'Spell.Check'|l}}</dt><dd>{{data.check}}</dd></div>{% endif %}
+    {% if data.ability %}<div><dt>{{'Skill.Ability'|l}}</dt><dd>{{data.ability}}</dd></div>{% endif %}
+    {% if data.level > 1 %}<div><dt>{{'Common.Level'|l}}</dt><dd>{{data.level}}</dd></div>{% endif %}
   </dl>
 
   {% if descr %}{{descr|md}}{% endif %}

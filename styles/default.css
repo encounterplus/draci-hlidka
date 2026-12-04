@@ -12,6 +12,7 @@
    8. attributes row
    9. abilities
   10. rules pages (module pages, HTML from the Sirael API)
+ in compact widths the stat lists put each value beside its label, or under it when it doesn't fit (end of section 7)
  */
 
 /******** 1. Fonts ********/
@@ -214,17 +215,19 @@ ul li {
   content: "–";
 }
 
-/* label and value pairs, two columns: the specification block of spells, items, races,
-   professions and skills */
-dl.properties {
+/* label and value pairs, two columns: monster and character stats (dl.stats, in .stats-grid) and
+   the specification block of spells, items, races, professions and skills (dl.properties, boxed).
+   One fixed label column for every entity, so all views share a layout; it fits the common labels,
+   and the long ones (Zvláštní schopnosti, Dovednostní body za úroveň) wrap */
+:root {
+  --label-width: 8.5rem;
+}
+
+dl.properties,
+dl.stats {
   display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 0.2rem 1rem;
-  margin: 0 0 1rem;
-  padding: 0.5rem 0.8rem;
-  border-top: 1.5px solid var(--primary-color);
-  border-bottom: 1.5px solid var(--primary-color);
-  background-color: var(--primary-bg-color);
+  grid-template-columns: var(--label-width) 1fr;
+  gap: 0.2rem 0.8rem;
 
   dt {
     font-weight: 700;
@@ -239,6 +242,19 @@ dl.properties {
   dd {
     margin: 0;
   }
+
+  /* each pair is wrapped in a div for the compact layout; here the pairs sit straight in the grid */
+  > div {
+    display: contents;
+  }
+}
+
+dl.properties {
+  margin: 0 0 1rem;
+  padding: 0.5rem 0.8rem;
+  border-top: 1.5px solid var(--primary-color);
+  border-bottom: 1.5px solid var(--primary-color);
+  background-color: var(--primary-bg-color);
 }
 
 dl.properties:empty {
@@ -431,25 +447,50 @@ a.roll,
   }
 }
 
-/* "Životy: 10", one stat per line, labels in red; the label column has a fixed width so the lists
-   above and below the attributes line up (the longest label, Zvláštní schopnosti, fits) */
-dl.stats {
+/* "Životy: 10", one stat per line. A stat block's lists above and below the attribute row share
+   one grid: the lists lay their items straight into .stats-grid, and the attribute row spans it.
+   Same label column as every other entity's list (--label-width) */
+.stats-grid {
   display: grid;
-  grid-template-columns: 10rem 1fr;
-  gap: 0.1rem 0.8rem;
+  grid-template-columns: var(--label-width) 1fr;
+  gap: 0.2rem 0.8rem;
   margin: 0 0 0.5rem;
 
-  dt {
-    font-weight: 700;
-    color: var(--primary-color);
+  > dl.stats {
+    display: contents;
   }
 
-  dt::after {
-    content: ":";
+  > .attributes {
+    grid-column: 1 / -1;
+  }
+}
+
+
+/* compact (a floating panel, a side column, a phone): no label column; each pair is a row of its
+   own, the value beside its label when it fits ("Životy: 26") and under it when it doesn't (attack
+   lines, long lists) */
+@media (max-width: 575.98px) {
+  dl.properties,
+  dl.stats,
+  .stats-grid {
+    display: block;
   }
 
-  dd {
-    margin: 0;
+  :is(dl.properties, dl.stats) > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.4rem;
+    margin-bottom: 0.2rem;
+
+    /* as wide as its text; on a new line when the text doesn't fit beside the label */
+    > dd {
+      flex: 1 1 auto;
+    }
+  }
+
+  .stats-grid > dl.stats {
+    display: block;
   }
 }
 

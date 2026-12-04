@@ -12,7 +12,9 @@ The system holds definitions only. The rules text and content (races, profession
 
 | Entity | Label | Contents |
 | --- | --- | --- |
-| Monster | `monster` | Monsters and NPCs (cizí postavy), as the bestiary prints a stat block |
+| Monster | `monster` | Monsters, as the bestiary prints a stat block |
+| NPC | `npc` | NPCs (cizí postavy). Extends Monster: the same data, view, form and transform, listed apart and neutral in combat |
+| Companion | `companion` | Companions (přítelíčci): a ranger's animal, a wizard's familiar, a cleric's messenger. Extends Monster like NPC, friendly in combat |
 | Character | `character` | Player characters: race and profession copies, attributes, hit points, mana, skills, equipment |
 | Spell | `spell` | Spells, cleric prayers, warrior tricks and alchemist recipes (`data.type`), by profession (`data.profession`) |
 | Item | `item` | Equipment, weapons, armor and shields |
@@ -39,7 +41,7 @@ rules/                       the players' and game master's lite rulebooks as Ma
 
 ## Language
 
-Pick Czech under the system's settings → Language; the settings form offers every file in `lang/`. `config.json` also sets `"language": "cs"`, but in testing (Encounter+ 5.3.1) the app didn't use it as the default, so a new install opens in the device language. Every display string is a key (`Common.HitPoints`, `MonsterType.Npc`) with a value in both `lang/cs.json` and `lang/en.json`. When you add a key, add it to both files.
+Pick Czech under the system's settings → Language; the settings form offers every file in `lang/`. `config.json` also sets `"language": "cs"`, but in testing (Encounter+ 5.3.1) the app didn't use it as the default, so a new install opens in the device language. Every display string is a key (`Common.HitPoints`, `MonsterKind.Undead`) with a value in both `lang/cs.json` and `lang/en.json`. When you add a key, add it to both files.
 
 Content stays in Czech in either language: the translation covers the interface, labels and enum values.
 

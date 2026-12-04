@@ -9,18 +9,18 @@
 
   {# the specification block printed above each spell, prayer, trick and recipe #}
   <dl class="properties">
-    {% for cost in data.costs %}<dt>{{cost.resource}}</dt><dd>{{cost.cost}}{% if cost.additional %} ({{cost.additional}}){% endif %}</dd>{% endfor %}
-    {% if data.base %}<dt>{{'Spell.Base'|l}}</dt><dd>{{data.base}}</dd>{% endif %}
-    {% if data.range %}<dt>{{'Spell.Range'|l}}</dt><dd>{{data.range}}</dd>{% endif %}
-    {% if data.target %}<dt>{{'Spell.Target'|l}}</dt><dd>{{data.target}}</dd>{% endif %}
-    {% if data.duration %}<dt>{{'Spell.Duration'|l}}</dt><dd>{{data.duration}}</dd>{% endif %}
-    {% if data.castingTime %}<dt>{{'Spell.CastingTime'|l}}</dt><dd>{{data.castingTime}}</dd>{% endif %}
-    {% if data.frequency %}<dt>{{'Spell.Frequency'|l}}</dt><dd>{{data.frequency}}</dd>{% endif %}
-    {% if data.usage %}<dt>{{'Spell.Usage'|l}}</dt><dd>{{data.usage}}</dd>{% endif %}
-    {% if data.difficulty %}<dt>{{'Spell.Difficulty'|l}}</dt><dd>{{data.difficulty}}</dd>{% endif %}
-    {% if data.check %}<dt>{{'Spell.Check'|l}}</dt><dd>{{data.check}}</dd>{% endif %}
-    {% if data.damageTypes %}<dt>{{'Common.DamageType'|l}}</dt><dd><span class="list">{% for type in data.damageTypes %}<span>{{type|map: 'DamageType'}}</span>{% endfor %}</span></dd>{% endif %}
-    {% if data.item %}<dt>{{'Spell.Item'|l}}</dt><dd>{{data.item}}{% if data.itemCount > 1 %} ({{data.itemCount}}×){% endif %}</dd>{% endif %}
+    {% for cost in data.costs %}<div><dt>{{cost.resource}}</dt><dd>{{cost.cost}}{% if cost.additional %} ({{cost.additional}}){% endif %}</dd></div>{% endfor %}
+    {% if data.base %}<div><dt>{{'Spell.Base'|l}}</dt><dd>{{data.base}}</dd></div>{% endif %}
+    {% if data.range %}<div><dt>{{'Spell.Range'|l}}</dt><dd>{{data.range}}</dd></div>{% endif %}
+    {% if data.target %}<div><dt>{{'Spell.Target'|l}}</dt><dd>{{data.target}}</dd></div>{% endif %}
+    {% if data.duration %}<div><dt>{{'Spell.Duration'|l}}</dt><dd>{{data.duration}}</dd></div>{% endif %}
+    {% if data.castingTime %}<div><dt>{{'Spell.CastingTime'|l}}</dt><dd>{{data.castingTime}}</dd></div>{% endif %}
+    {% if data.frequency %}<div><dt>{{'Spell.Frequency'|l}}</dt><dd>{{data.frequency}}</dd></div>{% endif %}
+    {% if data.usage %}<div><dt>{{'Spell.Usage'|l}}</dt><dd>{{data.usage}}</dd></div>{% endif %}
+    {% if data.difficulty %}<div><dt>{{'Spell.Difficulty'|l}}</dt><dd>{{data.difficulty}}</dd></div>{% endif %}
+    {% if data.check %}<div><dt>{{'Spell.Check'|l}}</dt><dd>{{data.check}}</dd></div>{% endif %}
+    {% if data.damageTypes %}<div><dt>{{'Common.DamageType'|l}}</dt><dd><span class="list">{% for type in data.damageTypes %}<span>{{type|map: 'DamageType'}}</span>{% endfor %}</span></dd></div>{% endif %}
+    {% if data.item %}<div><dt>{{'Spell.Item'|l}}</dt><dd>{{data.item}}{% if data.itemCount > 1 %} ({{data.itemCount}}×){% endif %}</dd></div>{% endif %}
   </dl>
 
   {% if descr %}{{descr|md}}{% endif %}

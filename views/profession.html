@@ -8,19 +8,19 @@
   </hgroup>
 
   <dl class="properties">
-    {% if data.attributes %}<dt>{{'Profession.AttributeBonus'|l}}</dt><dd><span class="list">{% if data.attributes.strength %}<span>{{'AttributeAbr.Strength'|l}} {{data.attributes.strength|signed}}</span>{% endif %}{% if data.attributes.dexterity %}<span>{{'AttributeAbr.Dexterity'|l}} {{data.attributes.dexterity|signed}}</span>{% endif %}{% if data.attributes.constitution %}<span>{{'AttributeAbr.Constitution'|l}} {{data.attributes.constitution|signed}}</span>{% endif %}{% if data.attributes.intelligence %}<span>{{'AttributeAbr.Intelligence'|l}} {{data.attributes.intelligence|signed}}</span>{% endif %}{% if data.attributes.charisma %}<span>{{'AttributeAbr.Charisma'|l}} {{data.attributes.charisma|signed}}</span>{% endif %}</span></dd>{% endif %}
-    {% if data.hitDice %}<dt>{{'Profession.HitDice'|l}}</dt><dd>{{data.hitDice}}</dd>{% endif %}
-    {% if data.skillPointsPerLevel %}<dt>{{'Profession.SkillPointsPerLevel'|l}}</dt><dd>{{data.skillPointsPerLevel}}</dd>{% endif %}
-    {% if data.spellsPerLevel %}<dt>{{'Profession.SpellsPerLevel'|l}}</dt><dd>{{data.spellsPerLevel}}</dd>{% endif %}
-    {% if data.money.gold or data.money.silver or data.money.copper %}<dt>{{'Profession.StartingMoney'|l}}</dt><dd><span class="list coins">{% if data.money.gold %}<span>{{data.money.gold}} {{'Abr.Gold'|l}}</span>{% endif %}{% if data.money.silver %}<span>{{data.money.silver}} {{'Abr.Silver'|l}}</span>{% endif %}{% if data.money.copper %}<span>{{data.money.copper}} {{'Abr.Copper'|l}}</span>{% endif %}</span></dd>{% endif %}
-    {% for resource in data.resources %}<dt>{{'Profession.Resource'|l}}</dt><dd>{{resource.name}}{% if resource.attribute and resource.attribute != 'none' %} ({{resource.attribute|map: 'AttributeAbr'}}){% endif %}</dd>{% endfor %}
+    {% if data.attributes %}<div><dt>{{'Profession.AttributeBonus'|l}}</dt><dd><span class="list">{% if data.attributes.strength %}<span>{{'AttributeAbr.Strength'|l}} {{data.attributes.strength|signed}}</span>{% endif %}{% if data.attributes.dexterity %}<span>{{'AttributeAbr.Dexterity'|l}} {{data.attributes.dexterity|signed}}</span>{% endif %}{% if data.attributes.constitution %}<span>{{'AttributeAbr.Constitution'|l}} {{data.attributes.constitution|signed}}</span>{% endif %}{% if data.attributes.intelligence %}<span>{{'AttributeAbr.Intelligence'|l}} {{data.attributes.intelligence|signed}}</span>{% endif %}{% if data.attributes.charisma %}<span>{{'AttributeAbr.Charisma'|l}} {{data.attributes.charisma|signed}}</span>{% endif %}</span></dd></div>{% endif %}
+    {% if data.hitDice %}<div><dt>{{'Profession.HitDice'|l}}</dt><dd>{{data.hitDice}}</dd></div>{% endif %}
+    {% if data.skillPointsPerLevel %}<div><dt>{{'Profession.SkillPointsPerLevel'|l}}</dt><dd>{{data.skillPointsPerLevel}}</dd></div>{% endif %}
+    {% if data.spellsPerLevel %}<div><dt>{{'Profession.SpellsPerLevel'|l}}</dt><dd>{{data.spellsPerLevel}}</dd></div>{% endif %}
+    {% if data.money.gold or data.money.silver or data.money.copper %}<div><dt>{{'Profession.StartingMoney'|l}}</dt><dd><span class="list coins">{% if data.money.gold %}<span>{{data.money.gold}} {{'Abr.Gold'|l}}</span>{% endif %}{% if data.money.silver %}<span>{{data.money.silver}} {{'Abr.Silver'|l}}</span>{% endif %}{% if data.money.copper %}<span>{{data.money.copper}} {{'Abr.Copper'|l}}</span>{% endif %}</span></dd></div>{% endif %}
+    {% for resource in data.resources %}<div><dt>{{'Profession.Resource'|l}}</dt><dd>{{resource.name}}{% if resource.attribute and resource.attribute != 'none' %} ({{resource.attribute|map: 'AttributeAbr'}}){% endif %}</dd></div>{% endfor %}
   </dl>
 
   {% if data.skills %}
   <dl class="properties skills">
-    <dt>{{'ProfessionSkillType.Close'|l}}</dt><dd><span class="list">{% for skill in data.skills %}{% if skill.type == 'close' %}<span>{{skill.name}}</span>{% endif %}{% endfor %}</span></dd>
-    <dt>{{'ProfessionSkillType.Professional'|l}}</dt><dd><span class="list">{% for skill in data.skills %}{% if skill.type == 'professional' %}<span>{{skill.name}}</span>{% endif %}{% endfor %}</span></dd>
-    <dt>{{'ProfessionSkillType.Recommended'|l}}</dt><dd><span class="list">{% for skill in data.skills %}{% if skill.type == 'recommended' %}<span>{{skill.name}}</span>{% endif %}{% endfor %}</span></dd>
+    <div><dt>{{'ProfessionSkillType.Close'|l}}</dt><dd><span class="list">{% for skill in data.skills %}{% if skill.type == 'close' %}<span>{{skill.name}}</span>{% endif %}{% endfor %}</span></dd></div>
+    <div><dt>{{'ProfessionSkillType.Professional'|l}}</dt><dd><span class="list">{% for skill in data.skills %}{% if skill.type == 'professional' %}<span>{{skill.name}}</span>{% endif %}{% endfor %}</span></dd></div>
+    <div><dt>{{'ProfessionSkillType.Recommended'|l}}</dt><dd><span class="list">{% for skill in data.skills %}{% if skill.type == 'recommended' %}<span>{{skill.name}}</span>{% endif %}{% endfor %}</span></dd></div>
   </dl>
   {% endif %}
 

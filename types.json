@@ -31,11 +31,6 @@
     "E": "Size.E",
     "F": "Size.F"
   },
-  "MonsterType": {
-    "monster": "MonsterType.Monster",
-    "npc": "MonsterType.Npc",
-    "companion": "MonsterType.Companion"
-  },
   "MonsterKind": {
     "animal": "MonsterKind.Animal",
     "beast": "MonsterKind.Beast",

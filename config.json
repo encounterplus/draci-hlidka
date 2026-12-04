@@ -29,7 +29,27 @@
     "Monster": {
       "role": "enemy",
       "collection": {
-        "detail": "{{data.type|map: 'MonsterType'}}{% if data.level %} · {{'Common.Level'|l}} {{data.level}}{% endif %}{% if data.size %} · {{data.size}}{% endif %}"
+        "detail": "{{'Common.Level'|l}} {{data.level|default: '–'}}{% for k in data.kinds %}{% if forloop.first %} · {% endif %}{{k|map: 'MonsterKind'}}{% if not forloop.last %}, {% endif %}{% endfor %}"
+      },
+      "combatant": {
+        "detail": "{{'Abr.HP'|l}} {{data.hp}} · {{'Common.Level'|l}} {{data.level}}"
+      }
+    },
+    // the innkeeper, the guard, the village wizard: neither side until the GM says otherwise
+    "NPC": {
+      "role": "neutral",
+      "collection": {
+        "detail": "{{'Common.Level'|l}} {{data.level|default: '–'}}{% for k in data.kinds %}{% if forloop.first %} · {% endif %}{{k|map: 'MonsterKind'}}{% if not forloop.last %}, {% endif %}{% endfor %}"
+      },
+      "combatant": {
+        "detail": "{{'Abr.HP'|l}} {{data.hp}} · {{'Common.Level'|l}} {{data.level}}"
+      }
+    },
+    // fights on the side of the character it belongs to
+    "Companion": {
+      "role": "friendly",
+      "collection": {
+        "detail": "{{'Common.Level'|l}} {{data.level|default: '–'}}{% for k in data.kinds %}{% if forloop.first %} · {% endif %}{{k|map: 'MonsterKind'}}{% if not forloop.last %}, {% endif %}{% endfor %}"
       },
       "combatant": {
         "detail": "{{'Abr.HP'|l}} {{data.hp}} · {{'Common.Level'|l}} {{data.level}}"

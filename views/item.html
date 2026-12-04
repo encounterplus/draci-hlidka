@@ -8,17 +8,17 @@
   </hgroup>
 
   <dl class="properties">
-    {% if data.price.gold or data.price.silver or data.price.copper %}<dt>{{'Common.Price'|l}}</dt><dd>{% include "price.html" data %}{% if data.quantity > 1 %} / {{data.quantity}} {{'Abr.Pieces'|l}}{% endif %}</dd>{% endif %}
-    {% if data.weight %}<dt>{{'Common.Weight'|l}}</dt><dd>{{data.weight}} kg</dd>{% endif %}
-    {% if data.weightClass and data.weightClass != 'none' %}<dt>{{'Item.WeightClass'|l}}</dt><dd>{{data.weightClass|map: 'WeightClass'}}</dd>{% endif %}
-    {% if data.properties %}<dt>{{'Item.Properties'|l}}</dt><dd><span class="list">{% for property in data.properties %}<span>{{property|map: 'ItemProperty'}}</span>{% endfor %}</span></dd>{% endif %}
-    {% if data.attack != nil %}<dt>{{'Item.Attack'|l}}</dt><dd>{{data.attack|signed}}</dd>{% endif %}
-    {% if data.damage != nil %}<dt>{{'Item.Damage'|l}}</dt><dd>{{data.damage|signed}}{% if data.damageTypes %} (<span class="list">{% for type in data.damageTypes %}<span>{{type|map: 'DamageType'}}</span>{% endfor %}</span>){% endif %}</dd>{% endif %}
-    {% if data.defense != nil %}<dt>{{'Item.Defense'|l}}</dt><dd>{{data.defense|signed}}</dd>{% endif %}
-    {% if data.reach %}<dt>{{'Item.Reach'|l}}</dt><dd>{{data.reach}} {{'Abr.Fathoms'|l}}</dd>{% endif %}
-    {% if data.shortRange or data.longRange %}<dt>{{'Item.Range'|l}}</dt><dd>{{data.shortRange|default: '–'}} / {{data.longRange|default: '–'}} {{'Abr.Fathoms'|l}}</dd>{% endif %}
-    {% if data.armorQuality != nil %}<dt>{{'Item.ArmorQuality'|l}}</dt><dd>{{data.armorQuality}}</dd>{% endif %}
-    {% if data.shieldQuality != nil %}<dt>{{'Item.ShieldQuality'|l}}</dt><dd>{{data.shieldQuality}}</dd>{% endif %}
+    {% if data.price.gold or data.price.silver or data.price.copper %}<div><dt>{{'Common.Price'|l}}</dt><dd>{% include "price.html" data %}{% if data.quantity > 1 %} / {{data.quantity}} {{'Abr.Pieces'|l}}{% endif %}</dd></div>{% endif %}
+    {% if data.weight %}<div><dt>{{'Common.Weight'|l}}</dt><dd>{{data.weight}} kg</dd></div>{% endif %}
+    {% if data.weightClass and data.weightClass != 'none' %}<div><dt>{{'Item.WeightClass'|l}}</dt><dd>{{data.weightClass|map: 'WeightClass'}}</dd></div>{% endif %}
+    {% if data.properties %}<div><dt>{{'Item.Properties'|l}}</dt><dd><span class="list">{% for property in data.properties %}<span>{{property|map: 'ItemProperty'}}</span>{% endfor %}</span></dd></div>{% endif %}
+    {% if data.attack != nil %}<div><dt>{{'Item.Attack'|l}}</dt><dd>{{data.attack|signed}}</dd></div>{% endif %}
+    {% if data.damage != nil %}<div><dt>{{'Item.Damage'|l}}</dt><dd>{{data.damage|signed}}{% if data.damageTypes %} (<span class="list">{% for type in data.damageTypes %}<span>{{type|map: 'DamageType'}}</span>{% endfor %}</span>){% endif %}</dd></div>{% endif %}
+    {% if data.defense != nil %}<div><dt>{{'Item.Defense'|l}}</dt><dd>{{data.defense|signed}}</dd></div>{% endif %}
+    {% if data.reach %}<div><dt>{{'Item.Reach'|l}}</dt><dd>{{data.reach}} {{'Abr.Fathoms'|l}}</dd></div>{% endif %}
+    {% if data.shortRange or data.longRange %}<div><dt>{{'Item.Range'|l}}</dt><dd>{{data.shortRange|default: '–'}} / {{data.longRange|default: '–'}} {{'Abr.Fathoms'|l}}</dd></div>{% endif %}
+    {% if data.armorQuality != nil %}<div><dt>{{'Item.ArmorQuality'|l}}</dt><dd>{{data.armorQuality}}</dd></div>{% endif %}
+    {% if data.shieldQuality != nil %}<div><dt>{{'Item.ShieldQuality'|l}}</dt><dd>{{data.shieldQuality}}</dd></div>{% endif %}
   </dl>
 
   {% if descr %}{{descr|md}}{% endif %}

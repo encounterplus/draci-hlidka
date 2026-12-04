@@ -1,8 +1,8 @@
-// A monster or NPC stat block, as the bestiary prints it. Everything is written as printed:
+// A stat block as the bestiary prints it: a monster, and the NPC and Companion types that extend
+// Monster (entities.json). Everything is written as printed:
 // attack and defense lines already include the attribute modifiers.
 {
   "data": {
-    "type": "MonsterType",
     "kinds": ["MonsterKind"],
     "level": { "type": "integer", "min": 0 },
     // experience for defeating it

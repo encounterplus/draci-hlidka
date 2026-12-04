@@ -1,10 +1,33 @@
 [
   {
-    // creatures and NPCs from the bestiary (Příručka vypravěče) and adventures, by data.type
+    // creatures from the bestiary (Příručka vypravěče) and adventures; NPCs and companions are
+    // their own types below
     "name": "Monster",
     "label": "monster",
     "collection": {
       "label": "monsters"
+    },
+    "loadable": true
+  },
+  {
+    // NPCs (cizí postavy): the same stat block as a monster, so stored as one and shown with the
+    // monster's view, form and transform; listed apart and neutral in combat
+    "name": "NPC",
+    "label": "npc",
+    "extends": "Monster",
+    "collection": {
+      "label": "npcs"
+    },
+    "loadable": true
+  },
+  {
+    // companions (přítelíčci): a ranger's animal, a wizard's familiar, a cleric's summoned messenger.
+    // Like NPCs, a monster's stat block listed apart; friendly in combat
+    "name": "Companion",
+    "label": "companion",
+    "extends": "Monster",
+    "collection": {
+      "label": "companions"
     },
     "loadable": true
   },

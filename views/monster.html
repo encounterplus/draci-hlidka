@@ -15,46 +15,48 @@
 
     <hgroup>
       <h1 class="title">{{name}}</h1>
-      <p class="subtitle"><span class="list">{% if data.type %}<span>{{data.type|map: 'MonsterType'}}</span>{% endif %}{% for kind in data.kinds %}<span>{{kind|map: 'MonsterKind'}}</span>{% endfor %}</span></p>
+      <p class="subtitle"><span class="list"><span>{% if kind == 'NPC' %}{{'Entity.NPC'|l}}{% elif kind == 'Companion' %}{{'Entity.Companion'|l}}{% else %}{{'Entity.Monster'|l}}{% endif %}</span>{% for creature in data.kinds %}<span>{{creature|map: 'MonsterKind'}}</span>{% endfor %}</span></p>
     </hgroup>
 
-    <dl class="stats">
-      <dt>{{'Common.HitPoints'|l}}</dt><dd>{% if data.hpText %}{{data.hpText}}{% else %}{{data.hp|default: '–'}}{% endif %}</dd>
-      {% if data.mana or data.manaText %}<dt>{{'Common.Mana'|l}}</dt><dd>{% if data.manaText %}{{data.manaText}}{% else %}{{data.mana}}{% endif %}</dd>{% endif %}
-      <dt>{{'Common.Level'|l}}</dt><dd>{{data.level|default: '–'}}</dd>
-      {% if data.higherPower %}<dt>{{'Monster.HigherPower'|l}}</dt><dd>{{data.higherPower}}</dd>{% endif %}
-      {% if data.challenge %}<dt>{{'Monster.Challenge'|l}}</dt><dd>{{data.challenge}}</dd>{% endif %}
-    </dl>
+    <div class="stats-grid">
+      <dl class="stats">
+        <div><dt>{{'Common.HitPoints'|l}}</dt><dd>{% if data.hpText %}{{data.hpText}}{% else %}{{data.hp|default: '–'}}{% endif %}</dd></div>
+        {% if data.mana or data.manaText %}<div><dt>{{'Common.Mana'|l}}</dt><dd>{% if data.manaText %}{{data.manaText}}{% else %}{{data.mana}}{% endif %}</dd></div>{% endif %}
+        <div><dt>{{'Common.Level'|l}}</dt><dd>{{data.level|default: '–'}}</dd></div>
+        {% if data.higherPower %}<div><dt>{{'Monster.HigherPower'|l}}</dt><dd>{{data.higherPower}}</dd></div>{% endif %}
+        {% if data.challenge %}<div><dt>{{'Monster.Challenge'|l}}</dt><dd>{{data.challenge}}</dd></div>{% endif %}
+      </dl>
 
-    {% include "attributes.html" data %}
+      {% include "attributes.html" data %}
 
-    <dl class="stats">
-      <dt>{{'Common.Speed'|l}}</dt>
-      <dd>{% if data.speedText %}{{data.speedText}}{% else %}<span class="list">{% if data.speed %}<span>{{data.speed}}</span>{% endif %}{% if data.speedAir %}<span>{{'Speed.Air'|l}} {{data.speedAir}}</span>{% endif %}{% if data.speedWater %}<span>{{'Speed.Water'|l}} {{data.speedWater}}</span>{% endif %}</span>{% endif %}</dd>
-      <dt>{{'Common.Size'|l}}</dt><dd>{{data.size|default: '–'}}{% if data.sizeMin and data.sizeMax %} ({{data.sizeMin}}–{{data.sizeMax}}){% endif %}</dd>
+      <dl class="stats">
+        <div><dt>{{'Common.Speed'|l}}</dt>
+        <dd>{% if data.speedText %}{{data.speedText}}{% else %}<span class="list">{% if data.speed %}<span>{{data.speed}}</span>{% endif %}{% if data.speedAir %}<span>{{'Speed.Air'|l}} {{data.speedAir}}</span>{% endif %}{% if data.speedWater %}<span>{{'Speed.Water'|l}} {{data.speedWater}}</span>{% endif %}</span>{% endif %}</dd></div>
+        <div><dt>{{'Common.Size'|l}}</dt><dd>{{data.size|default: '–'}}{% if data.sizeMin and data.sizeMax %} ({{data.sizeMin}}–{{data.sizeMax}}){% endif %}</dd></div>
 
-      {% if data.attacks %}
-      <dt>{{'Monster.AttackNumber'|l}}</dt>
-      <dd>{% for attack in data.attacks %}<div>{{attack.text}}{% if attack.times > 1 %} {{attack.times}}×{% endif %} <a class="roll" href="/roll/1d6!{{attack.total|signed}}/{{attack.name|default: name}}/attack">1k6{{attack.total|signed}}</a></div>{% endfor %}</dd>
-      {% endif %}
+        {% if data.attacks %}
+        <div><dt>{{'Monster.AttackNumber'|l}}</dt>
+        <dd>{% for attack in data.attacks %}<div>{{attack.text}}{% if attack.times > 1 %} {{attack.times}}×{% endif %} <a class="roll" href="/roll/1d6!{{attack.total|signed}}/{{attack.name|default: name}}/attack">1k6{{attack.total|signed}}</a></div>{% endfor %}</dd></div>
+        {% endif %}
 
-      {% if data.defenses %}
-      <dt>{{'Monster.BasicDefense'|l}}</dt>
-      <dd>{% for defense in data.defenses %}{% if defense.type == 'basic' %}<div>{{defense.text}}</div>{% endif %}{% endfor %}</dd>
-      <dt>{{'Monster.DefenseNumber'|l}}</dt>
-      <dd>{% for defense in data.defenses %}{% if defense.type != 'basic' %}<div>{{defense.text}}{% if defense.times > 1 %} {{defense.times}}×{% endif %} <a class="roll" href="/roll/1d6!{{defense.total|signed}}/{{'Monster.Defense'|l}}{% if defense.name %} ({{defense.name}}){% endif %}">1k6{{defense.total|signed}}</a></div>{% endif %}{% endfor %}</dd>
-      {% endif %}
+        {% if data.defenses %}
+        <div><dt>{{'Monster.BasicDefense'|l}}</dt>
+        <dd>{% for defense in data.defenses %}{% if defense.type == 'basic' %}<div>{{defense.text}}</div>{% endif %}{% endfor %}</dd></div>
+        <div><dt>{{'Monster.DefenseNumber'|l}}</dt>
+        <dd>{% for defense in data.defenses %}{% if defense.type != 'basic' %}<div>{{defense.text}}{% if defense.times > 1 %} {{defense.times}}×{% endif %} <a class="roll" href="/roll/1d6!{{defense.total|signed}}/{{'Monster.Defense'|l}}{% if defense.name %} ({{defense.name}}){% endif %}">1k6{{defense.total|signed}}</a></div>{% endif %}{% endfor %}</dd></div>
+        {% endif %}
 
-      {% if data.abilities %}<dt>{{'Common.SpecialAbilities'|l}}</dt><dd><span class="list">{% for ability in data.abilities %}<span>{{ability.name}}</span>{% endfor %}</span></dd>{% endif %}
-      {% if data.skills %}<dt>{{'Common.Skills'|l}}</dt><dd><span class="list">{% for skill in data.skills %}<span>{{skill.name}} {{skill.value}}</span>{% endfor %}</span></dd>{% endif %}
-      {% if data.resistances %}<dt>{{'Monster.Resistances'|l}}</dt><dd>{{data.resistances|join: ', '}}</dd>{% endif %}
-      {% if data.immunities %}<dt>{{'Monster.Immunities'|l}}</dt><dd>{{data.immunities|join: ', '}}</dd>{% endif %}
-      {% if data.weaknesses %}<dt>{{'Monster.Weaknesses'|l}}</dt><dd>{{data.weaknesses|join: ', '}}</dd>{% endif %}
-      {% if data.places %}<dt>{{'Monster.Places'|l}}</dt><dd>{{data.places|join: ', '}}</dd>{% endif %}
-      {% if data.frequency %}<dt>{{'Monster.Frequency'|l}}</dt><dd>{{data.frequency}}</dd>{% endif %}
-      {% if data.domesticationDifficulty %}<dt>{{'Monster.DomesticationDifficulty'|l}}</dt><dd>{{data.domesticationDifficulty}}</dd>{% endif %}
-      <dt>{{'Common.Experience'|l}}</dt><dd>{{data.xp|default: '–'}}</dd>
-    </dl>
+        {% if data.abilities %}<div><dt>{{'Common.SpecialAbilities'|l}}</dt><dd><span class="list">{% for ability in data.abilities %}<span>{{ability.name}}</span>{% endfor %}</span></dd></div>{% endif %}
+        {% if data.skills %}<div><dt>{{'Common.Skills'|l}}</dt><dd><span class="list">{% for skill in data.skills %}<span>{{skill.name}} {{skill.value}}</span>{% endfor %}</span></dd></div>{% endif %}
+        {% if data.resistances %}<div><dt>{{'Monster.Resistances'|l}}</dt><dd>{{data.resistances|join: ', '}}</dd></div>{% endif %}
+        {% if data.immunities %}<div><dt>{{'Monster.Immunities'|l}}</dt><dd>{{data.immunities|join: ', '}}</dd></div>{% endif %}
+        {% if data.weaknesses %}<div><dt>{{'Monster.Weaknesses'|l}}</dt><dd>{{data.weaknesses|join: ', '}}</dd></div>{% endif %}
+        {% if data.places %}<div><dt>{{'Monster.Places'|l}}</dt><dd>{{data.places|join: ', '}}</dd></div>{% endif %}
+        {% if data.frequency %}<div><dt>{{'Monster.Frequency'|l}}</dt><dd>{{data.frequency}}</dd></div>{% endif %}
+        {% if data.domesticationDifficulty %}<div><dt>{{'Monster.DomesticationDifficulty'|l}}</dt><dd>{{data.domesticationDifficulty}}</dd></div>{% endif %}
+        <div><dt>{{'Common.Experience'|l}}</dt><dd>{{data.xp|default: '–'}}</dd></div>
+      </dl>
+    </div>
 
     {% if data.spellsText %}<p><strong>{{'Entity.Spell.many'|l}}:</strong> {{data.spellsText}}</p>{% endif %}
 

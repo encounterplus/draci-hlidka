@@ -13,15 +13,17 @@
       <p class="subtitle"><span class="list">{% if data.race.name %}<span>{% include "reference-link.html" data.race %}</span>{% endif %}{% if data.profession.name %}<span>{% include "reference-link.html" data.profession %}</span>{% endif %}<span>{{'Common.Level'|l}} {{data.level|default: 1}}</span>{% if data.player %}<span>{{data.player}}</span>{% endif %}</span></p>
     </hgroup>
 
-    <dl class="stats">
-      <dt>{{'Common.HitPoints'|l}}</dt><dd>{% if data.hp.current != nil %}{{data.hp.current}}{% else %}{{data.hp.maximum|default: '–'}}{% endif %} / {{data.hp.maximum|default: '–'}}</dd>
-      {% if data.mana.maximum %}<dt>{% if data.resource %}{{data.resource}}{% else %}{{'Common.Mana'|l}}{% endif %}</dt><dd>{% if data.mana.current != nil %}{{data.mana.current}}{% else %}{{data.mana.maximum}}{% endif %} / {{data.mana.maximum}}</dd>{% endif %}
-      {% if data.speed %}<dt>{{'Common.Speed'|l}}</dt><dd>{{data.speed}}</dd>{% endif %}
-      <dt>{{'Common.Initiative'|l}}</dt><dd>1k6 {{data.initiativeBonus|default: 0|signed}}</dd>
-      {% if data.xp %}<dt>{{'Common.Experience'|l}}</dt><dd>{{data.xp}}</dd>{% endif %}
-    </dl>
+    <div class="stats-grid">
+      <dl class="stats">
+        <div><dt>{{'Common.HitPoints'|l}}</dt><dd>{% if data.hp.current != nil %}{{data.hp.current}}{% else %}{{data.hp.maximum|default: '–'}}{% endif %} / {{data.hp.maximum|default: '–'}}</dd></div>
+        {% if data.mana.maximum %}<div><dt>{% if data.resource %}{{data.resource}}{% else %}{{'Common.Mana'|l}}{% endif %}</dt><dd>{% if data.mana.current != nil %}{{data.mana.current}}{% else %}{{data.mana.maximum}}{% endif %} / {{data.mana.maximum}}</dd></div>{% endif %}
+        {% if data.speed %}<div><dt>{{'Common.Speed'|l}}</dt><dd>{{data.speed}}</dd></div>{% endif %}
+        <div><dt>{{'Common.Initiative'|l}}</dt><dd>1k6 {{data.initiativeBonus|default: 0|signed}}</dd></div>
+        {% if data.xp %}<div><dt>{{'Common.Experience'|l}}</dt><dd>{{data.xp}}</dd></div>{% endif %}
+      </dl>
 
-    {% include "attributes.html" data %}
+      {% include "attributes.html" data %}
+    </div>
 
     {% if data.skills %}
     <h4>{{'Common.Skills'|l}}</h4>

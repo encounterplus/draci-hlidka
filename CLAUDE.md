@@ -20,6 +20,7 @@ Design decisions for the Dračí Hlídka system (`draci-hlidka`). General system
 - Attributes are base values; modifiers are calculated (`modifier` filter). Don't store modifiers.
 - Monster stat blocks are written as printed, like the bestiary: attack and defense lines keep the API's `text` beside their parts.
 - Spells, prayers, tricks and recipes are one `Spell` type, told apart by `data.type` and `data.profession`. Don't add separate entity types for them.
+- NPCs (cizí postavy) and companions (přítelíčci) are the `NPC` and `Companion` types, which extend `Monster`: same schema, form, view and transform, their own library lists, and a neutral and a friendly combat role. The entity type replaces the API's `mon_type`, so monsters have no `data.type`. Give a type its own definition file only when it needs to differ from monsters.
 - Special abilities are embedded in races, professions and monsters (`Ability` in `schemas/partials/common.json`), not entities of their own.
 
 ## Views

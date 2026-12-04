@@ -48,9 +48,12 @@
   --parchment-color: #E6D7AE;
   --red-color: #9C2B1B;
   --gold-color: #B98A2E;
+  /* the gold darkened for text and pills (labels, captions, roll links), so it reads on the
+     parchment; the plain gold stays for rules and frames */
+  --dark-gold-color: #97701F;
   --gray-color: #A89A7A;
 
-  --primary-color: var(--gold-color);
+  --primary-color: var(--dark-gold-color);
   --decor-color: var(--gold-color);
 
   /* light tint of the accent behind properties, table rows and panels; color-mix resolves where
@@ -184,7 +187,7 @@ h1 .latin {
 }
 
 hgroup {
-  margin-bottom: 0.8rem;
+  margin-bottom: 0.5rem;
 
   /* h1 {
     margin-bottom: 0.2rem;
@@ -283,7 +286,7 @@ dl.stats {
 
 dl.properties,
 .stats-grid {
-  margin: 0 0 1rem;
+  margin: 0 0 0.6rem;
   padding: 0.5rem 0.8rem;
   border-top: 1.5px solid var(--primary-color);
   border-bottom: 1.5px solid var(--primary-color);
@@ -491,10 +494,26 @@ main > .token {
    own, the value beside its label when it fits ("Životy: 26") and under it when it doesn't (attack
    lines, long lists) */
 @media (max-width: 575.98px) {
+  /* less room around the content: the page's side and top padding, the scroll edges' spacing,
+     sidebar boxes (pico's block spacing follows --pico-spacing) */
+  :root {
+    --pico-spacing: 0.6rem;
+  }
+
   dl.properties,
   dl.stats,
   .stats-grid {
     display: block;
+  }
+
+  /* the properties and stats boxes, and the attribute row inside */
+  dl.properties,
+  .stats-grid {
+    padding: 0.35rem 0.5rem;
+  }
+
+  .attributes {
+    padding: 0.25rem 0;
   }
 
   :is(dl.properties, dl.stats) > div {
@@ -524,7 +543,7 @@ main > .token {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 0.4rem;
-  margin: 0.4rem 0 0.7rem;
+  margin: 0.3rem 0 0.4rem;
   padding: 0.35rem 0;
   border-top: 1.5px solid var(--decor-color);
   border-bottom: 1.5px solid var(--decor-color);
@@ -549,7 +568,7 @@ main > .token {
   }
 
   .value {
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     font-weight: 700;
     line-height: 1.1;
     white-space: nowrap;

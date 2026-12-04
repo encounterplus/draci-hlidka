@@ -9,6 +9,8 @@
     --night-text-color: #EADFC4;
     --red-color: #D0513C;
     --gold-color: #C69A45;
+    /* on the dark page the plain gold already reads; darker would sink into it */
+    --dark-gold-color: var(--gold-color);
 
     --pico-color: var(--night-text-color);
     --pico-primary: var(--night-text-color);

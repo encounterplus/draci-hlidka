@@ -24,6 +24,12 @@
     --tint-base-color: #1D1712;
     --tint-amount: 18%;
 
+    /* the scroll edges darkened toward the leather, so they don't glare on the dark page */
+    main:not(#page)::before,
+    main:not(#page)::after {
+      filter: opacity(0.8);
+    }
+
     main {
       background: transparent;
       --pico-h5-color: var(--night-text-color);

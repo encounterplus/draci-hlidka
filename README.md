@@ -54,4 +54,5 @@ While the app runs, views render with real data at `http://localhost:8080/<label
 - **Attributes** are stored as base values (Síla 14). Modifiers are `floor(value / 2) - 5`, the template filter `modifier`, so views compute them.
 - **Initiative** is 1k6 + OBR: `views/transforms/monster.json` and `character.json` compute `data.initiativeBonus` from Obratnost.
 - **Combat bars** are `data.hp` (Životy) and `data.mana`. A monster stores the maximum as an integer, a character stores `{current, maximum}`.
-- **Monster attack and defense lines** keep the printed text (`(0 +4/+1) = 4/+1 (krátký meč)`) next to the numbers it's made of.
+- **Monster attack and defense lines** keep the printed text (`(0 +4/+1) = 4/+1 (krátký meč)`) next to the numbers it's made of. `views/transforms/monster.json` adds up each line's number (`total`).
+- **Roll links**: tapping an attribute rolls 1k10 + its modifier (a plain check or a trap roll, *hod proti pasti*); on a monster, a pill after each attack line rolls Útočné číslo + 1k6 and one after each Obranné číslo line rolls it + 1k6. Základní obrana isn't rolled. The k6 explodes, as the rules say: every 6 rolls again and adds (`1d6!`). Damage has no roll of its own: it's (Útok − Obrana) + the weapon's damage, the number after the slash (`4/+1`).

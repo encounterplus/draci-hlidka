@@ -368,6 +368,25 @@ footer .source {
 }
 
 
+/* a roll after the line it belongs to ("1k6+4"): a small outlined pill in the accent color;
+   .stat-block in the selector to outrank the stat block's plain links */
+a.roll,
+.stat-block a.roll {
+  display: inline-block;
+  margin-left: 0.25em;
+  padding: 0 0.45em;
+  border: 1px solid var(--primary-color);
+  border-radius: 0.6em;
+  color: var(--primary-color);
+  font-size: 0.8em;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: 0.1em;
+}
+
+
 /******** 7. Stat Block ********/
 
 /* monsters and the character GM card: a parchment panel framed by gold rules above and below, the
@@ -437,20 +456,27 @@ dl.stats {
 
 /******** 8. Attributes Row ********/
 
-/* SIL OBR ODO INT CHAR: the base value large, its modifier below */
+/* SIL OBR ODO INT CHAR: the base value in bold, its modifier beside it in brackets, the same size;
+   one gold rule above the row and one below, across the whole stat block */
 .attributes {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 0.4rem;
   margin: 0.4rem 0 0.7rem;
+  padding: 0.35rem 0;
+  border-top: 1.5px solid var(--decor-color);
+  border-bottom: 1.5px solid var(--decor-color);
   text-align: center;
 
   > div {
     display: flex;
     flex-direction: column;
-    padding: 0.25rem 0;
-    border-top: 1.5px solid var(--decor-color);
-    border-bottom: 1.5px solid var(--decor-color);
+  }
+
+  /* the roll link looks like the plain value */
+  a {
+    color: inherit;
+    text-decoration: none;
   }
 
   .caption {
@@ -461,21 +487,17 @@ dl.stats {
   }
 
   .value {
-    font-size: 1.35rem;
+    font-size: 1.15rem;
     font-weight: 700;
     line-height: 1.1;
+    white-space: nowrap;
   }
 
   .modifier {
-    font-size: 0.9rem;
-    min-height: 1.2em;
+    font-weight: 400;
   }
 }
 
-/* a race's base attributes have no modifier line */
-.attributes.base .value {
-  padding-bottom: 0.15rem;
-}
 
 
 /******** 9. Abilities ********/

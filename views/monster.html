@@ -4,7 +4,10 @@
 
   {# the stat block in the bestiary's order: Životy, Úroveň, Vyšší moc, Atributy, Pohyblivost,
      Velikost, Útočné číslo, Základní obrana, Obranné číslo, Zvláštní schopnosti, Rezistence,
-     Imunita, Slabina, Výskyt, Zkušenosti; then the description #}
+     Imunita, Slabina, Výskyt, Zkušenosti; then the description. The rolls the GM makes are links:
+     an attribute (1k10 + modifier), and a pill after each attack (Útočné číslo + 1k6) and active
+     defense (Obranné číslo + 1k6); Základní obrana isn't rolled. The k6 explodes: every 6 rolls
+     again and adds (1d6!). Damage isn't rolled: (Útok - Obrana) + the weapon's damage after "/". Totals come from views/transforms/monster.json #}
   <section class="stat-block">
     {% if token %}
     <a class="token" href="{{token|resolvePath}}" target="_blank"><img src="{{token|resolvePath}}" /></a>
@@ -32,14 +35,14 @@
 
       {% if data.attacks %}
       <dt>{{'Monster.AttackNumber'|l}}</dt>
-      <dd>{% for attack in data.attacks %}<div>{{attack.text}}{% if attack.times > 1 %} {{attack.times}}×{% endif %}</div>{% endfor %}</dd>
+      <dd>{% for attack in data.attacks %}<div>{{attack.text}}{% if attack.times > 1 %} {{attack.times}}×{% endif %} <a class="roll" href="/roll/1d6!{{attack.total|signed}}/{{attack.name|default: name}}/attack">1k6{{attack.total|signed}}</a></div>{% endfor %}</dd>
       {% endif %}
 
       {% if data.defenses %}
       <dt>{{'Monster.BasicDefense'|l}}</dt>
       <dd>{% for defense in data.defenses %}{% if defense.type == 'basic' %}<div>{{defense.text}}</div>{% endif %}{% endfor %}</dd>
       <dt>{{'Monster.DefenseNumber'|l}}</dt>
-      <dd>{% for defense in data.defenses %}{% if defense.type != 'basic' %}<div>{{defense.text}}{% if defense.times > 1 %} {{defense.times}}×{% endif %}</div>{% endif %}{% endfor %}</dd>
+      <dd>{% for defense in data.defenses %}{% if defense.type != 'basic' %}<div>{{defense.text}}{% if defense.times > 1 %} {{defense.times}}×{% endif %} <a class="roll" href="/roll/1d6!{{defense.total|signed}}/{{'Monster.Defense'|l}}{% if defense.name %} ({{defense.name}}){% endif %}">1k6{{defense.total|signed}}</a></div>{% endif %}{% endfor %}</dd>
       {% endif %}
 
       {% if data.abilities %}<dt>{{'Common.SpecialAbilities'|l}}</dt><dd><span class="list">{% for ability in data.abilities %}<span>{{ability.name}}</span>{% endfor %}</span></dd>{% endif %}

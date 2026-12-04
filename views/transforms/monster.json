@@ -1,9 +1,29 @@
-// Values the combat tracker needs that a stat block doesn't print.
+// Values the combat tracker and the stat block's roll links need that a stat block doesn't print.
 {
   "attributes": [
     {
       // Iniciativa = 1k6 + OBR (config.json rolls it); a creature without Obratnost rolls the die alone
       "data.initiativeBonus": "#{% if data.attributes.dexterity != nil %}{{data.attributes.dexterity|modifier}}{% else %}0{% endif %}"
+    },
+    {
+      // Útočné číslo, the bold number after "=": attribute modifier + weapon + bonus. An attack
+      // rolls it + 1k6.
+      "data.attacks": {
+        "attribute": "data.attacks",
+        "map": {
+          "total": "#{{self.attributeBonus|default: 0}} + {{self.attack|default: 0}} + {{self.attackBonus|default: 0}}"
+        }
+      }
+    },
+    {
+      // the defense numbers: Základní obrana (basic) is attribute modifier + armor and isn't rolled;
+      // an Obranné číslo adds the weapon and shield, and an active defense rolls it + 1k6
+      "data.defenses": {
+        "attribute": "data.defenses",
+        "map": {
+          "total": "#{{self.attributeBonus|default: 0}} + {{self.armor|default: 0}} + {{self.defenseBonus|default: 0}}{% if self.type != 'basic' %} + {{self.weapon|default: 0}} + {{self.shield|default: 0}}{% endif %}"
+        }
+      }
     }
   ]
 }

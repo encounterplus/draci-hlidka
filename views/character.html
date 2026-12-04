@@ -3,16 +3,16 @@
 <main id="character" class="container-fluid">
 
   {# the GM card: what the table needs at a glance; forms/character.json edits it #}
+  {% if token %}
+  <a class="token" href="{{token|resolvePath}}" target="_blank"><img src="{{token|resolvePath}}" /></a>
+  {% endif %}
+
+  <hgroup>
+    <h1 class="title">{{name}}</h1>
+    <p class="subtitle"><span class="list">{% if data.race.name %}<span>{% include "reference-link.html" data.race %}</span>{% endif %}{% if data.profession.name %}<span>{% include "reference-link.html" data.profession %}</span>{% endif %}<span>{{'Common.Level'|l}} {{data.level|default: 1}}</span>{% if data.player %}<span>{{data.player}}</span>{% endif %}</span></p>
+  </hgroup>
+
   <section class="stat-block">
-    {% if token %}
-    <a class="token" href="{{token|resolvePath}}" target="_blank"><img src="{{token|resolvePath}}" /></a>
-    {% endif %}
-
-    <hgroup>
-      <h1 class="title">{{name}}</h1>
-      <p class="subtitle"><span class="list">{% if data.race.name %}<span>{% include "reference-link.html" data.race %}</span>{% endif %}{% if data.profession.name %}<span>{% include "reference-link.html" data.profession %}</span>{% endif %}<span>{{'Common.Level'|l}} {{data.level|default: 1}}</span>{% if data.player %}<span>{{data.player}}</span>{% endif %}</span></p>
-    </hgroup>
-
     <div class="stats-grid">
       <dl class="stats">
         <div><dt>{{'Common.HitPoints'|l}}</dt><dd>{% if data.hp.current != nil %}{{data.hp.current}}{% else %}{{data.hp.maximum|default: '–'}}{% endif %} / {{data.hp.maximum|default: '–'}}</dd></div>

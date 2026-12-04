@@ -279,7 +279,8 @@ dl.stats {
   }
 }
 
-dl.properties {
+dl.properties,
+.stats-grid {
   margin: 0 0 1rem;
   padding: 0.5rem 0.8rem;
   border-top: 1.5px solid var(--primary-color);
@@ -436,33 +437,27 @@ a.roll,
 
 /******** 7. Stat Block ********/
 
-/* monsters and the character GM card: a parchment panel framed by gold rules above and below, the
-   stats as label and value lines in the bestiary's order */
+/* the token of a monster or character, beside the name */
+main > .token {
+  float: right;
+  margin-left: 1rem;
+
+  img {
+    width: 4rem;
+    height: 4rem;
+    object-fit: contain;
+  }
+}
+
+/* monsters and the character GM card. The name sits above it as in every other view; the stats
+   are a box like the other entities' properties (.stats-grid, styled with dl.properties), in the
+   bestiary's order, followed by the special abilities */
 .stat-block {
   --pico-typography-spacing-vertical: 0.3rem;
   /* tighter than the body text, so the stat lines read as one block */
   line-height: 1.25;
 
   margin: 0 0 1rem;
-  padding: 0.8rem 0.9rem;
-  border-top: 3px double var(--decor-color);
-  border-bottom: 3px double var(--decor-color);
-  background-color: color-mix(in srgb, var(--parchment-color) 70%, transparent);
-
-  .token {
-    float: right;
-    margin-left: 1rem;
-
-    img {
-      width: 4rem;
-      height: 4rem;
-      object-fit: contain;
-    }
-  }
-
-  hgroup {
-    margin-bottom: 0.5rem;
-  }
 
   /* SPECIAL ABILITIES, SKILLS: centered, tracked out, over a gold rule */
   h4 {
@@ -482,12 +477,11 @@ a.roll,
 
 /* "Životy: 10", one stat per line. A stat block's lists above and below the attribute row share
    one grid: the lists lay their items straight into .stats-grid, and the attribute row spans it.
-   Same label column as every other entity's list (--label-width) */
+   Same label column and box as every other entity's list (dl.properties) */
 .stats-grid {
   display: grid;
   grid-template-columns: var(--label-width) 1fr;
-  gap: 0.2rem 0.8rem;
-  margin: 0 0 0.5rem;
+  gap: 0;
 
   > dl.stats {
     display: contents;

@@ -8,16 +8,16 @@
      an attribute (1k10 + modifier), and a pill after each attack (Útočné číslo + 1k6) and active
      defense (Obranné číslo + 1k6); Základní obrana isn't rolled. The k6 explodes: every 6 rolls
      again and adds (1d6!). Damage isn't rolled: (Útok - Obrana) + the weapon's damage after "/". Totals come from views/transforms/monster.json #}
+  {% if token %}
+  <a class="token" href="{{token|resolvePath}}" target="_blank"><img src="{{token|resolvePath}}" /></a>
+  {% endif %}
+
+  <hgroup>
+    <h1 class="title">{{name}}</h1>
+    <p class="subtitle"><span class="list"><span>{% if kind == 'NPC' %}{{'Entity.NPC'|l}}{% elif kind == 'Companion' %}{{'Entity.Companion'|l}}{% else %}{{'Entity.Monster'|l}}{% endif %}</span>{% for creature in data.kinds %}<span>{{creature|map: 'MonsterKind'}}</span>{% endfor %}</span></p>
+  </hgroup>
+
   <section class="stat-block">
-    {% if token %}
-    <a class="token" href="{{token|resolvePath}}" target="_blank"><img src="{{token|resolvePath}}" /></a>
-    {% endif %}
-
-    <hgroup>
-      <h1 class="title">{{name}}</h1>
-      <p class="subtitle"><span class="list"><span>{% if kind == 'NPC' %}{{'Entity.NPC'|l}}{% elif kind == 'Companion' %}{{'Entity.Companion'|l}}{% else %}{{'Entity.Monster'|l}}{% endif %}</span>{% for creature in data.kinds %}<span>{{creature|map: 'MonsterKind'}}</span>{% endfor %}</span></p>
-    </hgroup>
-
     <div class="stats-grid">
       <dl class="stats">
         <div><dt>{{'Common.HitPoints'|l}}</dt><dd>{% if data.hpText %}{{data.hpText}}{% else %}{{data.hp|default: '–'}}{% endif %}</dd></div>

@@ -1,0 +1,19 @@
+{
+  // an item the character carries (data.equipment): how many and the weight of one, in kilograms
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        { "placeholder": "Common.Name", "attribute": "name" },
+        { "title": "Item.Count", "type": "number", "attribute": "quantity" },
+        { "title": "Common.Weight", "type": "decimal", "attribute": "weight" }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        { "title": "Common.Reference", "type": "reference", "attribute": "reference", "attributeType": "Item" }
+      ]
+    }
+  ]
+}

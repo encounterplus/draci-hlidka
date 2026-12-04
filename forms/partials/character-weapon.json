@@ -1,0 +1,29 @@
+{
+  // a weapon as the character carries it (data.weapons): útočnost, zranění and obrana. Útočné and
+  // Obranné číslo are calculated by the sheet: a melee weapon's ÚČ adds SIL, a ranged or thrown one OBR.
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        { "placeholder": "Common.Name", "attribute": "name" },
+        { "title": "Item.Properties", "type": "multiPicker", "attribute": "properties", "attributeType": "ItemProperty" }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        { "title": "Item.Attack", "type": "number", "attribute": "attack" },
+        { "title": "Item.Damage", "type": "number", "attribute": "damage" },
+        { "title": "Item.Defense", "type": "number", "attribute": "defense" },
+        { "title": "Common.DamageType", "type": "multiPicker", "attribute": "damageTypes", "attributeType": "DamageType" },
+        { "title": "Common.Weight", "type": "decimal", "attribute": "weight" }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        { "title": "Common.Reference", "type": "reference", "attribute": "reference", "attributeType": "Item" }
+      ]
+    }
+  ]
+}

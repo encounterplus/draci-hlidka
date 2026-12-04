@@ -2,7 +2,7 @@
 {% block content %}
 <main id="character" class="container-fluid">
 
-  {# the GM card: what the table needs at a glance; forms/character.json edits it #}
+  {# the GM card: what the table needs at a glance; the sheet (sheets/default) and forms/character.json edit it #}
   {% if token %}
   <a class="token" href="{{token|resolvePath}}" target="_blank"><img src="{{token|resolvePath}}" /></a>
   {% endif %}
@@ -12,18 +12,32 @@
     <p class="subtitle"><span class="list">{% if data.race.name %}<span>{% include "reference-link.html" data.race %}</span>{% endif %}{% if data.profession.name %}<span>{% include "reference-link.html" data.profession %}</span>{% endif %}<span>{{'Common.Level'|l}} {{data.level|default: 1}}</span>{% if data.player %}<span>{{data.player}}</span>{% endif %}</span></p>
   </hgroup>
 
+  {# the way to the sheet #}
+  {% if env.sheetURL %}<p class="sheet-link"><a href="{{env.sheetURL}}">{{'Character.OpenSheet'|l}}</a></p>{% endif %}
+
   <section class="stat-block">
     <div class="stats-grid">
       <dl class="stats">
         <div><dt>{{'Common.HitPoints'|l}}</dt><dd>{% if data.hp.current != nil %}{{data.hp.current}}{% else %}{{data.hp.maximum|default: '–'}}{% endif %} / {{data.hp.maximum|default: '–'}}</dd></div>
-        {% if data.mana.maximum %}<div><dt>{% if data.resource %}{{data.resource}}{% else %}{{'Common.Mana'|l}}{% endif %}</dt><dd>{% if data.mana.current != nil %}{{data.mana.current}}{% else %}{{data.mana.maximum}}{% endif %} / {{data.mana.maximum}}</dd></div>{% endif %}
-        {% if data.speed %}<div><dt>{{'Common.Speed'|l}}</dt><dd>{{data.speed}}</dd></div>{% endif %}
+        <div><dt>{{'Character.DeathThreshold'|l}}</dt><dd>{{data.deathThreshold}}</dd></div>
+        {% if data.mana.maximum or data.mana.current %}<div><dt>{% if data.professionKey %}{{data.professionKey|map: 'ResourceName'}}{% else %}{{'Common.Mana'|l}}{% endif %}</dt><dd>{% if data.mana.current != nil %}{{data.mana.current}}{% else %}{{data.mana.maximum}}{% endif %}{% if data.mana.maximum %} / {{data.mana.maximum}}{% endif %}</dd></div>{% endif %}
+        {% if data.materials.maximum or data.materials.current %}<div><dt>{{'Resource.Materials'|l}}</dt><dd>{% if data.materials.current != nil %}{{data.materials.current}}{% else %}{{data.materials.maximum}}{% endif %}{% if data.materials.maximum %} / {{data.materials.maximum}}{% endif %}</dd></div>{% endif %}
+        <div><dt>{{'Abr.BasicDefense'|l}}</dt><dd>{{data.basicDefense}}</dd></div>
+        {% if data.speed %}<div><dt>{{'Common.Speed'|l}}</dt><dd>{{data.speed}}</dd></div>{% elif data.race.speed %}<div><dt>{{'Common.Speed'|l}}</dt><dd>{{data.race.speed}} {{'Abr.Fathoms'|l}}</dd></div>{% endif %}
         <div><dt>{{'Common.Initiative'|l}}</dt><dd>1k6 {{data.initiativeBonus|default: 0|signed}}</dd></div>
         {% if data.xp %}<div><dt>{{'Common.Experience'|l}}</dt><dd>{{data.xp}}</dd></div>{% endif %}
       </dl>
 
       {% include "attributes.html" data %}
     </div>
+
+    {% if data.weapons %}
+    <h4>{{'Character.Weapons'|l}}</h4>
+    <p><span class="list">{% for weapon in data.weapons %}<span>{{weapon.name}} ({{weapon.attack|default: 0}}/{{weapon.damage|default: 0|signed}}, {{'Abr.Defense'|l}} {{weapon.defense|default: 0}})</span>{% endfor %}</span></p>
+    {% endif %}
+    {% if data.armor.name or data.shield.name %}
+    <p><span class="list">{% if data.armor.name %}<span>{{data.armor.name}} ({{'Character.Quality'|l}} {{data.armor.armorQuality|default: 0}})</span>{% endif %}{% if data.shield.name %}<span>{{data.shield.name}} ({{'Character.Quality'|l}} {{data.shield.shieldQuality|default: 0}})</span>{% endif %}</span></p>
+    {% endif %}
 
     {% if data.skills %}
     <h4>{{'Common.Skills'|l}}</h4>
@@ -41,7 +55,7 @@
 
     {% if data.spells %}
     <h4>{{'Entity.Spell.many'|l}}</h4>
-    <p><span class="list">{% for spell in data.spells %}<span>{{spell}}</span>{% endfor %}</span></p>
+    <p><span class="list">{% for spell in data.spells %}<span>{{spell.name}}</span>{% endfor %}</span></p>
     {% endif %}
 
     {% if data.equipment or data.money.gold or data.money.silver or data.money.copper %}

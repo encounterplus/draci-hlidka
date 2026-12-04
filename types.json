@@ -61,6 +61,14 @@
     "thief": "ProfessionKey.Thief",
     "cleric": "ProfessionKey.Cleric"
   },
+  // what each profession's deník calls its resource (data.mana); a thief has none
+  "ResourceName": {
+    "warrior": "Resource.Adrenalin",
+    "ranger": "Resource.MentalStrength",
+    "alchemist": "Resource.Mana",
+    "wizard": "Resource.Mana",
+    "cleric": "Resource.Favor"
+  },
   // a wizard's or ranger's spell or a cleric's prayer, a warrior's trick, an alchemist's recipe
   "SpellType": {
     "spell": "SpellType.Spell",

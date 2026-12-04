@@ -1,0 +1,19 @@
+{
+  // the shield the character carries (data.shield); its kvalita adds to every Obranné číslo
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        { "placeholder": "Common.Name", "attribute": "name" },
+        { "title": "Item.ShieldQuality", "type": "number", "attribute": "shieldQuality" },
+        { "title": "Common.Weight", "type": "decimal", "attribute": "weight" }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        { "title": "Common.Reference", "type": "reference", "attribute": "reference", "attributeType": "Item" }
+      ]
+    }
+  ]
+}

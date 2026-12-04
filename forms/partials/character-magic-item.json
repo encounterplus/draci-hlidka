@@ -1,0 +1,18 @@
+{
+  // a magic item the character has (data.magicItems), with the player's note
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        { "placeholder": "Common.Name", "attribute": "name" },
+        { "title": "Character.Note", "attribute": "note" }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        { "title": "Common.Reference", "type": "reference", "attribute": "reference", "attributeType": "Item" }
+      ]
+    }
+  ]
+}

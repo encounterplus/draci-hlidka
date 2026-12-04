@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="cs" class="character-sheet">
+<!--
+  The Dračí Hlídka character sheet (Osobní deník), rendered by Svelte: /sheets/default/?id=<character-id>, the
+  same in the app and in a browser. The app serves the build, dist/ (see sheet.json); this is its source.
+
+  The SDK comes from the app and the system's styles from the system, never from the bundle: default.css for the
+  views' look, sheet.css for the sheet's layout. src/lib/environment.ts links the view theme's stylesheet.
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Postava</title>
+  <link href="/systems/draci-hlidka/styles/pico.min.css" rel="stylesheet" type="text/css">
+  <link href="/systems/draci-hlidka/styles/default.css" rel="stylesheet" type="text/css">
+  <link href="/systems/draci-hlidka/styles/sheet.css" rel="stylesheet" type="text/css">
+</head>
+
+<body>
+  <div id="app"></div>
+  <script src="/_app/js/ep.js"></script>
+  <!-- the SDK's UI in a browser: the library dialog EP.pick shows, the banner with each roll's result -->
+  <script src="/_app/js/ep-ui.js"></script>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  // a spell, prayer, trick or recipe the character knows (data.spells): the columns the deníky print,
+  // text as the books print it, and the player's note
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        { "placeholder": "Common.Name", "attribute": "name" },
+        { "title": "Common.Type", "type": "picker", "attribute": "type", "attributeType": "SpellType" },
+        { "title": "Entity.Profession", "type": "picker", "attribute": "profession", "attributeType": "ProfessionKey" },
+        { "title": "Common.Level", "type": "number", "attribute": "level" }
+      ]
+    },
+    {
+      "title": "Spell.Costs",
+      "type": "list",
+      "attribute": "costs",
+      "fields": [
+        { "placeholder": "Profession.Resource", "attribute": "resource" },
+        { "placeholder": "Spell.Cost", "attribute": "cost" },
+        { "placeholder": "Spell.AdditionalCost", "attribute": "additional" }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        { "title": "Spell.Difficulty", "attribute": "difficulty" },
+        { "title": "Spell.Base", "attribute": "base", "visibleIf": "type == 'recipe'" },
+        { "title": "Spell.Frequency", "attribute": "frequency" },
+        { "title": "Spell.Usage", "attribute": "usage" },
+        { "title": "Spell.Check", "attribute": "check" }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        { "title": "Character.Note", "attribute": "note" }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        { "title": "Common.Reference", "type": "reference", "attribute": "reference", "attributeType": "Spell" }
+      ]
+    }
+  ]
+}

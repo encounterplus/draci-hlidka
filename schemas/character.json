@@ -1,5 +1,7 @@
-// A player character (herní postava), as forms/character.json edits it. Attribute modifiers and the
-// initiative bonus are calculated by views/transforms/character.json.
+// A player character (herní postava): what the Osobní deník holds, as the sheet (sheets/default)
+// and forms/character.json write it. Only what the player writes is stored: attribute modifiers,
+// Hranice smrti, Základní obrana, the weapons' Útočné and Obranné číslo and the skills' součet are
+// calculated (views/transforms/character.json and the sheet's lib/rules.ts).
 {
   "defs": {
     "Pool": {
@@ -11,33 +13,154 @@
     "player": "string",
     "level": { "type": "integer", "min": 1, "max": 30, "default": 1 },
     "xp": { "type": "integer", "min": 0 },
+
     // copies of the chosen library entries
     "race": {
       "ref": "Race",
       "properties": {
         "size": "Size",
+        // the race's pohyblivost in sáhy, before OBR
+        "speed": { "type": "integer", "min": 0 },
         "ability": "Ability"
       }
     },
     "profession": {
       "ref": "Profession",
       "properties": {
+        // the base profession a specialization branches from
+        "parent": "string",
         "abilities": ["Ability"]
       }
     },
+    // which profession's deník the sheet lays out: its resource and its list of spells, prayers,
+    // tricks or recipes. The sheet sets it when a profession is picked; none is the universal deník.
+    "professionKey": "ProfessionKey",
+
     // base attribute values (Síla 14); the modifiers are calculated
     "attributes": { "map": { "type": "integer", "min": 0 }, "keys": "Attribute" },
-    // životy, and the profession's resource (mana, přízeň, adrenalin…) named by resource
-    "hp": "Pool",
-    "mana": "Pool",
-    "resource": "string",
+
+    // Pohyblivost written by hand; without it the sheet shows the race's speed + OBR
     "speed": { "type": "integer", "min": 0 },
-    "skills": ["SkillValue"],
-    "abilities": ["Ability"],
-    "spells": ["string"],
-    "equipment": ["ItemCount"],
+    // Naložení: the weight carried, and Únava: fatigue points
+    "load": { "type": "number", "min": 0 },
+    "fatigue": { "type": "integer", "min": 0 },
+
+    // životy; the combat bars read data.hp and data.mana (config.json)
+    "hp": "Pool",
+    // the profession's resource, whatever it's called: adrenalin, duševní síla, mana, přízeň
+    // (types.json ResourceName). A warrior's adrenalin has no maximum.
+    "mana": "Pool",
+    // an alchemist's suroviny
+    "materials": "Pool",
+    // a cleric's three daily prayers, each bringing back a third of the přízeň
+    "prayers": {
+      "properties": {
+        "morning": "boolean",
+        "afternoon": "boolean",
+        "evening": "boolean"
+      }
+    },
+    // a wizard's mana draws (nasátí) used today: as many a day as the level
+    "manaDraws": { "type": "integer", "min": 0 },
+    // a thief's costumes (kostýmy)
+    "costumes": "text",
+
+    // ZBRANĚ, ZBROJ A ŠTÍT: copies of library items or written by hand
+    "weapons": {
+      "type": [{
+        "ref": "Item",
+        "properties": {
+          "properties": ["ItemProperty"],
+          // útočnost, zranění and obrana
+          "attack": "integer",
+          "damage": "integer",
+          "defense": "integer",
+          "damageTypes": ["DamageType"],
+          "weight": { "type": "number", "min": 0 }
+        }
+      }],
+      "ids": true
+    },
+    "armor": {
+      "ref": "Item",
+      "properties": {
+        "armorQuality": "integer",
+        "weight": { "type": "number", "min": 0 }
+      }
+    },
+    "shield": {
+      "ref": "Item",
+      "properties": {
+        "shieldQuality": "integer",
+        "weight": { "type": "number", "min": 0 }
+      }
+    },
+
+    // DOVEDNOSTI: a check rolls 1k10 + the modifier of the skill's attribute + its stupeň (value)
+    "skillPoints": { "type": "integer", "min": 0 },
+    "skills": {
+      "type": [{
+        "ref": "Skill",
+        "properties": {
+          // the attributes the library lists for it, and the one the check uses
+          "attributes": ["Attribute"],
+          "attribute": "Attribute",
+          "knowledge": "boolean",
+          "value": { "type": "integer", "min": 0, "default": 1 }
+        }
+      }],
+      "ids": true
+    },
+
+    // ZVLÁŠTNÍ SCHOPNOSTI beyond the race's and the profession's: later levels, magic items
+    "abilities": { "type": ["Ability"], "ids": true },
+
+    // the profession's spells, prayers, tricks or recipes, with the player's note
+    "spells": {
+      "type": [{
+        "ref": "Spell",
+        "properties": {
+          "type": "SpellType",
+          "profession": "ProfessionKey",
+          "level": { "type": "integer", "min": 0 },
+          "costs": ["Cost"],
+          "base": "string",
+          "difficulty": "string",
+          "frequency": "string",
+          "usage": "string",
+          "check": "string",
+          "note": "string"
+        }
+      }],
+      "ids": true
+    },
+
+    // VYBAVENÍ and MAGICKÉ PŘEDMĚTY: copies of library items or written by hand
+    "equipment": {
+      "type": [{
+        "ref": "Item",
+        "properties": {
+          "quantity": { "type": "integer", "min": 0, "default": 1 },
+          // kilograms each
+          "weight": { "type": "number", "min": 0 }
+        }
+      }],
+      "ids": true
+    },
+    "magicItems": {
+      "type": [{
+        "ref": "Item",
+        "properties": {
+          "note": "string"
+        }
+      }],
+      "ids": true
+    },
     "money": "Price",
+
     "appearance": "text",
-    "backstory": "text"
+    "backstory": "text",
+    // Poznámky: the player's notes
+    "journal": "text"
   }
 }

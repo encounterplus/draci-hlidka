@@ -10,7 +10,11 @@ resources/
 
 # Build output (git archive of the system)
 *.system
-dist/
+/dist/
+
+# Sheet build tooling: each sheet with a package.json installs its own; its dist/ is committed,
+# since the app serves only the build
+sheets/*/node_modules/
 
 # Secrets: a Sirael API token must never be committed
 .env

@@ -57,6 +57,11 @@
     },
     "Character": {
       "role": "friendly",
+      // opens as the GM card (views/character.html), whose "Open sheet" button opens sheets/default
+      "view": {
+        "renderer": "html",
+        "sheet": "default"
+      },
       "collection": {
         "detail": "{{data.race.name}} {{data.profession.name}}{% if data.level %} · {{'Common.Level'|l}} {{data.level}}{% endif %}"
       }

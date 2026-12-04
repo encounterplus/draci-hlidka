@@ -1,9 +1,22 @@
-// Values calculated from what the character stores (schemas/character.json).
+// Values calculated from what the character stores (schemas/character.json), for the GM card and
+// the sheet (sheets/default). The sheet calculates the weapons' and skills' numbers itself
+// (lib/rules.ts).
 {
   "attributes": [
     {
       // Iniciativa = 1k6 + OBR (config.json rolls it)
-      "data.initiativeBonus": "#{% if data.attributes.dexterity != nil %}{{data.attributes.dexterity|modifier}}{% else %}0{% endif %}"
+      "data.initiativeBonus": "#{% if data.attributes.dexterity != nil %}{{data.attributes.dexterity|modifier}}{% else %}0{% endif %}",
+      // Hranice smrti = -(10 + ODO)
+      "data.deathThreshold": "#({% if data.attributes.constitution != nil %}{{data.attributes.constitution|modifier}}{% else %}0{% endif %} + 10) * -1",
+      // Základní obrana = OBR + kvalita zbroje
+      "data.basicDefense": "#{% if data.attributes.dexterity != nil %}{{data.attributes.dexterity|modifier}}{% else %}0{% endif %} + {{data.armor.armorQuality|default: 0}}"
+    },
+    // DISPLAY: what a static sheet can't render itself — Markdown, with its dice links
+    {
+      "descrHTML": "{{descr|md}}",
+      "data.race.ability.textHTML": "{{data.race.ability.text|md}}",
+      "data.profession.abilities": { "attribute": "data.profession.abilities", "map": { "textHTML": "{{self.text|md}}" } },
+      "data.abilities": { "attribute": "data.abilities", "map": { "textHTML": "{{self.text|md}}" } }
     }
   ]
 }

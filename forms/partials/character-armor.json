@@ -1,0 +1,19 @@
+{
+  // the armor the character wears (data.armor); Základní obrana = OBR + its kvalita
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        { "placeholder": "Common.Name", "attribute": "name" },
+        { "title": "Item.ArmorQuality", "type": "number", "attribute": "armorQuality" },
+        { "title": "Common.Weight", "type": "decimal", "attribute": "weight" }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        { "title": "Common.Reference", "type": "reference", "attribute": "reference", "attributeType": "Item" }
+      ]
+    }
+  ]
+}

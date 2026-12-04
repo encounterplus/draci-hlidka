@@ -12,6 +12,7 @@
    8. attributes row
    9. abilities
   10. rules pages (module pages, HTML from the Sirael API)
+  11. character GM card: the link to the sheet (the sheet itself is styled by sheet.css)
  in compact widths the stat lists put each value beside its label, or under it when it doesn't fit (end of section 7)
  */
 
@@ -633,4 +634,21 @@ main#page {
     }
   }
 
+}
+
+
+/******** 11. Character GM card: the link to the sheet ********/
+
+#character .sheet-link {
+  margin: -0.25rem 0 0.6rem;
+
+  a {
+    display: inline-block;
+    padding: 0.15rem 0.7rem;
+    border: 1.5px solid var(--primary-color);
+    border-radius: 1rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
 }

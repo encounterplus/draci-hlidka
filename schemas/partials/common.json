@@ -67,5 +67,12 @@
   "ItemCount": {
     "name": "string",
     "quantity": { "type": "integer", "min": 0 }
+  },
+  // what a spell, prayer, trick or recipe costs from one of the profession's resources
+  // ("Mana 4", "Suroviny 35"); text as printed
+  "Cost": {
+    "resource": "string",
+    "cost": "string",
+    "additional": "string"
   }
 }

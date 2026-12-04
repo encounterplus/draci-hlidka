@@ -1,0 +1,23 @@
+{
+  // a skill the character has learned (data.skills): its stupeň and the attribute its check uses.
+  // Hod na dovednost = 1k10 + oprava atributu + stupeň.
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        { "placeholder": "Common.Name", "attribute": "name" },
+        { "title": "Character.Degree", "type": "number", "attribute": "value" },
+        // the one the check uses; without it the first the library lists
+        { "title": "Common.Attribute", "type": "picker", "attribute": "attribute", "attributeType": "Attribute" },
+        { "title": "Common.Attributes", "type": "multiPicker", "attribute": "attributes", "attributeType": "Attribute" },
+        { "title": "Skill.Knowledge", "type": "toggle", "attribute": "knowledge" }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        { "title": "Common.Reference", "type": "reference", "attribute": "reference", "attributeType": "Skill" }
+      ]
+    }
+  ]
+}

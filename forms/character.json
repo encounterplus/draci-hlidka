@@ -1,161 +1,326 @@
 {
   "title": "Entity.Character",
-  // until a sheet exists, this is how a character is edited. Race and profession are picked from the
-  // library and copied onto the character by custom.map (copy property: library path).
-  "sections": [
+  // the app's editor of a character, in four tabs that gather the sheet's (sheets/default). Library copies (race,
+  // profession, weapons, armor, shield, skills, spells, items) are picked from the library and copied
+  // by custom.map (copy property: library path). Calculated values (opravy, Hranice smrti, ZO, ÚČ,
+  // OČ, součty) are the sheet's and the GM card's, never written here.
+  "tabs": [
+    // POSTAVA: who the character is, the attributes, Životy and the profession's resource
     {
-      "type": "group",
-      "fields": [
-        { "title": "Character.Player", "attribute": "data.player" },
-        { "title": "Common.Level", "type": "number", "attribute": "data.level" },
-        { "title": "Common.Experience", "type": "number", "attribute": "data.xp" }
-      ]
-    },
-    {
-      "type": "group",
-      "fields": [
+      "title": "Character.Main",
+      "icon": "person",
+      "sections": [
         {
-          "type": "form",
-          "title": "{{data.race.name|default: 'Entity.Race'|l}}",
-          "attribute": "data.race",
-          "attributeType": "Race",
-          "custom": {
-            "map": { "size": "data.size", "ability": "data.ability" }
-          },
-          "form": {
-            "title": "Entity.Race",
-            "sections": [
-              { "type": "group", "fields": [ { "title": "Common.Size", "type": "picker", "attribute": "size", "attributeType": "Size" } ] },
-              { "title": "Race.Ability", "type": "group", "fields": [ { "type": "form", "title": "{{ability.name}}", "attribute": "ability", "form": { "title": "Race.Ability", "partial": "ability" } } ] }
-            ]
-          }
+          "type": "group",
+          "fields": [
+            { "title": "Common.Level", "type": "number", "attribute": "data.level" },
+            { "title": "Common.Experience", "type": "number", "attribute": "data.xp" },
+            { "title": "Character.Player", "attribute": "data.player" }
+          ]
         },
         {
-          "type": "form",
-          "title": "{{data.profession.name|default: 'Entity.Profession'|l}}",
-          "attribute": "data.profession",
-          "attributeType": "Profession",
-          "custom": {
-            "map": { "abilities": "data.abilities" }
-          },
-          "form": {
-            "title": "Entity.Profession",
-            "sections": [
-              {
-                "title": "Common.SpecialAbilities",
-                "type": "list",
-                "attribute": "abilities",
-                "form": { "title": "Common.SpecialAbility", "partial": "ability" }
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      // base values; the view shows the modifiers (floor(value / 2) - 5)
-      "title": "Common.Attributes",
-      "type": "group",
-      "fields": [
-        {
-          "type": "hStack",
+          "type": "group",
           "fields": [
-            { "title": "AttributeAbr.Strength", "type": "number", "alignment": "top", "attribute": "data.attributes.strength" },
-            { "title": "AttributeAbr.Dexterity", "type": "number", "alignment": "top", "attribute": "data.attributes.dexterity" },
-            { "title": "AttributeAbr.Constitution", "type": "number", "alignment": "top", "attribute": "data.attributes.constitution" },
-            { "title": "AttributeAbr.Intelligence", "type": "number", "alignment": "top", "attribute": "data.attributes.intelligence" },
-            { "title": "AttributeAbr.Charisma", "type": "number", "alignment": "top", "attribute": "data.attributes.charisma" }
+            {
+              "type": "form",
+              "title": "{{data.race.name|default: 'Entity.Race'|l}}",
+              "attribute": "data.race",
+              "attributeType": "Race",
+              "custom": {
+                "map": { "size": "data.size", "speed": "data.speed", "ability": "data.ability" }
+              },
+              "form": { "title": "Entity.Race", "partial": "character-race" }
+            },
+            {
+              "type": "form",
+              "title": "{{data.profession.name|default: 'Entity.Profession'|l}}",
+              "attribute": "data.profession",
+              "attributeType": "Profession",
+              "custom": {
+                "map": { "parent": "data.parent", "abilities": "data.abilities" }
+              },
+              "form": { "title": "Entity.Profession", "partial": "character-profession" }
+            },
+            // which profession's deník the sheet lays out; the sheet sets it when a profession is
+            // picked there, here it is picked by hand. None is the universal Osobní deník.
+            { "title": "Character.Sheet", "type": "picker", "placeholder": "Character.UniversalSheet", "attribute": "data.professionKey", "attributeType": "ProfessionKey" }
           ]
-        }
-      ]
-    },
-    {
-      "type": "group",
-      "fields": [
+        },
         {
-          "type": "hStack",
+          "type": "group",
+          "fields": [
+            // without a value the sheet shows the race's speed + OBR
+            { "title": "Common.Speed", "type": "number", "attribute": "data.speed" },
+            { "title": "Character.Load", "type": "decimal", "attribute": "data.load" },
+            { "title": "Character.Fatigue", "type": "number", "attribute": "data.fatigue" }
+          ]
+        },
+        {
+          // the stupně; the opravy are calculated (floor(stupeň / 2) - 5)
+          "title": "Common.Attributes",
+          "type": "group",
+          "fields": [
+            {
+              "type": "hStack",
+              "fields": [
+                { "title": "AttributeAbr.Strength", "type": "number", "alignment": "top", "attribute": "data.attributes.strength" },
+                { "title": "AttributeAbr.Dexterity", "type": "number", "alignment": "top", "attribute": "data.attributes.dexterity" },
+                { "title": "AttributeAbr.Constitution", "type": "number", "alignment": "top", "attribute": "data.attributes.constitution" },
+                { "title": "AttributeAbr.Intelligence", "type": "number", "alignment": "top", "attribute": "data.attributes.intelligence" },
+                { "title": "AttributeAbr.Charisma", "type": "number", "alignment": "top", "attribute": "data.attributes.charisma" }
+              ]
+            }
+          ]
+        },
+        {
+          // Hranice smrti is -(10 + ODO), calculated
           "title": "Common.HitPoints",
+          "type": "group",
           "fields": [
-            { "title": "Common.Current", "type": "number", "alignment": "top", "attribute": "data.hp.current" },
-            { "title": "Common.Maximum", "type": "number", "alignment": "top", "attribute": "data.hp.maximum" }
+            {
+              "type": "hStack",
+              "fields": [
+                { "title": "Common.Current", "type": "number", "alignment": "top", "attribute": "data.hp.current" },
+                { "title": "Common.Maximum", "type": "number", "alignment": "top", "attribute": "data.hp.maximum" }
+              ]
+            }
           ]
         },
-        { "title": "Character.Resource", "placeholder": "Common.Mana", "attribute": "data.resource" },
         {
-          "type": "hStack",
-          "title": "{% if data.resource %}{{data.resource}}{% else %}{{'Common.Mana'|l}}{% endif %}",
+          // the profession's resource under its deník's name; a warrior's adrenalin has no
+          // maximum, a thief has none
+          "title": "{% if data.professionKey %}{{data.professionKey|map: 'ResourceName'}}{% else %}{{'Common.Mana'|l}}{% endif %}",
+          "type": "group",
+          "visibleIf": "data.professionKey != 'thief'",
           "fields": [
-            { "title": "Common.Current", "type": "number", "alignment": "top", "attribute": "data.mana.current" },
-            { "title": "Common.Maximum", "type": "number", "alignment": "top", "attribute": "data.mana.maximum" }
+            {
+              "type": "hStack",
+              "fields": [
+                { "title": "Common.Current", "type": "number", "alignment": "top", "attribute": "data.mana.current" },
+                { "title": "Common.Maximum", "type": "number", "alignment": "top", "attribute": "data.mana.maximum", "visibleIf": "data.professionKey != 'warrior'" }
+              ]
+            }
           ]
         },
-        { "title": "Common.Speed", "type": "number", "attribute": "data.speed" }
+        {
+          "title": "Resource.Materials",
+          "type": "group",
+          "visibleIf": "data.professionKey == 'alchemist'",
+          "fields": [
+            {
+              "type": "hStack",
+              "fields": [
+                { "title": "Common.Current", "type": "number", "alignment": "top", "attribute": "data.materials.current" },
+                { "title": "Common.Maximum", "type": "number", "alignment": "top", "attribute": "data.materials.maximum" }
+              ]
+            }
+          ]
+        },
+        {
+          // three prayers a day, each bringing back a third of the přízeň
+          "title": "Character.Prayers",
+          "type": "group",
+          "visibleIf": "data.professionKey == 'cleric'",
+          "fields": [
+            { "title": "Prayer.Morning", "type": "toggle", "attribute": "data.prayers.morning" },
+            { "title": "Prayer.Afternoon", "type": "toggle", "attribute": "data.prayers.afternoon" },
+            { "title": "Prayer.Evening", "type": "toggle", "attribute": "data.prayers.evening" }
+          ]
+        },
+        {
+          // as many draws a day as the level
+          "type": "group",
+          "visibleIf": "data.professionKey == 'wizard'",
+          "fields": [
+            { "title": "Wizard.Draws", "type": "number", "attribute": "data.manaDraws" }
+          ]
+        },
+        {
+          "title": "Thief.Costumes",
+          "type": "group",
+          "visibleIf": "data.professionKey == 'thief'",
+          "fields": [
+            { "type": "textArea", "attribute": "data.costumes" }
+          ]
+        }
       ]
     },
+
+    // DOVEDNOSTI: the skills, the profession's spells, prayers, tricks or recipes, and
+    // the special abilities beyond the race's and the profession's (those are in their copies on Postava)
     {
       "title": "Common.Skills",
-      "type": "list",
-      "attribute": "data.skills",
-      "fields": [
-        { "placeholder": "Common.Name", "attribute": "name" },
-        { "placeholder": "Character.SkillDegree", "type": "number", "attribute": "value" }
+      "icon": "list.bullet",
+      "sections": [
+        {
+          "type": "group",
+          "fields": [
+            { "title": "Character.SkillPoints", "type": "number", "attribute": "data.skillPoints" }
+          ]
+        },
+        {
+          "title": "Common.Skills",
+          "type": "list",
+          "attribute": "data.skills",
+          "attributeType": "Skill",
+          "custom": {
+            "map": { "attributes": "data.attributes", "knowledge": "data.knowledge" },
+            "itemDetail": "{% if attribute %}{{ attribute|map: 'AttributeAbr' }}{% else %}{% for entry in attributes %}{{ entry|map: 'AttributeAbr' }}{% if not forloop.last %}/{% endif %}{% endfor %}{% endif %}{% if knowledge %} · {{ 'Skill.Knowledge'|l }}{% endif %}",
+            "itemValue": "{{ value|default: 1 }}"
+          },
+          "form": { "title": "Entity.Skill", "partial": "character-skill" }
+        },
+        {
+          "title": "Entity.Spell.many",
+          "type": "list",
+          "attribute": "data.spells",
+          "attributeType": "Spell",
+          "custom": {
+            "map": {
+              "type": "data.type",
+              "profession": "data.profession",
+              "level": "data.level",
+              "costs": "data.costs",
+              "base": "data.base",
+              "difficulty": "data.difficulty",
+              "frequency": "data.frequency",
+              "usage": "data.usage",
+              "check": "data.check"
+            },
+            "itemDetail": "{{ type|map: 'SpellType' }}{% for cost in costs %} · {{ cost.resource }} {{ cost.cost }}{% endfor %}{{ note|prefix: ' · ' }}"
+          },
+          "form": { "title": "Entity.Spell", "partial": "character-spell" }
+        },
+        {
+          "title": "Character.OtherAbilities",
+          "type": "list",
+          "attribute": "data.abilities",
+          "custom": { "itemDetail": "{{ check }}" },
+          "form": { "title": "Common.SpecialAbility", "partial": "ability" }
+        }
       ]
     },
-    {
-      // abilities beyond the race's and the profession's: later levels, magic items
-      "title": "Character.OtherAbilities",
-      "type": "list",
-      "attribute": "data.abilities",
-      "form": { "title": "Common.SpecialAbility", "partial": "ability" }
-    },
-    {
-      "type": "group",
-      "fields": [
-        { "title": "Entity.Spell.many", "type": "tags", "attribute": "data.spells" }
-      ]
-    },
+
+    // VYBAVENÍ: weapons, armor and shield, equipment, magic items and money
     {
       "title": "Character.Equipment",
-      "type": "list",
-      "attribute": "data.equipment",
-      "fields": [
-        { "placeholder": "Common.Name", "attribute": "name" },
-        { "placeholder": "Item.Count", "type": "number", "attribute": "quantity" }
-      ]
-    },
-    {
-      "title": "Character.Money",
-      "type": "group",
-      "fields": [
+      "icon": "shield",
+      "sections": [
         {
-          "type": "hStack",
+          "title": "Character.Weapons",
+          "type": "list",
+          "attribute": "data.weapons",
+          "attributeType": "Item",
+          "custom": {
+            "map": {
+              "properties": "data.properties",
+              "attack": "data.attack",
+              "damage": "data.damage",
+              "defense": "data.defense",
+              "damageTypes": "data.damageTypes",
+              "weight": "data.weight"
+            },
+            "itemDetail": "{% for property in properties %}{{ property|map: 'ItemProperty' }}{% if not forloop.last %}, {% endif %}{% endfor %}",
+            "itemValue": "{{ attack|default: 0 }}/{{ damage|default: 0|signed }} · {{ 'Abr.Defense'|l }} {{ defense|default: 0 }}"
+          },
+          "form": { "title": "Character.Weapon", "partial": "character-weapon" }
+        },
+        {
+          "title": "Character.ArmorAndShield",
+          "type": "group",
           "fields": [
-            { "title": "Coin.Gold", "type": "number", "alignment": "top", "attribute": "data.money.gold" },
-            { "title": "Coin.Silver", "type": "number", "alignment": "top", "attribute": "data.money.silver" },
-            { "title": "Coin.Copper", "type": "number", "alignment": "top", "attribute": "data.money.copper" }
+            {
+              "type": "form",
+              "title": "{{data.armor.name|default: 'Character.Armor'|l}}",
+              "attribute": "data.armor",
+              "attributeType": "Item",
+              "custom": {
+                "map": { "armorQuality": "data.armorQuality", "weight": "data.weight" }
+              },
+              "form": { "title": "Character.Armor", "partial": "character-armor" }
+            },
+            {
+              "type": "form",
+              "title": "{{data.shield.name|default: 'Character.Shield'|l}}",
+              "attribute": "data.shield",
+              "attributeType": "Item",
+              "custom": {
+                "map": { "shieldQuality": "data.shieldQuality", "weight": "data.weight" }
+              },
+              "form": { "title": "Character.Shield", "partial": "character-shield" }
+            }
+          ]
+        },
+        {
+          "title": "Character.Equipment",
+          "type": "list",
+          "attribute": "data.equipment",
+          "attributeType": "Item",
+          "custom": {
+            "map": { "weight": "data.weight" },
+            "itemValue": "{{ quantity|default: 1 }}×"
+          },
+          "form": { "title": "Entity.Item", "partial": "character-item" }
+        },
+        {
+          "title": "Character.MagicItems",
+          "type": "list",
+          "attribute": "data.magicItems",
+          "attributeType": "Item",
+          "custom": { "itemDetail": "{{ note }}" },
+          "form": { "title": "Entity.Item", "partial": "character-magic-item" }
+        },
+        {
+          // 1 zl = 10 st, 1 st = 10 md
+          "title": "Character.Money",
+          "type": "group",
+          "fields": [
+            {
+              "type": "hStack",
+              "fields": [
+                { "title": "Coin.Gold", "type": "number", "alignment": "top", "attribute": "data.money.gold" },
+                { "title": "Coin.Silver", "type": "number", "alignment": "top", "attribute": "data.money.silver" },
+                { "title": "Coin.Copper", "type": "number", "alignment": "top", "attribute": "data.money.copper" }
+              ]
+            }
           ]
         }
       ]
     },
-    {
-      "title": "Character.Appearance",
-      "type": "group",
-      "fields": [
-        { "type": "textArea", "attribute": "data.appearance" }
-      ]
-    },
-    {
-      "title": "Character.Backstory",
-      "type": "group",
-      "fields": [
-        { "type": "textArea", "attribute": "data.backstory" }
-      ]
-    },
+
+    // POZNÁMKY: the sheet's notes, then the character's look and story
     {
       "title": "Common.Notes",
-      "type": "group",
-      "fields": [
-        { "type": "textArea", "attribute": "descr" }
+      "icon": "book",
+      "sections": [
+        {
+          "title": "Common.Notes",
+          "type": "group",
+          "fields": [
+            { "type": "textArea", "attribute": "data.journal" }
+          ]
+        },
+        {
+          "title": "Character.Appearance",
+          "type": "group",
+          "fields": [
+            { "type": "textArea", "attribute": "data.appearance" }
+          ]
+        },
+        {
+          "title": "Character.Backstory",
+          "type": "group",
+          "fields": [
+            { "type": "textArea", "attribute": "data.backstory" }
+          ]
+        },
+        {
+          "title": "Common.Description",
+          "type": "group",
+          "fields": [
+            { "type": "textArea", "attribute": "descr" }
+          ]
+        }
       ]
     }
   ]

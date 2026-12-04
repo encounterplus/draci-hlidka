@@ -27,3 +27,11 @@ Design decisions for the Dračí Hlídka system (`draci-hlidka`). General system
 
 - Look: dark brown ink (`#3A2203`) on parchment, gold rules, Crimson Text. All headings, entity names and list labels (`dl.properties`, `dl.stats`) are ink, like the native views. The primary color is a darker gold (`--dark-gold-color`, `#97701F`) for the rules under h2 and h4, the box rules, attribute captions and roll pills; the plain gold (`--decor-color`) is for thin decorative rules. Monster and character stat blocks list stats in the bestiary's order.
 - Not shipped yet: change schemas freely, and tell the user which existing data to fix by hand.
+
+## Character sheet
+
+- `sheets/default/` is the sheet, built like Daggerheart's (Svelte 5, Vite, the sheet SDK). Run `npm run check` and `npm run build` there after changing it or `schemas/character.json`, and commit `dist/`. Its styles are `styles/sheet.css`, on top of `default.css`.
+- The layout is a first pass: plain bordered boxes standing in for the printed deník's artwork. The deník's design comes later.
+- Profession differences (the resource box, the list's columns) live in `layout()` in `src/lib/rules.ts`, keyed by `data.professionKey`. Profession copies carry no key, so the sheet matches the profession's name or its `parent` against the six base names.
+- Lists the sheet edits (`weapons`, `skills`, `spells`, `equipment`, `magicItems`, `abilities`) have `"ids": true` and are addressed `data.skills[<id>]`.
+

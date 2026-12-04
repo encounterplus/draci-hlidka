@@ -1,0 +1,777 @@
+/*
+ Dračí Hlídka character sheet (sheets/default), on top of default.css
+ ----------------
+ A first layout: the printed Osobní deník's boxes as plain bordered panels, no artwork yet.
+ contents
+   1. controls: inputs, buttons, captions
+   2. the header: name, race, profession, basics
+   3. attributes
+   4. vitals: Životy and the profession's resource
+   5. tabs and panels
+   6. tables: weapons, skills, spells, items
+   7. tab layouts: combat, abilities, equipment, notes
+   8. status line and compact widths
+ */
+
+/******** 1. Controls ********/
+
+/* the parchment stays light in the system's dark scheme too (default.css), so the form controls do:
+   every state of Pico's form colors is set here, or a focused or picked field takes Pico's dark
+   ones, and `color-scheme` keeps the native parts (a select's list, checkboxes) light */
+main.sheet {
+  color-scheme: light;
+
+  --box-border: 1.5px solid var(--primary-color);
+  --box-radius: 0.35rem;
+  --box-bg: color-mix(in srgb, var(--primary-bg-color) 65%, transparent);
+  --field-bg: color-mix(in srgb, var(--paper-color) 70%, white);
+  --field-active-bg: color-mix(in srgb, var(--paper-color) 35%, white);
+  --pico-form-element-spacing-vertical: 0.25rem;
+  --pico-form-element-spacing-horizontal: 0.4rem;
+  --pico-form-element-background-color: var(--field-bg);
+  --pico-form-element-active-background-color: var(--field-active-bg);
+  --pico-form-element-selected-background-color: var(--primary-bg-color);
+  --pico-form-element-color: var(--ink-color);
+  --pico-form-element-placeholder-color: color-mix(in srgb, var(--ink-color) 45%, transparent);
+  --pico-form-element-border-color: color-mix(in srgb, var(--primary-color) 55%, transparent);
+  --pico-form-element-active-border-color: var(--primary-color);
+  --pico-form-element-focus-color: color-mix(in srgb, var(--primary-color) 35%, transparent);
+  --pico-dropdown-background-color: var(--field-active-bg);
+  --pico-dropdown-border-color: var(--primary-color);
+  --pico-dropdown-color: var(--ink-color);
+  --pico-dropdown-hover-background-color: var(--primary-bg-color);
+  --pico-border-radius: 0.25rem;
+}
+
+/* the content at most 68rem wide and centered, as Daggerheart's sheet; the parchment and its torn
+   edges (main's ::before and ::after) stay the full width of the page */
+main.sheet > * {
+  max-width: 68rem;
+  margin-inline: auto;
+}
+
+main.sheet :is(input:not([type=checkbox], [type=radio]), select, textarea) {
+  margin: 0;
+  height: auto;
+  font-size: 0.95rem;
+  color: var(--ink-color);
+}
+
+main.sheet input[type=number] {
+  text-align: center;
+  -moz-appearance: textfield;
+}
+
+main.sheet input[type=number]::-webkit-inner-spin-button,
+main.sheet input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+main.sheet select {
+  padding-right: 1.6rem;
+  background-position: center right 0.3rem;
+}
+
+main.sheet textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+main.sheet input[type=checkbox] {
+  margin: 0;
+}
+
+/* the small capitals under or over a box: STUPEŇ, MAX, AKTUÁLNÍ */
+main.sheet .caption {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--primary-color);
+  line-height: 1.2;
+}
+
+main.sheet button {
+  margin: 0;
+  width: auto;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.85rem;
+  line-height: 1.2;
+}
+
+main.sheet button.outline {
+  --pico-color: var(--ink-color);
+  border-color: var(--primary-color);
+  background: transparent;
+}
+
+main.sheet button.outline:hover:not(:disabled) {
+  background: var(--primary-bg-color);
+}
+
+main.sheet button.small {
+  padding: 0.1rem 0.45rem;
+  font-size: 0.78rem;
+}
+
+/* the steppers beside a pool's current value */
+main.sheet button.step {
+  width: 1.8rem;
+  padding: 0.15rem 0;
+  border: var(--box-border);
+  background: transparent;
+  color: var(--ink-color);
+  font-weight: 700;
+}
+
+/* the trash icon */
+main.sheet button.remove {
+  display: inline-flex;
+  padding: 0.25rem;
+  border: none;
+  background: transparent;
+  color: color-mix(in srgb, var(--ink-color) 55%, transparent);
+}
+
+main.sheet button.remove:hover {
+  color: var(--red-color);
+}
+
+main.sheet button.remove svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+main.sheet .row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+main.sheet .hint,
+main.sheet .empty {
+  margin: 0.35rem 0 0;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--pico-muted-color);
+}
+
+main.sheet .tag {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0 0.35rem;
+  border: 1px solid var(--primary-color);
+  border-radius: 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 400;
+  vertical-align: middle;
+}
+
+/* a shield: a value with its caption under it (oprava, ZO, Hranice smrti) */
+main.sheet .shield {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 3.2rem;
+  padding: 0.25rem 0.4rem 0.2rem;
+  border: var(--box-border);
+  border-radius: 0.3rem 0.3rem 1.2rem 1.2rem;
+  background: var(--field-bg);
+
+  .value {
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+}
+
+main.sheet .shield.big .value {
+  font-size: 1.8rem;
+}
+
+
+/******** 2. The header ********/
+
+.sheet-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.sheet-title {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem 1rem;
+  align-items: start;
+
+  .portrait {
+    grid-row: span 2;
+    width: 6rem;
+    height: 6rem;
+    object-fit: cover;
+    border: var(--box-border);
+    border-radius: var(--box-radius);
+  }
+
+  /* without a portrait, everything in one column */
+  &:not(:has(.portrait)) > * {
+    grid-column: 1 / -1;
+  }
+
+  .identity {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .name input.title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    padding-block: 0.15rem;
+  }
+
+  .choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 0.5rem 1rem;
+  }
+
+  .choice .row {
+    justify-content: space-between;
+    min-height: 2rem;
+    padding: 0.15rem 0 0.15rem 0.4rem;
+    border-bottom: 1px solid var(--pico-form-element-border-color);
+  }
+
+  /* the scrolls around the name: Úroveň, Zkušenosti, Naložení, Únava, Velikost, Pohyblivost */
+  .basics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+    gap: 0.5rem;
+
+    label {
+      margin: 0;
+    }
+
+    .player {
+      grid-column: span 2;
+    }
+  }
+}
+
+
+/******** 3. Attributes ********/
+
+main.sheet .box {
+  padding: 0.5rem 0.75rem 0.65rem;
+  border: var(--box-border);
+  border-radius: var(--box-radius);
+  background: var(--box-bg);
+
+  h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.05rem;
+  }
+}
+
+main.sheet .box-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+
+  h3 {
+    margin: 0;
+  }
+}
+
+.sheet-attributes {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+
+  .attribute {
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 0.3rem;
+    padding: 0.35rem 0.25rem 0.4rem;
+    border: 1px solid color-mix(in srgb, var(--primary-color) 50%, transparent);
+    border-radius: var(--box-radius);
+    background: var(--field-bg);
+    text-align: center;
+  }
+
+  .name {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .degree {
+    margin: 0;
+
+    input {
+      width: 3.5rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+  }
+
+  .modifier .value a {
+    text-decoration: none;
+  }
+}
+
+
+/******** 4. Vitals ********/
+
+.vitals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0.75rem;
+}
+
+.vitals .row {
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.pool {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.6rem;
+
+  label {
+    margin: 0;
+  }
+
+  .maximum input {
+    width: 3.5rem;
+  }
+
+  .stepper {
+    display: flex;
+    align-items: stretch;
+    gap: 0.2rem;
+
+    input {
+      width: 3.5rem;
+      font-weight: 700;
+    }
+  }
+}
+
+.death-threshold {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  .value {
+    min-width: 3.5rem;
+    padding: 0.2rem 0.4rem;
+    border: var(--box-border);
+    border-radius: 0.25rem;
+    font-weight: 700;
+    text-align: center;
+  }
+}
+
+.hit-points.unconscious {
+  border-color: var(--gold-color);
+}
+
+.hit-points.dead {
+  border-color: var(--red-color);
+}
+
+.hit-points :is(.unconscious, .dead) strong,
+.hit-points.dead .hint strong {
+  color: var(--red-color);
+}
+
+.materials .sub {
+  margin-bottom: 0.2rem;
+}
+
+.prayers,
+.refills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+  margin-top: 0.5rem;
+
+  label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin: 0;
+  }
+
+  .hint {
+    margin: 0;
+    flex-basis: 100%;
+  }
+}
+
+.refills .hint {
+  flex-basis: auto;
+}
+
+.pips {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+
+/******** 5. Tabs and panels ********/
+
+.tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+  border-bottom: var(--box-border);
+
+  button {
+    margin: 0 0 -1.5px;
+    padding: 0.35rem 0.8rem;
+    border: var(--box-border);
+    border-bottom: none;
+    border-radius: var(--box-radius) var(--box-radius) 0 0;
+    background: transparent;
+    color: var(--ink-color);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  button[aria-selected=true] {
+    background: var(--paper-color);
+    border-bottom: 1.5px solid var(--paper-color);
+    color: var(--ink-color);
+  }
+
+  button[aria-selected=false] {
+    opacity: 0.7;
+  }
+}
+
+main.sheet .panel {
+  margin-bottom: 0.75rem;
+  padding: 0.5rem 0.75rem 0.65rem;
+  border: var(--box-border);
+  border-radius: var(--box-radius);
+  background: var(--box-bg);
+
+  h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.05rem;
+  }
+
+  h4 {
+    margin: 0.6rem 0 0.25rem;
+    font-size: 0.9rem;
+  }
+}
+
+main.sheet .panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  margin-bottom: 0.4rem;
+
+  h3 {
+    margin: 0;
+    flex: 1;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+}
+
+.skill-points {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+
+  input {
+    width: 3.5rem;
+  }
+}
+
+
+/******** 6. Tables ********/
+
+main.sheet .table-responsive {
+  overflow-x: auto;
+}
+
+main.sheet table {
+  margin-bottom: 0;
+
+  td, th {
+    padding: 0.2rem 0.3rem;
+    vertical-align: middle;
+  }
+
+  th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  td input:not([type=checkbox]),
+  td select {
+    width: 100%;
+  }
+
+  .number,
+  .narrow {
+    width: 4.2rem;
+    text-align: center;
+  }
+
+  td.number input[type=checkbox] {
+    margin-inline: auto;
+    display: block;
+  }
+
+  /* the calculated numbers: ÚČ, OČ, součet */
+  td.total {
+    font-weight: 700;
+    font-size: 1.05rem;
+    background: color-mix(in srgb, var(--primary-color) 14%, transparent);
+  }
+
+  .note {
+    min-width: 10rem;
+  }
+
+  td:last-child {
+    width: 2rem;
+  }
+
+  td.empty {
+    text-align: center;
+  }
+}
+
+main.sheet table.skills .attribute {
+  width: 8rem;
+}
+
+main.sheet table.spells td.narrow {
+  font-weight: 600;
+}
+
+
+/******** 7. Tab layouts ********/
+
+/* minmax(0, …): a wide table scrolls inside its panel instead of widening the column */
+.combat-columns,
+.ability-columns,
+.equipment-columns,
+.notes-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 0.75rem;
+}
+
+main.sheet .panel,
+main.sheet .box {
+  min-width: 0;
+}
+
+/* ZBROJ A ŠTÍT: name, kvalita and buttons on a row each */
+.armor-rows {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.armor-row {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr 4.5rem auto auto;
+  align-items: center;
+  gap: 0.5rem;
+
+  .quality {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+
+    input {
+      width: 100%;
+    }
+  }
+}
+
+.defense-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.6rem;
+
+  .hint {
+    margin: 0;
+  }
+}
+
+/* the deník's rules box */
+.rules-box dl.formulas {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  font-size: 0.9rem;
+
+  > div {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;
+    gap: 0.5rem;
+  }
+
+  dt {
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .formula {
+    margin-right: 0.4rem;
+  }
+}
+
+.ability-card {
+  padding: 0.4rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--primary-color) 40%, transparent);
+
+  &:first-of-type {
+    border-top: none;
+  }
+
+  .ability-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.6rem;
+    margin-bottom: 0.2rem;
+
+    small {
+      font-style: italic;
+      color: var(--pico-muted-color);
+    }
+  }
+
+  .markdown {
+    font-size: 0.92rem;
+  }
+
+  .ability-skills {
+    margin: 0.25rem 0 0;
+    font-size: 0.9rem;
+  }
+
+  &.editable {
+    display: grid;
+    gap: 0.35rem;
+
+    .name {
+      flex: 2;
+    }
+
+    .check {
+      flex: 1;
+    }
+  }
+}
+
+.money .coins {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+
+  label {
+    margin: 0;
+  }
+}
+
+.magic-item {
+  margin-bottom: 0.35rem;
+
+  .name {
+    flex: 1;
+  }
+
+  .note {
+    flex: 2;
+  }
+}
+
+@media (min-width: 768px) {
+  .ability-columns,
+  .equipment-columns,
+  .notes-columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .sheet-header {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+    .sheet-title {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .vitals {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .combat-columns {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  .equipment-columns {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+
+
+/******** 8. Compact widths ********/
+
+@media (max-width: 575px) {
+  .sheet-attributes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .armor-row {
+    grid-template-columns: 1fr 4.5rem;
+
+    > .caption {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .rules-box dl.formulas > div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

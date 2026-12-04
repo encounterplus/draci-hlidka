@@ -1,0 +1,26 @@
+{
+  // the profession as the character carries it: a copy of the library profession (data.profession)
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        { "placeholder": "Common.Name", "attribute": "name" },
+        // the base profession a specialization branches from
+        { "title": "Profession.Parent", "attribute": "parent" }
+      ]
+    },
+    {
+      "title": "Common.SpecialAbilities",
+      "type": "list",
+      "attribute": "abilities",
+      "custom": { "itemDetail": "{{ actionLength|map: 'ActionLength' }}" },
+      "form": { "title": "Common.SpecialAbility", "partial": "ability" }
+    },
+    {
+      "type": "group",
+      "fields": [
+        { "title": "Common.Reference", "type": "reference", "attribute": "reference", "attributeType": "Profession" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  // the race as the character carries it: a copy of the library race (schemas/character.json data.race)
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        { "placeholder": "Common.Name", "attribute": "name" },
+        { "title": "Common.Size", "type": "picker", "attribute": "size", "attributeType": "Size" },
+        // the race's pohyblivost in sáhy; the sheet adds OBR
+        { "title": "Common.Speed", "type": "number", "attribute": "speed" }
+      ]
+    },
+    {
+      "title": "Race.Ability",
+      "type": "group",
+      "fields": [
+        { "type": "form", "title": "{{ability.name}}", "attribute": "ability", "form": { "title": "Race.Ability", "partial": "ability" } }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        { "title": "Common.Reference", "type": "reference", "attribute": "reference", "attributeType": "Race" }
+      ]
+    }
+  ]
+}

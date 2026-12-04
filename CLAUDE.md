@@ -32,6 +32,6 @@ Design decisions for the Dračí Hlídka system (`draci-hlidka`). General system
 
 - `sheets/default/` is the sheet, built like Daggerheart's (Svelte 5, Vite, the sheet SDK). Run `npm run check` and `npm run build` there after changing it or `schemas/character.json`, and commit `dist/`. Its styles are `styles/sheet.css`, on top of `default.css`.
 - The layout is a first pass: plain bordered boxes standing in for the printed deník's artwork. The deník's design comes later.
-- Profession differences (the resource box, the list's columns) live in `layout()` in `src/lib/rules.ts`, keyed by `data.professionKey`. Profession copies carry no key, so the sheet matches the profession's name or its `parent` against the six base names.
+- Profession differences (the resource box, the list's columns) live in `layout()` in `src/lib/rules.ts`, keyed by the profession copy's `key` (`data.profession.key`). A Profession entry carries it (`data.key`, set by the module's converter; a specialization has its base's), so the deník follows the chosen profession and there is no picker for it on the sheet.
 - Lists the sheet edits (`weapons`, `skills`, `spells`, `equipment`, `magicItems`, `abilities`) have `"ids": true` and are addressed `data.skills[<id>]`.
 

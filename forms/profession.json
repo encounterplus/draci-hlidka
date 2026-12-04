@@ -3,6 +3,8 @@
     {
       "type": "group",
       "fields": [
+        // which deník a character sheet lays out; a specialization has its base profession's
+        { "title": "Character.Sheet", "type": "picker", "attribute": "data.key", "attributeType": "ProfessionKey" },
         { "title": "Profession.Parent", "attribute": "data.parent" },
         { "title": "Common.Level", "type": "number", "attribute": "data.level" },
         { "title": "Profession.HitDice", "attribute": "data.hitDice" },

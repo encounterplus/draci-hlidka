@@ -9,14 +9,15 @@
   let { character, snapshot }: { character: Character, snapshot: CharacterSnapshot } = $props()
 
   const data = $derived(snapshot.model.data)
-  const sheet = $derived(layout(data.professionKey))
+  const key = $derived(data.profession?.key)
+  const sheet = $derived(layout(key))
 
   /** A row written by hand: the deník's columns to fill in, costed in the profession's resources. */
   function addEntry() {
     character.insert('data.spells', {
       name: '',
       type: sheet.entry.type,
-      ...(data.professionKey ? { profession: data.professionKey } : {}),
+      ...(key ? { profession: key } : {}),
       costs: sheet.entry.costs.map((resource) => ({ resource, cost: '' }))
     })
   }

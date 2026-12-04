@@ -37,13 +37,10 @@
               "attribute": "data.profession",
               "attributeType": "Profession",
               "custom": {
-                "map": { "parent": "data.parent", "abilities": "data.abilities" }
+                "map": { "key": "data.key", "parent": "data.parent", "abilities": "data.abilities" }
               },
               "form": { "title": "Entity.Profession", "partial": "character-profession" }
-            },
-            // which profession's deník the sheet lays out; the sheet sets it when a profession is
-            // picked there, here it is picked by hand. None is the universal Osobní deník.
-            { "title": "Character.Sheet", "type": "picker", "placeholder": "Character.UniversalSheet", "attribute": "data.professionKey", "attributeType": "ProfessionKey" }
+            }
           ]
         },
         {
@@ -89,15 +86,15 @@
         {
           // the profession's resource under its deník's name; a warrior's adrenalin has no
           // maximum, a thief has none
-          "title": "{% if data.professionKey %}{{data.professionKey|map: 'ResourceName'}}{% else %}{{'Common.Mana'|l}}{% endif %}",
+          "title": "{% if data.profession.key %}{{data.profession.key|map: 'ResourceName'}}{% else %}{{'Common.Mana'|l}}{% endif %}",
           "type": "group",
-          "visibleIf": "data.professionKey != 'thief'",
+          "visibleIf": "data.profession.key != 'thief'",
           "fields": [
             {
               "type": "hStack",
               "fields": [
                 { "title": "Common.Current", "type": "number", "alignment": "top", "attribute": "data.mana.current" },
-                { "title": "Common.Maximum", "type": "number", "alignment": "top", "attribute": "data.mana.maximum", "visibleIf": "data.professionKey != 'warrior'" }
+                { "title": "Common.Maximum", "type": "number", "alignment": "top", "attribute": "data.mana.maximum", "visibleIf": "data.profession.key != 'warrior'" }
               ]
             }
           ]
@@ -105,7 +102,7 @@
         {
           "title": "Resource.Materials",
           "type": "group",
-          "visibleIf": "data.professionKey == 'alchemist'",
+          "visibleIf": "data.profession.key == 'alchemist'",
           "fields": [
             {
               "type": "hStack",
@@ -120,7 +117,7 @@
           // three prayers a day, each bringing back a third of the přízeň
           "title": "Character.Prayers",
           "type": "group",
-          "visibleIf": "data.professionKey == 'cleric'",
+          "visibleIf": "data.profession.key == 'cleric'",
           "fields": [
             { "title": "Prayer.Morning", "type": "toggle", "attribute": "data.prayers.morning" },
             { "title": "Prayer.Afternoon", "type": "toggle", "attribute": "data.prayers.afternoon" },
@@ -130,7 +127,7 @@
         {
           // as many draws a day as the level
           "type": "group",
-          "visibleIf": "data.professionKey == 'wizard'",
+          "visibleIf": "data.profession.key == 'wizard'",
           "fields": [
             { "title": "Wizard.Draws", "type": "number", "attribute": "data.manaDraws" }
           ]
@@ -138,7 +135,7 @@
         {
           "title": "Thief.Costumes",
           "type": "group",
-          "visibleIf": "data.professionKey == 'thief'",
+          "visibleIf": "data.profession.key == 'thief'",
           "fields": [
             { "type": "textArea", "attribute": "data.costumes" }
           ]

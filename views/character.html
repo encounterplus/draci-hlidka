@@ -20,7 +20,7 @@
       <dl class="stats">
         <div><dt>{{'Common.HitPoints'|l}}</dt><dd>{% if data.hp.current != nil %}{{data.hp.current}}{% else %}{{data.hp.maximum|default: '–'}}{% endif %} / {{data.hp.maximum|default: '–'}}</dd></div>
         <div><dt>{{'Character.DeathThreshold'|l}}</dt><dd>{{data.deathThreshold}}</dd></div>
-        {% if data.mana.maximum or data.mana.current %}<div><dt>{% if data.professionKey %}{{data.professionKey|map: 'ResourceName'}}{% else %}{{'Common.Mana'|l}}{% endif %}</dt><dd>{% if data.mana.current != nil %}{{data.mana.current}}{% else %}{{data.mana.maximum}}{% endif %}{% if data.mana.maximum %} / {{data.mana.maximum}}{% endif %}</dd></div>{% endif %}
+        {% if data.mana.maximum or data.mana.current %}<div><dt>{% if data.profession.key %}{{data.profession.key|map: 'ResourceName'}}{% else %}{{'Common.Mana'|l}}{% endif %}</dt><dd>{% if data.mana.current != nil %}{{data.mana.current}}{% else %}{{data.mana.maximum}}{% endif %}{% if data.mana.maximum %} / {{data.mana.maximum}}{% endif %}</dd></div>{% endif %}
         {% if data.materials.maximum or data.materials.current %}<div><dt>{{'Resource.Materials'|l}}</dt><dd>{% if data.materials.current != nil %}{{data.materials.current}}{% else %}{{data.materials.maximum}}{% endif %}{% if data.materials.maximum %} / {{data.materials.maximum}}{% endif %}</dd></div>{% endif %}
         <div><dt>{{'Abr.BasicDefense'|l}}</dt><dd>{{data.basicDefense}}</dd></div>
         {% if data.speed %}<div><dt>{{'Common.Speed'|l}}</dt><dd>{{data.speed}}</dd></div>{% elif data.race.speed %}<div><dt>{{'Common.Speed'|l}}</dt><dd>{{data.race.speed}} {{'Abr.Fathoms'|l}}</dd></div>{% endif %}

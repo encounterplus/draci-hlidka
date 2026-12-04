@@ -435,12 +435,22 @@ main.sheet .box-header {
 
 /******** 5. Tabs and panels ********/
 
+/* the bar is a popover (the compact layout's menu): these undo the browser's popover style */
 .tab-bar {
+  position: static;
+  inset: auto;
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem;
-  margin-bottom: 0.75rem;
+  width: auto;
+  height: auto;
+  margin: 0 auto 0.75rem;
+  padding: 0;
+  overflow: visible;
+  border: none;
   border-bottom: var(--box-border);
+  background: none;
+  color: inherit;
 
   button {
     margin: 0 0 -1.5px;
@@ -756,6 +766,79 @@ main.sheet .box {
 
 
 /******** 8. Compact widths ********/
+
+#character .sections-button {
+  display: none;
+}
+
+/* a phone or a narrow window: the tabs become a menu over the round button in the bottom right
+   corner, as Daggerheart's sheet, and the sheet leaves room under its last panel for the button */
+@media (max-width: 767px) {
+  main.sheet {
+    padding-bottom: 4.5rem;
+  }
+
+  #character .sections-button {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 101;
+    display: grid;
+    place-items: center;
+    width: 3.4rem;
+    height: 3.4rem;
+    padding: 0;
+    border: 2px solid var(--gold-color);
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    box-shadow: 0 0.2rem 0.75rem rgb(0 0 0 / 0.4);
+    color: var(--paper-color);
+
+    svg {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+  }
+
+  main.sheet .tab-bar {
+    position: fixed;
+    inset: auto 1rem 5.25rem auto;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0.4rem;
+    width: min(16rem, calc(100vw - 2rem));
+    margin: 0;
+    padding: 0.75rem;
+    border: var(--box-border);
+    border-radius: 0.75rem;
+    background: var(--paper-color) url("../images/paper6.png");
+    background-size: 256px;
+    background-blend-mode: multiply;
+    box-shadow: 0 0.3rem 1.5rem rgb(0 0 0 / 0.35);
+
+    &:not(:popover-open) {
+      display: none;
+    }
+
+    button {
+      width: 100%;
+      margin: 0;
+      padding-block: 0.5rem;
+      border: var(--box-border);
+      border-radius: var(--box-radius);
+    }
+
+    button[aria-selected=true] {
+      border-bottom: var(--box-border);
+      background: var(--primary-color);
+      color: var(--paper-color);
+    }
+
+    button[aria-selected=false] {
+      opacity: 1;
+    }
+  }
+}
 
 @media (max-width: 575px) {
   .sheet-attributes {

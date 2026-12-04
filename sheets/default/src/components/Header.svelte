@@ -1,9 +1,8 @@
 <script lang="ts">
   import type { Character, CharacterSnapshot } from '../lib/character'
-  import { set } from '../lib/change'
   import { label, t } from '../lib/labels'
   import { addFromLibrary, copyKeys } from '../lib/library'
-  import { calculatedSpeed, carriedWeight, professionKeyOf } from '../lib/rules'
+  import { calculatedSpeed, carriedWeight } from '../lib/rules'
   import Reference from '../lib/Reference.svelte'
 
   let { character, snapshot }: { character: Character, snapshot: CharacterSnapshot } = $props()
@@ -15,16 +14,6 @@
   const weight = $derived(carriedWeight(data))
 
   const sizes = ['A0', 'A1', 'A', 'B', 'C', 'D', 'E', 'F']
-  const professions = ['warrior', 'ranger', 'alchemist', 'wizard', 'thief', 'cleric']
-
-  async function chooseProfession() {
-    await addFromLibrary(character, 'data.profession', 'Profession', copyKeys.Profession, false)
-    // the deník follows the profession; one the sheet doesn't know keeps the chosen deník
-    const key = professionKeyOf(character.model.data.profession)
-    if (key) {
-      set(character, 'data.professionKey', key)
-    }
-  }
 </script>
 
 <header class="sheet-title">
@@ -48,17 +37,10 @@
         <span class="caption">{t('Entity.Profession')}</span>
         <div class="row">
           <strong>{#if data.profession?.name}<Reference entry={data.profession} />{:else}<span class="empty">–</span>{/if}</strong>
-          <button class="outline small" onclick={chooseProfession}>{t(data.profession?.name ? 'Common.Change' : 'Common.Choose')}</button>
+          <!-- the copy keeps the profession's key, which picks the deník the sheet lays out -->
+          <button class="outline small" onclick={() => addFromLibrary(character, 'data.profession', 'Profession', copyKeys.Profession, false)}>{t(data.profession?.name ? 'Common.Change' : 'Common.Choose')}</button>
         </div>
       </div>
-      <!-- which printed deník the sheet lays out: its resource and its list (lib/rules layout) -->
-      <label class="choice">
-        <span class="caption">{t('Character.Sheet')}</span>
-        <select use:EP.field={{ store: character, path: 'data.professionKey' }}>
-          <option value="">{t('Character.UniversalSheet')}</option>
-          {#each professions as key}<option value={key}>{label('ProfessionKey', key)}</option>{/each}
-        </select>
-      </label>
     </div>
   </div>
 

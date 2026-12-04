@@ -54,7 +54,7 @@ While the app runs, views render with real data at `http://localhost:8080/<label
 
 ## Character sheet
 
-A character opens as the GM card (`views/character.html`), whose "Otevřít deník" link opens the sheet, `sheets/default/`: a Svelte app over the Encounter+ sheet SDK, built into `dist/` (committed; `npm run build` in that folder). It lays out the printed Osobní deník: the name, race, profession and basics, the attributes, Životy and the profession's resource always in view, then tabs for combat, skills, the profession's list (kouzla, prosby, triky, recepty), special abilities, equipment and notes. `data.professionKey` picks which profession's deník it follows; the sheet sets it when a profession is picked, and without one it is the universal deník. Its README lists what each deník adds.
+A character opens as the GM card (`views/character.html`), whose "Otevřít deník" link opens the sheet, `sheets/default/`: a Svelte app over the Encounter+ sheet SDK, built into `dist/` (committed; `npm run build` in that folder). It lays out the printed Osobní deník: the name, race, profession and basics, the attributes, Životy and the profession's resource always in view, then tabs for combat, skills, the profession's list (kouzla, prosby, triky, recepty), special abilities, equipment and notes. The profession's key (`data.profession.key`, copied from the library's profession, whose `data.key` the module's converter sets) picks which profession's deník it follows; a profession without one is the universal deník. Its README lists what each deník adds.
 
 ## Mechanics in the data
 

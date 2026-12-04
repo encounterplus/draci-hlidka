@@ -16,6 +16,9 @@
     }
   },
   "data": {
+    // the base profession it is, or a specialization branches from: which deník a character sheet
+    // lays out (its resource and its list of spells, prayers, tricks or recipes)
+    "key": "ProfessionKey",
     "parent": "string",
     "level": { "type": "integer", "min": 1 },
     // the bonus each attribute gets from the profession

@@ -9,7 +9,7 @@
   let { character, snapshot }: { character: Character, snapshot: CharacterSnapshot } = $props()
 
   const data = $derived(snapshot.model.data)
-  const key = $derived(data.professionKey)
+  const key = $derived(data.profession?.key)
   const sheet = $derived(layout(key))
   const resource = $derived(sheet.resource ? t(sheet.resource) : '')
 

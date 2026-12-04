@@ -3,7 +3,7 @@
 import type { Attribute, CharacterData } from '../../../../cache/schemas/character'
 import { t } from './labels'
 
-export type ProfessionKey = NonNullable<CharacterData['professionKey']>
+export type ProfessionKey = NonNullable<NonNullable<CharacterData['profession']>['key']>
 type Weapon = NonNullable<CharacterData['weapons']>[number]
 type Skill = NonNullable<CharacterData['skills']>[number]
 export type Spell = NonNullable<CharacterData['spells']>[number]
@@ -111,25 +111,6 @@ export function carriedWeight(data: CharacterData) {
 // PROFESSIONS
 
 /**
- * The base professions by their handbook names. A specialization (a higher level) is known by its
- * base profession, `data.parent`.
- */
-const professionNames: Record<string, ProfessionKey> = {
-  'válečník': 'warrior',
-  'hraničář': 'ranger',
-  'alchymista': 'alchemist',
-  'kouzelník': 'wizard',
-  'zloděj': 'thief',
-  'klerik': 'cleric'
-}
-
-/** The deník a profession uses, from its copy's name or base profession. */
-export function professionKeyOf(profession: { name?: string, parent?: string } | undefined): ProfessionKey | undefined {
-  const key = (name?: string) => professionNames[(name ?? '').trim().toLowerCase()]
-  return key(profession?.name) ?? key(profession?.parent)
-}
-
-/**
  * A column of the profession's list beside the name and the note: the copy's value as text, and
  * for an entry written by hand the field it's written in (under `data.spells[id].`).
  */
@@ -173,7 +154,8 @@ function textColumn(label: string, key: 'difficulty' | 'base' | 'frequency' | 'u
 }
 
 /**
- * Each deník's resource and list, as the printed ones lay them out: the list's title and short tab
+ * Each deník's resource and list, as the printed ones lay them out, by the profession's key
+ * (data.profession.key, which the library's professions carry; none is the universal deník): the list's title and short tab
  * label, its columns, and which resource boxes it shows.
  */
 export interface Layout {

@@ -25,7 +25,7 @@ system files, content and the API to the app's web server, `EP_SERVER` (default
 The printed deníky (one per profession, and the universal Osobní deník) share one page: name, race,
 profession and the basics, attributes, Životy and the profession's resource, weapons, armor and
 shield, skills, money. They differ in the resource box and the list on the left page. The sheet
-follows `data.professionKey`, which it sets when a profession is picked:
+follows the profession's key, `data.profession.key`, which the copy keeps from the library's profession:
 
 | Profession | Resource box | List and its columns |
 | --- | --- | --- |

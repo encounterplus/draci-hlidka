@@ -24,7 +24,7 @@ export async function addFromLibrary(character: Character, path: string, entity:
 /** What each copy keeps of its library entry: the schema's copies (schemas/character.json). */
 export const copyKeys = {
   Race: ['size', 'speed', 'ability'],
-  Profession: ['parent', 'abilities'],
+  Profession: ['key', 'parent', 'abilities'],
   Weapon: ['properties', 'attack', 'damage', 'defense', 'damageTypes', 'weight'],
   Armor: ['armorQuality', 'weight'],
   Shield: ['shieldQuality', 'weight'],

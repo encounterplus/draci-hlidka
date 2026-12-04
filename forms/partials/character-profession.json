@@ -5,6 +5,8 @@
       "type": "group",
       "fields": [
         { "placeholder": "Common.Name", "attribute": "name" },
+        // which deník the sheet lays out; none is the universal Osobní deník
+        { "title": "Character.Sheet", "type": "picker", "placeholder": "Character.UniversalSheet", "attribute": "key", "attributeType": "ProfessionKey" },
         // the base profession a specialization branches from
         { "title": "Profession.Parent", "attribute": "parent" }
       ]

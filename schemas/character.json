@@ -27,14 +27,14 @@
     "profession": {
       "ref": "Profession",
       "properties": {
+        // which profession's deník the sheet lays out: its resource and its list of spells,
+        // prayers, tricks or recipes. None (a profession written by hand) is the universal deník.
+        "key": "ProfessionKey",
         // the base profession a specialization branches from
         "parent": "string",
         "abilities": ["Ability"]
       }
     },
-    // which profession's deník the sheet lays out: its resource and its list of spells, prayers,
-    // tricks or recipes. The sheet sets it when a profession is picked; none is the universal deník.
-    "professionKey": "ProfessionKey",
 
     // base attribute values (Síla 14); the modifiers are calculated
     "attributes": { "map": { "type": "integer", "min": 0 }, "keys": "Attribute" },
@@ -48,7 +48,7 @@
     // životy; the combat bars read data.hp and data.mana (config.json)
     "hp": "Pool",
     // the profession's resource, whatever it's called: adrenalin, duševní síla, mana, přízeň
-    // (types.json ResourceName). A warrior's adrenalin has no maximum.
+    // (types.json ResourceName, by data.profession.key). A warrior's adrenalin has no maximum.
     "mana": "Pool",
     // an alchemist's suroviny
     "materials": "Pool",

@@ -49,8 +49,6 @@ main.sheet {
   --pico-border-radius: 0;
   /* the small hard shadow under a field, Pirate Borg's raised boxes' offset in a light ink */
   --field-shadow: 2px 2px 0 color-mix(in srgb, var(--ink-color) 22%, transparent);
-  /* a soft shadow under every panel and box, lifting it off the parchment */
-  --panel-shadow: 0 0.1rem 0.5rem color-mix(in srgb, var(--ink-color) 18%, transparent);
 }
 
 /* the content at most 59rem (about 1060px) wide and centered; the parchment and its torn edges
@@ -405,9 +403,6 @@ main.sheet .shield.big .value {
 
 main.sheet .box {
   padding: 0.5rem 0.75rem 0.65rem;
-  border: var(--box-border);
-  border-radius: var(--box-radius);
-  background: var(--box-bg);
 
   h3 {
     margin: 0 0 0.4rem;
@@ -506,10 +501,9 @@ main.sheet .box {
   }
 }
 
-/* stacked (narrower than the deník's layout): the card only around the name's band and the stupeň
-   box, as in the deník's layout; the shield under it, smaller, its horns over the card's bottom
-   edge */
-@container attributes (width < 47rem) {
+/* stacked, on a phone only: the card only around the name's band and the stupeň box, as in the
+   deník's layout; the shield under it, smaller, its horns over the card's bottom edge */
+@media (max-width: 575px) {
   .sheet-attributes .attribute {
     --crest-overlap: 1rem;
 
@@ -541,26 +535,21 @@ main.sheet .box {
   }
 }
 
-/* where the five cards have room, each lays out as the deník prints it: the name's band across
-   the card's top, the stupeň box and its caption under it, and the shield on the right,
-   taller than the card: it covers the band's end, rises over the card's top edge and hangs over
-   its right border. Narrower, the cards stay stacked (name, stupeň, shield). The box is the
-   container, named: a query styles only what's inside its container, and the shield is a container
-   of its own */
-.attributes-box {
-  container: attributes / inline-size;
-}
-
-@container attributes (min-width: 47rem) {
+/* wider than a phone, each card lays out as the deník prints it: the name's band across
+   the card's top, the stupeň box and its caption under it, and the shield on the right, centered
+   on the card's height: it covers the band's end, hangs over its right border and, where it's
+   taller than the card, a little over its top and bottom edges. At medium widths the shield is
+   smaller (below), so the longest name, INTELIGENCE, still fits beside it */
+@media (min-width: 576px) {
   .sheet-attributes {
     --crest-width: 4.8rem;
-    /* how far the shield hangs over the card's right border and rises over its top edge */
+    /* how far the shield hangs over the card's right border, and the room over and under the cards
+       for where it's taller than them */
     --crest-overhang: 0.75rem;
-    --crest-rise: 0.95rem;
+    --crest-room: 0.95rem;
 
     gap: 0.9rem;
-    /* room for the shields over and under the cards */
-    padding-block: calc(var(--crest-rise) + 0.15rem) 0.85rem;
+    padding-block: var(--crest-room);
   }
 
   .sheet-attributes .attribute {
@@ -592,11 +581,12 @@ main.sheet .box {
       }
     }
 
-    /* taller than the card: over the band's end, the top edge and the bottom one */
+    /* centered on the card's height, over the band's end and the right border */
     .crest {
       position: absolute;
-      top: calc(-1 * var(--crest-rise));
+      top: 50%;
       right: calc(-1 * var(--crest-overhang));
+      translate: 0 -50%;
       z-index: 1;
       width: var(--crest-width);
       max-width: none;
@@ -605,6 +595,31 @@ main.sheet .box {
         font-size: 16cqi;
       }
     }
+  }
+}
+
+@media (min-width: 576px) and (max-width: 1023px) {
+  /* the shield, the stupeň box and the gaps grow with the window up to the wide layout's sizes at
+     1024px: the shield from 3rem (640px and under) to 4.8rem, its overhang and the room around the
+     cards in the wide layout's proportions, the box from 2.4rem (576px) to 3.2rem (768px) */
+  .sheet-attributes {
+    --crest-width: clamp(3rem, 7.5vw, 4.8rem);
+    --crest-overhang: calc(var(--crest-width) * 0.155);
+    --crest-room: calc(var(--crest-width) * 0.2);
+
+    gap: clamp(0.5rem, 1.35vw, 0.9rem);
+  }
+
+  .sheet-attributes .attribute .degree input {
+    width: clamp(2.4rem, 6.67vw, 3.2rem);
+  }
+
+  /* the name a little smaller, tighter, and up to the shield's frame */
+  .sheet-attributes .attribute .name {
+    padding-left: 0.25rem;
+    padding-right: calc(var(--crest-width) - var(--crest-overhang) - 0.45rem);
+    font-size: 0.65rem;
+    letter-spacing: 0;
   }
 }
 
@@ -707,12 +722,13 @@ main.sheet .crest {
   }
 }
 
-.hit-points.unconscious {
-  border-color: var(--gold-color);
+/* the box's edges (section 5) in the state's color */
+main.sheet .hit-points.unconscious {
+  --edge-color: var(--gold-color);
 }
 
-.hit-points.dead {
-  border-color: var(--red-color);
+main.sheet .hit-points.dead {
+  --edge-color: var(--red-color);
 }
 
 /* the Hranice smrti in the hint: kept on one line */
@@ -803,9 +819,6 @@ main.sheet .crest {
 main.sheet .panel {
   margin-bottom: 0.75rem;
   padding: 0.5rem 0.75rem 0.65rem;
-  border: var(--box-border);
-  border-radius: var(--box-radius);
-  background: var(--box-bg);
 
   h3 {
     margin: 0 0 0.4rem;
@@ -1024,10 +1037,56 @@ main.sheet table.spells td.narrow {
   }
 }
 
+/* every panel and box on the deník's torn parchment: the torn top and bottom edges are alpha masks
+   (images/panel-edge-*.png: the line and the shading inside it; panel-fill-*.png: the paper's
+   shape inside the line), drawn at their own size and repeated across, colored here. ::before is
+   the paper, cut to the torn shape, its sides the box's border; ::after the edges in the border's
+   color. Both under the content, in the panel's own stacking context. They reach a little past the
+   panel's box, so the torn lines fall about where its border was */
 main.sheet .panel,
 main.sheet .box {
+  --edge-color: var(--primary-color);
+  /* the masks' heights, and how far each line sits inside its mask: 70% of the images' size (48,
+     50, 5 and 12px), the tears a little smaller */
+  --edge-top: 33.6px;
+  --edge-bottom: 35px;
+  --edge-top-line: 3.5px;
+  --edge-bottom-line: 8.4px;
+  /* the sides' shading, as wide and as strong as the edges' */
+  --edge-shade: color-mix(in srgb, var(--edge-color) 30%, transparent);
+
+  position: relative;
+  isolation: isolate;
   min-width: 0;
-  box-shadow: var(--panel-shadow);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--edge-top-line)) 0 calc(-1 * var(--edge-bottom-line));
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  &::before {
+    border-inline: var(--box-border);
+    border-color: var(--edge-color);
+    background: var(--box-bg);
+    box-shadow:
+      inset 1.25rem 0 1.25rem -1.25rem var(--edge-shade),
+      inset -1.25rem 0 1.25rem -1.25rem var(--edge-shade);
+    mask:
+      url("../images/panel-fill-top.png") left top / auto var(--edge-top) repeat-x,
+      linear-gradient(#000 0 0) left calc(var(--edge-top) - 1px) / 100% calc(100% - var(--edge-top) - var(--edge-bottom) + 2px) no-repeat,
+      url("../images/panel-fill-bottom.png") left bottom / auto var(--edge-bottom) repeat-x;
+  }
+
+  &::after {
+    background: var(--edge-color);
+    mask:
+      url("../images/panel-edge-top.png") left top / auto var(--edge-top) repeat-x,
+      url("../images/panel-edge-bottom.png") left bottom / auto var(--edge-bottom) repeat-x;
+  }
 }
 
 /* ZBROJ A ŠTÍT: name, kvalita and buttons on a row each */

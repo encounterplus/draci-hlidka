@@ -1147,6 +1147,37 @@ main.sheet table.spells td.narrow {
   font-weight: 600;
 }
 
+/* the list's action (Seslat, Vzývat, Použít, Vyrobit): a round button with the list's sparkles,
+   gold ring and ink icon on the paper; filled with the dark ribbon on hover, the icon light */
+main.sheet table.spells td.cast {
+  width: 1%;
+}
+
+main.sheet button.cast-button {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+  padding: 0;
+  border: var(--box-border);
+  border-radius: 50%;
+  background: var(--field-bg);
+  color: var(--ink-color);
+  box-shadow: var(--field-shadow);
+
+  svg {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+
+  &:is(:hover, :focus-visible) {
+    border-color: var(--ribbon-edge-color);
+    background: var(--ribbon-color);
+    color: var(--paper-color);
+  }
+}
+
 
 /******** 7. Tab layouts ********/
 
@@ -1875,6 +1906,52 @@ main.sheet dialog.panel-dialog {
 
     small {
       grid-column: 1 / -1;
+    }
+  }
+
+  /* a cast's costs (components/Cast): the amount to pay, then the pool before and after and the
+     cost as printed; a pool that would go below zero in red */
+  .cast-costs {
+    margin: 0 0 0.75rem;
+    padding: 0;
+    border-top: 1px solid color-mix(in srgb, var(--primary-color) 40%, transparent);
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.75rem;
+      margin: 0;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid color-mix(in srgb, var(--primary-color) 40%, transparent);
+      list-style: none;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+    }
+
+    input {
+      width: var(--number-width);
+      margin: 0;
+    }
+
+    .effect {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      padding-bottom: 0.35rem;
+    }
+
+    .change {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .short {
+      color: var(--red-color);
     }
   }
 

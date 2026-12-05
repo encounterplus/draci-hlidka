@@ -15,6 +15,7 @@
   import Footer from './components/Footer.svelte'
   import Status from './components/Status.svelte'
   import Rest from './components/Rest.svelte'
+  import Cast from './components/Cast.svelte'
 
   // the sheet renders from the store's snapshots; inputs write through `EP.field` and the store
   let { character }: { character: Character } = $props()
@@ -75,5 +76,6 @@
   <Footer {character} snapshot={$character} />
 
   <Rest {character} snapshot={$character} />
+  <Cast {character} snapshot={$character} />
 </main>
 <Status {character} snapshot={$character} />

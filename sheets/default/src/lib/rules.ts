@@ -168,6 +168,12 @@ export interface Layout {
   resource?: string
   /** A resource with no maximum: a warrior's adrenalin. */
   uncapped?: boolean
+  /** The list's action, which pays the entry's costs: Seslat, Vzývat, Použít, Vyrobit. None for a
+      thief, whose tricks cost nothing. */
+  cast?: string
+  /** The profession skill a cast is checked with (Ověření: Sesílání kouzel (INT) vs. Obtížnost),
+      by its name in the library; none for a warrior, whose tricks ride on an attack or a defense. */
+  check?: { skill: string, attribute: Attribute }
   /** What an entry written by hand starts with: its type and the resources it costs, as content names them. */
   entry: { type: 'spell' | 'trick' | 'recipe', costs: string[] }
 }
@@ -178,19 +184,21 @@ export function layout(key: ProfessionKey | undefined): Layout {
   switch (key) {
     case 'warrior':
       return {
-        list: 'SpellList.Warrior', tab: 'SpellTab.Tricks', resource: 'Resource.Adrenalin', uncapped: true,
+        list: 'SpellList.Warrior', tab: 'SpellTab.Tricks', resource: 'Resource.Adrenalin', uncapped: true, cast: 'Spell.Use',
         columns: [costColumn(t('Resource.Adrenalin')), usage],
         entry: { type: 'trick', costs: ['Adrenalin'] }
       }
     case 'ranger':
       return {
-        list: 'SpellList.Ranger', tab: 'SpellTab.Spells', resource: 'Resource.MentalStrength',
+        list: 'SpellList.Ranger', tab: 'SpellTab.Spells', resource: 'Resource.MentalStrength', cast: 'Spell.Cast',
+        check: { skill: 'Pouto s přírodou', attribute: 'intelligence' },
         columns: [costColumn(t('Resource.MentalStrength')), difficulty],
         entry: { type: 'spell', costs: ['Duševní síla'] }
       }
     case 'alchemist':
       return {
-        list: 'SpellList.Alchemist', tab: 'SpellTab.Recipes', resource: 'Resource.Mana',
+        list: 'SpellList.Alchemist', tab: 'SpellTab.Recipes', resource: 'Resource.Mana', cast: 'Spell.Brew',
+        check: { skill: 'Lučba', attribute: 'dexterity' },
         columns: [
           costColumn(t('Resource.Mana'), /mana/i),
           costColumn(t('Resource.Materials'), /surovin/i),
@@ -201,7 +209,8 @@ export function layout(key: ProfessionKey | undefined): Layout {
       }
     case 'wizard':
       return {
-        list: 'SpellList.Wizard', tab: 'SpellTab.Spells', resource: 'Resource.Mana',
+        list: 'SpellList.Wizard', tab: 'SpellTab.Spells', resource: 'Resource.Mana', cast: 'Spell.Cast',
+        check: { skill: 'Sesílání kouzel', attribute: 'intelligence' },
         columns: [costColumn(t('Resource.Mana')), difficulty],
         entry: { type: 'spell', costs: ['Mana'] }
       }
@@ -213,18 +222,86 @@ export function layout(key: ProfessionKey | undefined): Layout {
       }
     case 'cleric':
       return {
-        list: 'SpellList.Cleric', tab: 'SpellTab.Prayers', resource: 'Resource.Favor',
+        list: 'SpellList.Cleric', tab: 'SpellTab.Prayers', resource: 'Resource.Favor', cast: 'Spell.Invoke',
+        check: { skill: 'Prosby', attribute: 'charisma' },
         columns: [costColumn(t('Resource.Favor')), difficulty],
         entry: { type: 'spell', costs: ['Přízeň'] }
       }
     default:
       // the universal Osobní deník: one "Mana" box for whatever the profession has
       return {
-        list: 'SpellList.Default', tab: 'SpellTab.Spells', resource: 'Common.Mana',
+        list: 'SpellList.Default', tab: 'SpellTab.Spells', resource: 'Common.Mana', cast: 'Spell.Cast',
         columns: [costColumn(t('Spell.Cost')), difficulty],
         entry: { type: 'spell', costs: ['Mana'] }
       }
   }
+}
+
+// CASTING
+
+/** A pool an entry's cost is paid from: the profession's resource box, or an alchemist's Suroviny. */
+export type Pool = 'mana' | 'materials'
+
+/** One of an entry's costs as paid: from which pool, the text as printed and, where the text is
+    only a number, that number; else its leading number (3 of "3 za první kolo, 2 za každé další"),
+    a starting point for the amount the caster chooses. */
+export interface CastCost {
+  pool: Pool
+  text: string
+  amount?: number
+  base?: number
+}
+
+/**
+ * What casting an entry costs: each of its costs, an alchemist's Suroviny from the materials and
+ * every other resource (mana, vázaná mana, přízeň, duševní síla, adrenalin) from the resource box.
+ * A cost with no text is left out; an entry without one costs nothing.
+ */
+export function castCosts(spell: Spell): CastCost[] {
+  return (spell.costs ?? []).flatMap((entry) => {
+    const text = [entry.cost, entry.additional ? `(${entry.additional})` : ''].filter(Boolean).join(' ').trim()
+    if (!text) return []
+    const pool: Pool = /surovin/i.test(entry.resource ?? '') ? 'materials' : 'mana'
+    const cost = (entry.cost ?? '').trim()
+    const leading = cost.match(/^\d+/)
+    return [{
+      pool,
+      text,
+      amount: /^\d+$/.test(cost) && !entry.additional ? Number(cost) : undefined,
+      base: leading ? Number(leading[0]) : undefined
+    }]
+  })
+}
+
+/** A pool's current value; one never written is full, at its maximum. */
+export function poolCurrent(data: CharacterData, pool: Pool) {
+  return data[pool]?.current ?? data[pool]?.maximum ?? 0
+}
+
+/** Pays a cast: each amount taken from its pool. The rules never let a pool go below zero, so the
+    caller checks there's enough first (`poolCurrent`). */
+export function cast(data: CharacterData, amounts: Partial<Record<Pool, number>>) {
+  for (const [pool, amount] of Object.entries(amounts) as [Pool, number][]) {
+    if (amount) {
+      data[pool] = { ...data[pool], current: poolCurrent(data, pool) - amount }
+    }
+  }
+}
+
+/**
+ * A cast's check: 1k10 + the attribute's oprava + the skill's stupeň, against the entry's Obtížnost.
+ * The stupeň is the skill's on the character's list; a profession skill not listed there is the
+ * profession's, at the 3rd stupeň the rules give it.
+ */
+export function castCheck(data: CharacterData, check: { skill: string, attribute: Attribute }) {
+  const listed = data.skills?.find((skill) => skill.name?.trim().toLowerCase() === check.skill.toLowerCase())
+  return attributeModifier(data, check.attribute) + (listed?.value ?? 3)
+}
+
+/** An Obtížnost as a number, when it's one ("6"); "X" and the like are the PJ's. */
+export function difficultyNumber(spell: Spell) {
+  const text = (spell.difficulty ?? '').trim()
+  return /^\d+$/.test(text) ? Number(text) : undefined
 }
 
 // REFILLS

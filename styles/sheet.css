@@ -100,6 +100,14 @@ main.sheet input[type=checkbox] {
   margin: 0;
 }
 
+/* checkboxes and radios, ticked, in ink with a light tick, not Pico's blue; set on the box itself,
+   so buttons keep their own colors */
+main.sheet :is(input[type=checkbox], input[type=radio]) {
+  --pico-primary-background: var(--ink-color);
+  --pico-primary-border: var(--ink-color);
+  --pico-primary-focus: color-mix(in srgb, var(--primary-color) 35%, transparent);
+}
+
 /* the small capitals under or over a box: STUPEŇ, MAX, AKTUÁLNÍ */
 main.sheet .caption {
   display: block;
@@ -1741,10 +1749,7 @@ main.sheet .defense-crest {
 main.sheet dialog.panel-dialog {
   --pico-modal-overlay-backdrop-filter: none;
 
-  /* the panel's radios, checkboxes and switch in ink, not Pico's blue */
-  --pico-primary-background: var(--ink-color);
-  --pico-primary-border: var(--ink-color);
-  --pico-primary-focus: color-mix(in srgb, var(--primary-color) 35%, transparent);
+  /* the panel's switch in ink, as the sheet's checkboxes (section 1), not Pico's blue */
   --pico-switch-background-color: color-mix(in srgb, var(--primary-color) 35%, var(--paper-color));
   --pico-switch-checked-background-color: var(--ink-color);
   --pico-switch-color: var(--paper-color);

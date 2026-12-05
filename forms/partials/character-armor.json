@@ -1,11 +1,13 @@
 {
-  // the armor the character wears (data.armor); Základní obrana = OBR + its kvalita
+  // the armor the character wears (data.armor); Základní obrana = OBR + its kvalita. Medium or heavy
+  // armor costs a wizard's Sesílání kouzel its kvalita (the sheet's lib/rules armorPenalty)
   "sections": [
     {
       "type": "group",
       "fields": [
         { "placeholder": "Common.Name", "attribute": "name" },
         { "title": "Item.ArmorQuality", "type": "number", "attribute": "armorQuality" },
+        { "title": "Item.WeightClass", "type": "picker", "attribute": "weightClass", "attributeType": "WeightClass" },
         { "title": "Common.Weight", "type": "decimal", "attribute": "weight" }
       ]
     },

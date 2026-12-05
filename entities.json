@@ -1,5 +1,15 @@
 [
   {
+    // a player character
+    "name": "Character",
+    "label": "character",
+    "collection": {
+      "label": "characters"
+    },
+    "loadable": true,
+    "standalone": true
+  },
+  {
     // creatures from the bestiary (Příručka vypravěče) and adventures; NPCs and companions are
     // their own types below
     "name": "Monster",
@@ -30,16 +40,6 @@
       "label": "companions"
     },
     "loadable": true
-  },
-  {
-    // a player character
-    "name": "Character",
-    "label": "character",
-    "collection": {
-      "label": "characters"
-    },
-    "loadable": true,
-    "standalone": true
   },
   {
     // spells, cleric prayers, warrior tricks and alchemist recipes, by data.type and data.profession

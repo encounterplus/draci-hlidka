@@ -70,42 +70,69 @@
           ]
         },
         {
-          // Hranice smrti is -(10 + ODO), calculated
-          "title": "Common.HitPoints",
+          // Životy, the profession's resource and an alchemist's Suroviny, a labeled row each
+          // (Daggerheart's HP and Stress). Hranice smrti is -(10 + ODO), calculated
           "type": "group",
           "fields": [
             {
               "type": "hStack",
+              "title": "Common.HitPoints",
               "fields": [
                 { "title": "Common.Current", "type": "number", "alignment": "top", "attribute": "data.hp.current" },
                 { "title": "Common.Maximum", "type": "number", "alignment": "top", "attribute": "data.hp.maximum" }
               ]
-            }
-          ]
-        },
-        {
-          // the profession's resource under its deník's name; a warrior's adrenalin has no
-          // maximum, a thief has none
-          "title": "{% if data.profession.key %}{{data.profession.key|map: 'ResourceName'}}{% else %}{{'Common.Mana'|l}}{% endif %}",
-          "type": "group",
-          "visibleIf": "data.profession.key != 'thief'",
-          "fields": [
+            },
+            // the profession's resource (data.mana) under its deník's name, a row per name: a
+            // warrior's adrenalin has no maximum, a thief has none, a profession written by hand
+            // (no key) has the universal deník's Mana
             {
               "type": "hStack",
+              "title": "Resource.Adrenalin",
+              "visibleIf": "data.profession.key == 'warrior'",
+              "fields": [
+                { "title": "Common.Current", "type": "number", "alignment": "top", "attribute": "data.mana.current" }
+              ]
+            },
+            {
+              "type": "hStack",
+              "title": "Resource.MentalStrength",
+              "visibleIf": "data.profession.key == 'ranger'",
               "fields": [
                 { "title": "Common.Current", "type": "number", "alignment": "top", "attribute": "data.mana.current" },
-                { "title": "Common.Maximum", "type": "number", "alignment": "top", "attribute": "data.mana.maximum", "visibleIf": "data.profession.key != 'warrior'" }
+                { "title": "Common.Maximum", "type": "number", "alignment": "top", "attribute": "data.mana.maximum" }
               ]
-            }
-          ]
-        },
-        {
-          "title": "Resource.Materials",
-          "type": "group",
-          "visibleIf": "data.profession.key == 'alchemist'",
-          "fields": [
+            },
             {
               "type": "hStack",
+              "title": "Resource.Mana",
+              "visibleIf": "{% if data.profession.key == 'wizard' or data.profession.key == 'alchemist' %}true{% endif %}",
+              "fields": [
+                { "title": "Common.Current", "type": "number", "alignment": "top", "attribute": "data.mana.current" },
+                { "title": "Common.Maximum", "type": "number", "alignment": "top", "attribute": "data.mana.maximum" }
+              ]
+            },
+            {
+              "type": "hStack",
+              "title": "Resource.Favor",
+              "visibleIf": "data.profession.key == 'cleric'",
+              "fields": [
+                { "title": "Common.Current", "type": "number", "alignment": "top", "attribute": "data.mana.current" },
+                { "title": "Common.Maximum", "type": "number", "alignment": "top", "attribute": "data.mana.maximum" }
+              ]
+            },
+            {
+              "type": "hStack",
+              "title": "Common.Mana",
+              "visibleIf": "{% if not data.profession.key %}true{% endif %}",
+              "fields": [
+                { "title": "Common.Current", "type": "number", "alignment": "top", "attribute": "data.mana.current" },
+                { "title": "Common.Maximum", "type": "number", "alignment": "top", "attribute": "data.mana.maximum" }
+              ]
+            },
+            {
+              "type": "hStack",
+              "title": "Resource.Materials",
+              "visibleIf": "data.profession.key == 'alchemist'",
               "fields": [
                 { "title": "Common.Current", "type": "number", "alignment": "top", "attribute": "data.materials.current" },
                 { "title": "Common.Maximum", "type": "number", "alignment": "top", "attribute": "data.materials.maximum" }
@@ -232,7 +259,7 @@
               "attribute": "data.armor",
               "attributeType": "Item",
               "custom": {
-                "map": { "armorQuality": "data.armorQuality", "weight": "data.weight" }
+                "map": { "armorQuality": "data.armorQuality", "weightClass": "data.weightClass", "weight": "data.weight" }
               },
               "form": { "title": "Character.Armor", "partial": "character-armor" }
             },

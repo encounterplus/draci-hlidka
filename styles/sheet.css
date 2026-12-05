@@ -618,7 +618,9 @@ main.sheet .box {
     --crest-room: 0.95rem;
 
     gap: 0.9rem;
-    padding-block: var(--crest-room);
+    /* the shield's room is the panel title's bottom margin over the cards, and under them the
+       box's bottom padding and a little more */
+    padding-block: 0 max(0rem, var(--crest-room) - 0.5rem);
   }
 
   .sheet-attributes .attribute {
@@ -954,22 +956,22 @@ main.sheet > [role=tabpanel]:not([hidden]) {
 
 /* a panel or box with a title leaves room above it for the emblem, which rises over its top edge */
 main.sheet :is(.panel, .box):has(.panel-title) {
-  margin-top: 1.2rem;
+  margin-top: 1.05rem;
 }
 
 /* the title as the deník prints it: the icon in a dark round emblem, the title in light letters on
    a filled ribbon that starts behind the emblem and ends in a swallowtail, both across the panel's
    top left corner; the header's boxes (Atributy, Životy, the resource) have it too */
 main.sheet :is(.panel, .box) .panel-title {
-  --emblem-size: 2.75rem;
-  --ribbon-height: 1.85rem;
+  --emblem-size: 2.4rem;
+  --ribbon-height: 1.6rem;
 
   display: flex;
   align-items: center;
   /* the emblem rises a third of its height over the top border, just inside the left one */
   margin: calc(-0.5rem - var(--emblem-size) / 3) auto 0.5rem -1rem;
   min-width: 0;
-  font-size: 1rem;
+  font-size: 0.9rem;
   line-height: 1;
 
   .emblem {
@@ -1000,8 +1002,8 @@ main.sheet :is(.panel, .box) .panel-title {
     position: relative;
     min-width: 0;
     height: var(--ribbon-height);
-    margin-left: -1rem;
-    padding: 0 1.5rem 0 1.4rem;
+    margin-left: -0.85rem;
+    padding: 0 1.3rem 0 1.2rem;
     overflow: hidden;
     color: var(--paper-color);
     font-weight: 700;

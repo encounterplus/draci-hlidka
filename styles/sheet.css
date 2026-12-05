@@ -112,8 +112,13 @@ main.sheet button.outline {
   background: transparent;
 }
 
-main.sheet button.outline:hover:not(:disabled) {
-  background: var(--primary-bg-color);
+/* every bordered button (outline, the steppers) inverts on hover and keyboard focus: the panel
+   titles' dark ribbon, light letters */
+main.sheet :is(button.outline, button.step):is(:hover, :focus-visible):not(:disabled) {
+  --pico-color: var(--paper-color);
+  border-color: var(--ribbon-edge-color);
+  background: var(--ribbon-color);
+  color: var(--paper-color);
 }
 
 main.sheet button.small {
@@ -211,35 +216,58 @@ main.sheet .shield.big .value {
   > .box {
     margin-bottom: 0;
   }
+
+  /* the attributes close under the header: their emblem just clear of its last line. main.sheet
+     and .box: more specific than the room every titled box keeps for its emblem (section 5) */
+  main.sheet & > .attributes-box.box {
+    margin-top: 0.8rem;
+  }
 }
 
+/* one grid for the portrait and every field: the portrait in the first column beside the name and
+   the first row of fields, as tall as the two; the name across the rest of the first row; race and
+   profession two columns each and the numbers one, filling the rows under the name and, when they
+   don't fit beside the portrait, going on directly under it. Dense: a number fills a gap that race
+   or profession leaves at the end of a row */
 .sheet-title {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.5rem 1rem;
-  align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(5.2rem, 1fr));
+  grid-auto-flow: row dense;
+  align-items: end;
+  gap: 0.35rem 0.5rem;
 
+  &:has(.portrait) {
+    grid-template-columns: 6.5rem repeat(auto-fit, minmax(5.2rem, 1fr));
+
+    .name-row {
+      grid-column: 2 / -1;
+    }
+  }
+
+  .identity,
+  .details,
+  .choices,
+  .basics {
+    display: contents;
+  }
+
+  /* a soft shadow under it */
   .portrait {
-    grid-row: span 2;
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: start;
     width: 6rem;
     height: 6rem;
     object-fit: cover;
     border: var(--box-border);
     border-radius: var(--box-radius);
-  }
-
-  /* without a portrait, everything in one column */
-  &:not(:has(.portrait)) > * {
-    grid-column: 1 / -1;
-  }
-
-  .identity {
-    display: grid;
-    gap: 0.5rem;
+    box-shadow: 0 0.15rem 0.45rem rgb(0 0 0 / 0.22);
   }
 
   /* the name, and the rest's button in the top right corner, level with the name's field */
   .name-row {
+    grid-column: 1 / -1;
+    grid-row: 1;
     display: flex;
     align-items: flex-end;
     gap: 0.75rem;
@@ -265,39 +293,98 @@ main.sheet .shield.big .value {
     }
   }
 
-  .name input.title {
+  /* the name written on a line as the other fields in the header, larger: the sheet's title */
+  /* line-height 1.2 and no padding above and below: the value close under its caption */
+  main.sheet & .name input.title {
+    padding: 0 0.4rem;
+    line-height: 1.2;
+    border-width: 0 0 1px;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
     font-size: 1.5rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.02em;
-    padding-block: 0.15rem;
+
+    &:focus {
+      border-bottom-color: var(--primary-color);
+      background: color-mix(in srgb, var(--primary-color) 8%, transparent);
+      box-shadow: none;
+    }
   }
 
-  .choices {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-    gap: 0.5rem 1rem;
+  /* race and profession, then the scrolls around the name on the printed deník (Úroveň,
+     Zkušenosti, Naložení, Únava, Pohyblivost) */
+  .choice {
+    grid-column: span 2;
+    min-width: 0;
   }
 
+  /* as tall as the fields beside it, so the captions and the bottoms line up; a long name ends in
+     an ellipsis before the button */
   .choice .row {
     justify-content: space-between;
-    min-height: 2rem;
-    padding: 0.15rem 0 0.15rem 0.4rem;
+    height: 2.05rem;
+    padding: 0 0 0 0.4rem;
     border-bottom: 1px solid var(--pico-form-element-border-color);
-  }
 
-  /* the scrolls around the name: Úroveň, Zkušenosti, Naložení, Únava, Velikost, Pohyblivost */
-  .basics {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
-    gap: 0.5rem;
-
-    label {
-      margin: 0;
+    strong {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
-    .player {
-      grid-column: span 2;
+    /* the pencil (or plus) only */
+    button.icon-button {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 1.45rem;
+      height: 1.45rem;
+      padding: 0;
+
+      svg {
+        width: 0.8rem;
+        height: 0.8rem;
+      }
+    }
+  }
+
+  .basics label {
+    min-width: 0;
+    margin: 0;
+
+    .caption {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  /* the numbers written on a line, as race and profession are, not in boxes: the same underline,
+     height and bold value; a calculated one (Naložení, Pohyblivost) shows as a lighter placeholder */
+  /* main.sheet: as specific as the controls' rules (section 1), which center numbers */
+  main.sheet & .basics input {
+    min-height: 2.05rem;
+    padding: 0 0.4rem;
+    border-width: 0 0 1px;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: left;
+
+    &::placeholder {
+      font-weight: 400;
+    }
+
+    &:focus {
+      border-bottom-color: var(--primary-color);
+      background: color-mix(in srgb, var(--primary-color) 8%, transparent);
+      box-shadow: none;
     }
   }
 }
@@ -874,6 +961,21 @@ main.sheet table.spells td.narrow {
   gap: 0 0.75rem;
 }
 
+/* O POSTAVĚ: the player and the size on one row, the look under them */
+.details-panel .fields {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 0.5rem 0.75rem;
+
+  label {
+    margin: 0;
+  }
+
+  .appearance {
+    grid-column: 1 / -1;
+  }
+}
+
 main.sheet .panel,
 main.sheet .box {
   min-width: 0;
@@ -1101,6 +1203,15 @@ main.sheet .box {
 }
 
 @media (max-width: 575px) {
+  /* the header's rest button only its icon */
+  .sheet-title .rest-button {
+    padding: 0.55rem 0.65rem;
+
+    .label {
+      display: none;
+    }
+  }
+
   /* two vitals boxes side by side, about 10rem wide: narrower fields, and a pool's maximum over
      its current value when they don't fit beside each other */
   .vitals {
@@ -1337,6 +1448,11 @@ main.sheet dialog.panel-dialog {
     color: var(--paper-color);
     font-size: 1rem;
     font-weight: 700;
+
+    /* already the dark ribbon: a little lighter on hover */
+    &:is(:hover, :focus-visible) {
+      background: color-mix(in srgb, var(--ribbon-color) 82%, var(--paper-color));
+    }
   }
 }
 

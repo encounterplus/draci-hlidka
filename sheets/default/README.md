@@ -41,6 +41,10 @@ follows the profession's key, `data.profession.key`, which the copy keeps from t
 
 Every list has the player's Poznámka column.
 
+The header keeps what play needs in view: the name and the rest button, then race, profession,
+Úroveň, Zkušenosti, Naložení, Únava and Pohyblivost in one row where there's room. The player's
+name and the size are in the O postavě tab, with the look, the story and the notes.
+
 The header's Odpočinek button opens the rest panel (`components/Rest.svelte`): spánek (at least
 eight hours: 2 životy, −10 únavy) or odpočinek by the hour (−1 únava an hour, 1 život once a day),
 halved in medium or heavy armor, with a barbarian's Houževnatost (+2 životy). It lists what the rest

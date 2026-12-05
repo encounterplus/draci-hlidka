@@ -28,7 +28,7 @@
     { id: 'spells', title: spellTab, component: Spells },
     { id: 'abilities', title: t('Common.SpecialAbilities'), component: Abilities },
     { id: 'equipment', title: t('Character.Equipment'), component: Equipment },
-    { id: 'notes', title: t('Common.Notes'), component: Notes }
+    { id: 'notes', title: t('Character.About'), component: Notes }
   ])
 
   /** The open section; one remembered from an earlier sheet that no longer exists opens the first. */

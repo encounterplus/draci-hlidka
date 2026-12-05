@@ -23,6 +23,10 @@
 main.sheet {
   color-scheme: light;
 
+  /* every field that holds only a number (stupeň, útočnost, kvalita, maximum, naložení, coins…)
+     is this wide, so they match across the sheet; the header's numbers fill their columns instead */
+  --number-width: 3.5rem;
+
   --box-border: 1.5px solid var(--primary-color);
   /* the dark ribbon of the panel titles and the attribute names' bands */
   --ribbon-color: color-mix(in srgb, var(--ink-color) 90%, var(--paper-color));
@@ -509,7 +513,7 @@ main.sheet .box {
     margin: 0;
 
     input {
-      width: 3.5rem;
+      width: var(--number-width);
       font-size: 1.1rem;
       font-weight: 700;
     }
@@ -632,7 +636,7 @@ main.sheet .box {
       padding: 0.35rem 0.3rem 0.3rem;
 
       input {
-        width: 3.2rem;
+        width: var(--number-width);
         padding-block: 0.15rem;
         font-size: 1rem;
       }
@@ -764,7 +768,7 @@ main.sheet .crest {
   }
 
   .maximum input {
-    width: 3.5rem;
+    width: var(--number-width);
   }
 
   .stepper {
@@ -773,7 +777,7 @@ main.sheet .crest {
     gap: 0.2rem;
 
     input {
-      width: 3.5rem;
+      width: var(--number-width);
       font-weight: 700;
     }
   }
@@ -1037,7 +1041,7 @@ main.sheet .panel-header {
   margin: 0;
 
   input {
-    width: 3.5rem;
+    width: var(--number-width);
   }
 }
 
@@ -1083,7 +1087,19 @@ main.sheet table {
     width: 100%;
   }
 
-  .number,
+  /* a number column as wide as a number field and the cell's padding; its field keeps that width
+     and stays centered where a long column label (ÚTOČNOST, HMOTNOST) widens the column */
+  .number {
+    width: calc(var(--number-width) + 0.6rem);
+    text-align: center;
+  }
+
+  td.number input:not([type=checkbox]) {
+    display: block;
+    width: var(--number-width);
+    margin-inline: auto;
+  }
+
   .narrow {
     width: 4.2rem;
     text-align: center;
@@ -1206,7 +1222,7 @@ main.sheet .box {
    rows are a subgrid of one grid, so their columns line up whether a row has the button or not */
 .armor-rows {
   display: grid;
-  grid-template-columns: 2.6rem minmax(0, 1fr) 4.5rem auto;
+  grid-template-columns: 2.6rem minmax(0, 1fr) var(--number-width) auto;
   align-items: end;
   gap: 0.5rem 0.6rem;
 }
@@ -1418,7 +1434,7 @@ main.sheet .defense-crest {
   }
 
   input {
-    width: 6rem;
+    width: var(--number-width);
   }
 
   .hint {
@@ -1434,6 +1450,10 @@ main.sheet .defense-crest {
 
   label {
     margin: 0;
+  }
+
+  input {
+    width: var(--number-width);
   }
 }
 
@@ -1556,7 +1576,7 @@ main.sheet .defense-crest {
     }
   }
 
-  /* two vitals boxes side by side, about 10rem wide: narrower fields, and a pool's maximum over
+  /* two vitals boxes side by side, about 10rem wide: narrower steppers, and a pool's maximum over
      its current value when they don't fit beside each other */
   .vitals {
     gap: 0.5rem;
@@ -1576,12 +1596,6 @@ main.sheet .defense-crest {
     .pool {
       flex-wrap: wrap;
       gap: 0.4rem;
-    }
-
-    .pool .maximum input,
-    .pool .stepper input {
-      width: 2.8rem;
-      min-width: 0;
     }
 
     button.step {
@@ -1714,7 +1728,7 @@ main.sheet dialog.panel-dialog {
     margin-bottom: 0.75rem;
 
     input {
-      width: 4rem;
+      width: var(--number-width);
     }
   }
 

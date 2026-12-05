@@ -27,7 +27,8 @@ main.sheet {
   /* the dark ribbon of the panel titles and the attribute names' bands */
   --ribbon-color: color-mix(in srgb, var(--ink-color) 90%, var(--paper-color));
   --ribbon-edge-color: #1C1610;
-  --box-radius: 0.35rem;
+  /* square corners everywhere, as the printed deník's boxes; only the emblems stay round */
+  --box-radius: 0;
   --box-bg: color-mix(in srgb, var(--primary-bg-color) 65%, transparent);
   --field-bg: color-mix(in srgb, var(--paper-color) 70%, white);
   --field-active-bg: color-mix(in srgb, var(--paper-color) 35%, white);
@@ -45,7 +46,11 @@ main.sheet {
   --pico-dropdown-border-color: var(--primary-color);
   --pico-dropdown-color: var(--ink-color);
   --pico-dropdown-hover-background-color: var(--primary-bg-color);
-  --pico-border-radius: 0.25rem;
+  --pico-border-radius: 0;
+  /* the small hard shadow under a field, Pirate Borg's raised boxes' offset in a light ink */
+  --field-shadow: 2px 2px 0 color-mix(in srgb, var(--ink-color) 22%, transparent);
+  /* a soft shadow under every panel and box, lifting it off the parchment */
+  --panel-shadow: 0 0.1rem 0.5rem color-mix(in srgb, var(--ink-color) 18%, transparent);
 }
 
 /* the content at most 59rem (about 1060px) wide and centered; the parchment and its torn edges
@@ -60,6 +65,12 @@ main.sheet :is(input:not([type=checkbox], [type=radio]), select, textarea) {
   height: auto;
   font-size: 0.95rem;
   color: var(--ink-color);
+  box-shadow: var(--field-shadow);
+}
+
+/* Pico's focus ring is a box-shadow too: both */
+main.sheet :is(input:not([type=checkbox], [type=radio]), select, textarea):focus {
+  box-shadow: var(--field-shadow), 0 0 0 var(--pico-outline-width) var(--pico-form-element-focus-color);
 }
 
 main.sheet input[type=number] {
@@ -173,7 +184,7 @@ main.sheet .tag {
   margin-left: 0.35rem;
   padding: 0 0.35rem;
   border: 1px solid var(--primary-color);
-  border-radius: 0.25rem;
+  border-radius: var(--box-radius);
   font-size: 0.72rem;
   font-weight: 400;
   vertical-align: middle;
@@ -188,7 +199,7 @@ main.sheet .shield {
   min-width: 3.2rem;
   padding: 0.25rem 0.4rem 0.2rem;
   border: var(--box-border);
-  border-radius: 0.3rem 0.3rem 1.2rem 1.2rem;
+  border-radius: var(--box-radius);
   background: var(--field-bg);
 
   .value {
@@ -417,7 +428,8 @@ main.sheet .box {
     padding: 0 0 0.4rem;
     border: 1px solid color-mix(in srgb, var(--primary-color) 50%, transparent);
     border-radius: var(--box-radius);
-    background: var(--field-bg);
+    /* the parchment, a step darker than the stupeň field, so the field stands out on it */
+    background: var(--paper-color);
     text-align: center;
   }
 
@@ -494,6 +506,41 @@ main.sheet .box {
   }
 }
 
+/* stacked (narrower than the deník's layout): the card only around the name's band and the stupeň
+   box, as in the deník's layout; the shield under it, smaller, its horns over the card's bottom
+   edge */
+@container attributes (width < 47rem) {
+  .sheet-attributes .attribute {
+    --crest-overlap: 1rem;
+
+    gap: 0;
+    padding: 0;
+    border: none;
+    background: none;
+
+    /* its ring (a 1px box-shadow) over the box's border, not past it */
+    .name {
+      margin-inline: 1px;
+    }
+
+    .degree {
+      justify-self: stretch;
+      display: grid;
+      justify-items: center;
+      gap: 0.15rem;
+      padding: 0.35rem 0.3rem calc(var(--crest-overlap) - 0.2rem);
+      border: 1px solid color-mix(in srgb, var(--primary-color) 50%, transparent);
+      border-top: none;
+      background: var(--paper-color);
+    }
+
+    .crest {
+      width: min(85%, 5.5rem);
+      margin-top: calc(-1 * var(--crest-overlap));
+    }
+  }
+}
+
 /* where the five cards have room, each lays out as the deník prints it: the name's band across
    the card's top, the stupeň box and its caption under it, and the shield on the right,
    taller than the card: it covers the band's end, rises over the card's top edge and hangs over
@@ -566,6 +613,7 @@ main.sheet .box {
    banner, placed in percentages of the image, and both scale with the shield's width */
 main.sheet .crest {
   position: relative;
+  z-index: 1;
   container-type: inline-size;
   width: min(100%, 6.5rem);
   aspect-ratio: 360 / 479;
@@ -979,6 +1027,7 @@ main.sheet table.spells td.narrow {
 main.sheet .panel,
 main.sheet .box {
   min-width: 0;
+  box-shadow: var(--panel-shadow);
 }
 
 /* ZBROJ A ŠTÍT: name, kvalita and buttons on a row each */
@@ -1150,15 +1199,17 @@ main.sheet .box {
     width: 3.4rem;
     height: 3.4rem;
     padding: 0;
-    border: 2px solid var(--gold-color);
+    /* the panel titles' emblem (section 5): ink, a near-black ring, light icon; its shadow
+       larger, since it floats over the content */
+    border: 2px solid var(--ribbon-edge-color);
     border-radius: 50%;
-    background-color: var(--primary-color);
+    background-color: var(--ink-color);
     box-shadow: 0 0.2rem 0.75rem rgb(0 0 0 / 0.4);
     color: var(--paper-color);
 
     svg {
-      width: 1.5rem;
-      height: 1.5rem;
+      width: 56%;
+      height: 56%;
     }
   }
 
@@ -1172,7 +1223,7 @@ main.sheet .box {
     margin: 0;
     padding: 0.75rem;
     border: var(--box-border);
-    border-radius: 0.75rem;
+    border-radius: var(--box-radius);
     background: var(--paper-color) url("../images/paper6.png");
     background-size: 256px;
     background-blend-mode: multiply;

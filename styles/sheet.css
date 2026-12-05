@@ -237,7 +237,11 @@ main.sheet .shield.big .value {
    the first row of fields, as tall as the two; the name across the rest of the first row; race and
    profession two columns each and the numbers one, filling the rows under the name and, when they
    don't fit beside the portrait, going on directly under it. Dense: a number fills a gap that race
-   or profession leaves at the end of a row */
+   or profession leaves at the end of a row. From 768px, two rows only: the name, then race,
+   profession and the four numbers in a column each, with short captions where the full ones don't
+   fit (under 1024px). On a phone, three rows: the name beside a small portrait, then race,
+   profession and Úroveň, then the other three numbers. The rules for widths come last in the
+   block, so they override the ones above without raising specificity */
 .sheet-title {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(5.2rem, 1fr));
@@ -324,7 +328,7 @@ main.sheet .shield.big .value {
   }
 
   /* race and profession, then the scrolls around the name on the printed deník (Úroveň,
-     Zkušenosti, Naložení, Únava, Pohyblivost) */
+     Zkušenosti, Únava, Pohyblivost; Naložení is under Vybavení) */
   .choice {
     grid-column: span 2;
     min-width: 0;
@@ -373,7 +377,7 @@ main.sheet .shield.big .value {
   }
 
   /* the numbers written on a line, as race and profession are, not in boxes: the same underline,
-     height and bold value; a calculated one (Naložení, Pohyblivost) shows as a lighter placeholder */
+     height and bold value; a calculated one (Pohyblivost) shows as a lighter placeholder */
   /* main.sheet: as specific as the controls' rules (section 1), which center numbers */
   main.sheet & .basics input {
     min-height: 2.05rem;
@@ -394,6 +398,83 @@ main.sheet .shield.big .value {
       border-bottom-color: var(--primary-color);
       background: color-mix(in srgb, var(--primary-color) 8%, transparent);
       box-shadow: none;
+    }
+  }
+
+  .caption .short {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, minmax(0, 5fr)) repeat(4, minmax(0, 3fr));
+
+    &:has(.portrait) {
+      grid-template-columns: 6.5rem repeat(2, minmax(0, 5fr)) repeat(4, minmax(0, 3fr));
+    }
+
+    .choice {
+      grid-column: span 1;
+    }
+  }
+
+  /* a phone: twelve columns. The portrait small, beside the name and as tall as its row; race,
+     profession and Úroveň in the second row (4, 5 and 3 columns: profession names run longer than
+     race names), the other three numbers in the third (4 columns each) */
+  @media (max-width: 575px) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 0.4rem;
+
+    &:has(.portrait) {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .portrait {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      justify-self: start;
+      align-self: stretch;
+      width: 2.7rem;
+      height: auto;
+      box-shadow: 0 0.1rem 0.3rem rgb(0 0 0 / 0.22);
+    }
+
+    &:has(.portrait) .name-row {
+      grid-column: 1 / -1;
+      padding-left: 3.2rem;
+    }
+
+    .choice {
+      grid-column: span 5;
+    }
+
+    .choice:first-child {
+      grid-column: span 4;
+    }
+
+    .basics label {
+      grid-column: span 4;
+    }
+
+    .basics label:first-child {
+      grid-column: span 3;
+    }
+  }
+
+  /* the short captions leave the numbers narrower, and race and profession more room */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    grid-template-columns: repeat(2, minmax(0, 2.2fr)) repeat(4, minmax(0, 1fr));
+    column-gap: 0.4rem;
+
+    &:has(.portrait) {
+      grid-template-columns: 6.5rem repeat(2, minmax(0, 2.2fr)) repeat(4, minmax(0, 1fr));
+    }
+
+    .caption .full {
+      display: none;
+    }
+
+    .caption .short {
+      display: inline;
     }
   }
 }
@@ -1190,6 +1271,29 @@ main.sheet .box {
     .check {
       flex: 1;
     }
+  }
+}
+
+/* Naložení under the equipment table: a field as narrow as its number, in kg, and beside it what
+   it suggests when left empty */
+.equipment-columns .load {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.25rem 0.75rem;
+  margin-top: 0.75rem;
+
+  label {
+    margin: 0;
+  }
+
+  input {
+    width: 6rem;
+  }
+
+  .hint {
+    flex: 1 1 12rem;
+    margin: 0 0 0.45rem;
   }
 }
 

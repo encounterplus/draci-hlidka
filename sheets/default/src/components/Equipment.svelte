@@ -33,7 +33,8 @@
 </script>
 
 <div class="equipment-columns">
-  <!-- VYBAVENÍ: what the character carries; the weights add up to the Naložení the header suggests -->
+  <!-- VYBAVENÍ: what the character carries, and under it Naložení, which suggests the weights' sum
+       (weapons and armor included) until it's written by hand -->
   <section class="panel">
     <div class="panel-header">
       <PanelTitle title={t('Character.Equipment')} icon="backpack" />
@@ -75,7 +76,13 @@
         </tbody>
       </table>
     </div>
-    <p class="hint">{tf('Character.CarriedWeight', { weight })}</p>
+    <div class="load">
+      <label>
+        <span class="caption">{t('Character.Load')}</span>
+        <span class="row"><input type="number" min="0" step="0.1" placeholder={weight ? String(weight) : ''} use:EP.field={{ store: character, path: 'data.load' }}> kg</span>
+      </label>
+      <p class="hint">{t('Character.LoadHint')}</p>
+    </div>
   </section>
 
   <div class="column">

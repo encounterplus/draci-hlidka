@@ -3,7 +3,7 @@
   import { t } from '../lib/labels'
   import { dialogs } from '../lib/dialogs.svelte'
   import { addFromLibrary, copyKeys } from '../lib/library'
-  import { calculatedSpeed, carriedWeight } from '../lib/rules'
+  import { calculatedSpeed } from '../lib/rules'
   import Reference from '../lib/Reference.svelte'
 
   let { character, snapshot }: { character: Character, snapshot: CharacterSnapshot } = $props()
@@ -12,7 +12,6 @@
   const data = $derived(model.data)
   const portrait = $derived(character.resolvePath(model.image))
   const speed = $derived(calculatedSpeed(data))
-  const weight = $derived(carriedWeight(data))
 
 </script>
 
@@ -29,6 +28,12 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
     {/if}
   </button>
+{/snippet}
+
+<!-- a number's caption; with a short form, the full one where the header has room and the short
+     one where it's packed into one row (sheet.css, 768px to 1023px) -->
+{#snippet caption(key: string, short?: string)}
+  <span class="caption">{#if short}<span class="full">{t(key)}</span><span class="short">{t(short)}</span>{:else}{t(key)}{/if}</span>
 {/snippet}
 
 <header class="sheet-title">
@@ -71,11 +76,10 @@
       </div>
 
       <div class="basics">
-        <label><span class="caption">{t('Common.Level')}</span><input type="number" min="1" max="30" use:EP.field={{ store: character, path: 'data.level' }}></label>
-        <label><span class="caption">{t('Common.Experience')}</span><input type="number" min="0" use:EP.field={{ store: character, path: 'data.xp' }}></label>
-        <label><span class="caption">{t('Character.Load')}</span><input type="number" min="0" step="0.1" placeholder={weight ? String(weight) : ''} title={t('Character.LoadHint')} use:EP.field={{ store: character, path: 'data.load' }}></label>
-        <label><span class="caption">{t('Character.Fatigue')}</span><input type="number" min="0" use:EP.field={{ store: character, path: 'data.fatigue' }}></label>
-        <label><span class="caption">{t('Common.Speed')}</span><input type="number" min="0" placeholder={speed !== undefined ? String(speed) : ''} title={t('Character.SpeedHint')} use:EP.field={{ store: character, path: 'data.speed' }}></label>
+        <label>{@render caption('Common.Level')}<input type="number" min="1" max="30" use:EP.field={{ store: character, path: 'data.level' }}></label>
+        <label>{@render caption('Common.Experience', 'Common.ExperienceShort')}<input type="number" min="0" use:EP.field={{ store: character, path: 'data.xp' }}></label>
+        <label>{@render caption('Character.Fatigue')}<input type="number" min="0" use:EP.field={{ store: character, path: 'data.fatigue' }}></label>
+        <label>{@render caption('Common.Speed', 'Common.SpeedShort')}<input type="number" min="0" placeholder={speed !== undefined ? String(speed) : ''} title={t('Character.SpeedHint')} use:EP.field={{ store: character, path: 'data.speed' }}></label>
       </div>
     </div>
   </div>

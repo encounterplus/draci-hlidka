@@ -50,7 +50,7 @@
   <div class="pool">
     {#if capped}
       <label class="maximum">
-        <span class="caption">{t('Common.Maximum')}</span>
+        <span class="caption"><span class="full">{t('Common.Maximum')}</span><span class="short">{t('Common.MaximumShort')}</span></span>
         <input type="number" min="0" {placeholder} aria-label={`${title} – ${t('Common.Maximum')}`} use:EP.field={{ store: character, path: `data.${path}.maximum` }}>
       </label>
     {/if}

@@ -763,6 +763,11 @@ main.sheet .crest {
   align-items: flex-end;
   gap: 0.6rem;
 
+  /* the maximum's short caption (Max.) only on a phone (section 8) */
+  .caption .short {
+    display: none;
+  }
+
   label {
     margin: 0;
   }
@@ -1110,6 +1115,11 @@ main.sheet table {
     display: block;
   }
 
+  /* a column label's short form (Út., Zr.…) only on a phone (section 8) */
+  th .short {
+    display: none;
+  }
+
   /* the calculated numbers: ÚČ, OČ, součet */
   td.total {
     font-weight: 700;
@@ -1222,7 +1232,7 @@ main.sheet .box {
    rows are a subgrid of one grid, so their columns line up whether a row has the button or not */
 .armor-rows {
   display: grid;
-  grid-template-columns: 2.6rem minmax(0, 1fr) var(--number-width) auto;
+  grid-template-columns: 2.6rem minmax(0, 1fr) auto auto;
   align-items: end;
   gap: 0.5rem 0.6rem;
 }
@@ -1242,6 +1252,17 @@ main.sheet .box {
     input {
       width: 100%;
       margin: 0;
+    }
+  }
+
+  /* the kvalita column as wide as its caption on one line, the field the number width under it,
+     centered (on a phone the caption is the wider) */
+  .quality {
+    align-items: center;
+    white-space: nowrap;
+
+    input {
+      width: var(--number-width);
     }
   }
 
@@ -1452,8 +1473,9 @@ main.sheet .defense-crest {
     margin: 0;
   }
 
+  /* the one exception to the number width: each coin fills its column, room for a large sum */
   input {
-    width: var(--number-width);
+    width: 100%;
   }
 }
 
@@ -1567,6 +1589,55 @@ main.sheet .defense-crest {
 }
 
 @media (max-width: 575px) {
+  /* number fields narrower, so more fit on a line: a little padding beside the digits still
+     leaves room for four characters (19.9) */
+  main.sheet {
+    --number-width: 2.4rem;
+  }
+
+  main.sheet input[type=number] {
+    padding-inline: 0.15rem;
+  }
+
+  /* the weapons table whole on a phone: the column labels short (the full name in their tooltip),
+     the cells' padding halved, and the checkbox, ÚČ and OČ columns only as wide as their content */
+  main.sheet table.weapons {
+    th .full {
+      display: none;
+    }
+
+    th .short {
+      display: inline;
+    }
+
+    :is(td, th) {
+      padding-inline: 0.15rem;
+    }
+
+    .number {
+      width: calc(var(--number-width) + 0.3rem);
+    }
+
+    :is(td, th):is(.total, :has(input[type=checkbox])),
+    thead th:nth-child(5) {
+      width: auto;
+    }
+
+    /* the narrowest phones (340px): the fields 2rem, still room for two digits, and less padding */
+    @media (max-width: 359px) {
+      --number-width: 2rem;
+
+      :is(td, th) {
+        padding-inline: 0.1rem;
+      }
+
+      td:last-child {
+        width: auto;
+        padding-inline: 0;
+      }
+    }
+  }
+
   /* the header's rest button only its icon */
   .sheet-title .rest-button {
     padding: 0.55rem 0.65rem;
@@ -1576,8 +1647,10 @@ main.sheet .defense-crest {
     }
   }
 
-  /* two vitals boxes side by side, about 10rem wide: narrower steppers, and a pool's maximum over
-     its current value when they don't fit beside each other */
+  /* two vitals boxes side by side, about 8 to 10rem wide: the maximum, the steppers and the
+     current value on one line. The fields share what the steppers and gaps leave of the row (a
+     size container), at most the number width and at least 1.9rem (340px); the maximum's caption
+     is short (Max.). Narrower still, the current value wraps under the maximum */
   .vitals {
     gap: 0.5rem;
 
@@ -1595,11 +1668,31 @@ main.sheet .defense-crest {
     .row,
     .pool {
       flex-wrap: wrap;
-      gap: 0.4rem;
+      gap: 0.3rem;
     }
 
-    button.step {
-      width: 1.5rem;
+    .row {
+      container-type: inline-size;
+    }
+
+    .pool .stepper {
+      gap: 0.15rem;
+    }
+
+    .pool :is(.maximum, .stepper) input {
+      width: clamp(1.9rem, (100cqi - 3.2rem) / 2, var(--number-width));
+    }
+
+    .pool .caption .full {
+      display: none;
+    }
+
+    .pool .caption .short {
+      display: inline;
+    }
+
+    main.sheet & button.step {
+      width: 1.25rem;
     }
   }
 

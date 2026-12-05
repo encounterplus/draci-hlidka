@@ -42,6 +42,11 @@
   }
 </script>
 
+<!-- a column label, and its short form for a phone (sheet.css), where the table is narrow -->
+{#snippet label(key: string, short: string)}
+  <span class="full">{t(key)}</span><span class="short">{t(short)}</span>
+{/snippet}
+
 <div class="combat-columns">
   <div class="column">
     <!-- ZBRANĚ: útočnost, zranění and obrana as the weapon table prints them; ÚČ and OČ calculated,
@@ -59,10 +64,10 @@
           <thead>
             <tr>
               <th>{t('Common.Name')}</th>
-              <th class="number" title={t('Item.Attack')}>{t('Abr.Attack')}</th>
-              <th class="number" title={t('Item.Damage')}>{t('Abr.Damage')}</th>
-              <th class="number" title={t('Item.Defense')}>{t('Abr.Defense')}</th>
-              <th class="number" title={t('Character.RangedHint')}>{t('Character.Ranged')}</th>
+              <th class="number" title={t('Item.Attack')}>{@render label('Abr.Attack', 'Abr.AttackShort')}</th>
+              <th class="number" title={t('Item.Damage')}>{@render label('Abr.Damage', 'Abr.DamageShort')}</th>
+              <th class="number" title={t('Item.Defense')}>{@render label('Abr.Defense', 'Abr.DefenseShort')}</th>
+              <th class="number" title={t('Character.RangedHint')}>{@render label('Character.Ranged', 'Character.RangedShort')}</th>
               <th class="number total" title={t('Monster.AttackNumber')}>{t('Abr.AttackNumber')}</th>
               <th class="number total" title={t('Monster.DefenseNumber')}>{t('Abr.DefenseNumber')}</th>
               <th></th>

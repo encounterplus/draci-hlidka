@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Character, CharacterSnapshot } from '../lib/character'
   import { t, tf } from '../lib/labels'
+  import PanelTitle from '../lib/PanelTitle.svelte'
   import { addFromLibrary, copyKeys } from '../lib/library'
   import { carriedWeight } from '../lib/rules'
   import Reference from '../lib/Reference.svelte'
@@ -35,7 +36,7 @@
   <!-- VYBAVENÍ: what the character carries; the weights add up to the Naložení the header suggests -->
   <section class="panel">
     <div class="panel-header">
-      <h3>{t('Character.Equipment')}</h3>
+      <PanelTitle title={t('Character.Equipment')} icon="backpack" />
       <div class="actions">
         <button class="outline" onclick={() => addFromLibrary(character, 'data.equipment', 'Item', copyKeys.Equipment)}>{t('Common.FromLibrary')}</button>
         <button class="outline" onclick={() => character.insert('data.equipment', { name: '', quantity: 1 })}>{t('Common.Add')}</button>
@@ -80,7 +81,7 @@
   <div class="column">
     <!-- PENÍZE: 1 zl = 10 st, 1 st = 10 md -->
     <section class="panel money">
-      <h3>{t('Character.Money')}</h3>
+      <PanelTitle title={t('Character.Money')} icon="coins" />
       <div class="coins">
         {#each coins as coin}
           <label><span class="caption">{t(coin.label)}</span><input type="number" min="0" use:EP.field={{ store: character, path: `data.money.${coin.key}` }}></label>
@@ -92,7 +93,7 @@
     <!-- MAGICKÉ PŘEDMĚTY -->
     <section class="panel">
       <div class="panel-header">
-        <h3>{t('Character.MagicItems')}</h3>
+        <PanelTitle title={t('Character.MagicItems')} icon="roll" />
         <div class="actions">
           <button class="outline" onclick={() => addFromLibrary(character, 'data.magicItems', 'Item', copyKeys.MagicItem)}>{t('Common.FromLibrary')}</button>
           <button class="outline" onclick={() => character.insert('data.magicItems', { name: '' })}>{t('Common.Add')}</button>

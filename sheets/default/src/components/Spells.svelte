@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Character, CharacterSnapshot } from '../lib/character'
   import { t } from '../lib/labels'
+  import PanelTitle from '../lib/PanelTitle.svelte'
   import { addFromLibrary, copyKeys } from '../lib/library'
   import { layout } from '../lib/rules'
   import Reference from '../lib/Reference.svelte'
@@ -28,7 +29,7 @@
      entry; a row written by hand is filled in here. -->
 <section class="panel">
   <div class="panel-header">
-    <h3>{t(sheet.list)}</h3>
+    <PanelTitle title={t(sheet.list)} icon="sparkles" />
     <div class="actions">
       <button class="outline" onclick={() => addFromLibrary(character, 'data.spells', 'Spell', copyKeys.Spell)}>{t('Common.FromLibrary')}</button>
       <button class="outline" onclick={addEntry}>{t('Common.Add')}</button>

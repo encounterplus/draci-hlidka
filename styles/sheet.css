@@ -1,7 +1,8 @@
 /*
  Dračí Hlídka character sheet (sheets/default), on top of default.css
  ----------------
- A first layout: the printed Osobní deník's boxes as plain bordered panels, no artwork yet.
+ A first layout: the printed Osobní deník's boxes as bordered panels; the panels' titles take the
+ deník's round emblem and ribbon (section 5).
  contents
    1. controls: inputs, buttons, captions
    2. the header: name, race, profession, basics
@@ -281,7 +282,7 @@ main.sheet .box {
 
 main.sheet .box-header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 0.5rem;
   margin-bottom: 0.4rem;
@@ -444,7 +445,7 @@ main.sheet .box-header {
   gap: 0.25rem;
   width: auto;
   height: auto;
-  margin: 0 auto 0.75rem;
+  margin: 0 auto 0.25rem;
   padding: 0;
   overflow: visible;
   border: none;
@@ -495,22 +496,107 @@ main.sheet .panel {
   }
 }
 
+/* a tab's content keeps its first panel's top margin inside it, so the gap under the tab bar is
+   the same whether the panel stands alone or in a column of a grid (whose items' margins never
+   collapse with the tab bar's) */
+main.sheet > [role=tabpanel]:not([hidden]) {
+  display: flow-root;
+}
+
+/* a panel or box with a title leaves room above it for the emblem, which rises over its top edge */
+main.sheet :is(.panel, .box):has(.panel-title) {
+  margin-top: 1.2rem;
+}
+
+/* the title as the deník prints it: the icon in a dark round emblem, the title in light letters on
+   a filled ribbon that starts behind the emblem and ends in a swallowtail, both across the panel's
+   top left corner; the header's boxes (Atributy, Životy, the resource) have it too */
+main.sheet :is(.panel, .box) .panel-title {
+  --emblem-size: 2.75rem;
+  --ribbon-height: 1.85rem;
+  --ribbon-color: color-mix(in srgb, var(--ink-color) 90%, var(--paper-color));
+  --ribbon-edge-color: #1C1610;
+
+  display: flex;
+  align-items: center;
+  /* the emblem rises a third of its height over the top border, just inside the left one */
+  margin: calc(-0.5rem - var(--emblem-size) / 3) auto 0.5rem -1rem;
+  min-width: 0;
+  font-size: 1rem;
+  line-height: 1;
+
+  .emblem {
+    position: relative;
+    z-index: 1;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: var(--emblem-size);
+    height: var(--emblem-size);
+    overflow: hidden;
+    /* one solid near-black ring, as the deník's */
+    border: 2px solid var(--ribbon-edge-color);
+    border-radius: 50%;
+    background: var(--ink-color);
+    box-shadow: 0 0.1rem 0.35rem rgb(0 0 0 / 0.35);
+    color: var(--paper-color);
+
+    svg {
+      width: 56%;
+      height: 56%;
+    }
+  }
+
+  /* the outline and shadow are drop-shadows, so they follow the cut end; the cut is on ::before,
+     since a clip-path would cut the element's own filter */
+  .ribbon {
+    position: relative;
+    min-width: 0;
+    height: var(--ribbon-height);
+    margin-left: -1rem;
+    padding: 0 1.5rem 0 1.4rem;
+    overflow: hidden;
+    color: var(--paper-color);
+    font-weight: 700;
+    line-height: var(--ribbon-height);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    filter:
+      drop-shadow(1.5px 0 0 var(--ribbon-edge-color))
+      drop-shadow(-1.5px 0 0 var(--ribbon-edge-color))
+      drop-shadow(0 1.5px 0 var(--ribbon-edge-color))
+      drop-shadow(0 -1.5px 0 var(--ribbon-edge-color))
+      drop-shadow(0 0.1rem 0.15rem rgb(0 0 0 / 0.3));
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      /* the ribbon's color under the paper texture, no shading */
+      background: var(--ribbon-color) url("../images/paper6.png");
+      background-size: 256px;
+      background-blend-mode: multiply;
+      clip-path: polygon(0 0, 100% 0, calc(100% - 0.65rem) 50%, 100% 100%, 0 100%);
+    }
+  }
+}
+
 main.sheet .panel-header {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.4rem 0.75rem;
   margin-bottom: 0.4rem;
 
-  h3 {
-    margin: 0;
-    flex: 1;
-  }
-
+  /* on the right, also when they wrap under a long title */
   .actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.3rem;
+    margin-left: auto;
   }
 }
 

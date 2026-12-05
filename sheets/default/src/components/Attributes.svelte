@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Character, CharacterSnapshot } from '../lib/character'
   import { t } from '../lib/labels'
+  import PanelTitle from '../lib/PanelTitle.svelte'
   import { attributeKey, attributes, checkRoll, modifier, signed } from '../lib/rules'
   import RollLink from '../lib/RollLink.svelte'
 
@@ -12,7 +13,7 @@
 <!-- ATRIBUTY: the stupeň is written, the oprava (SIL, OBR…) calculated; tapping the oprava rolls an
      attribute check, 1k10 + oprava. Play always uses the oprava, never the stupeň. -->
 <section class="box attributes-box">
-  <h3>{t('Common.Attributes')}</h3>
+  <PanelTitle title={t('Common.Attributes')} icon="star" />
   <div class="sheet-attributes">
     {#each attributes as attribute}
       {@const value = data.attributes?.[attribute]}

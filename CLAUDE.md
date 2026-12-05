@@ -31,7 +31,7 @@ Design decisions for the Dračí Hlídka system (`draci-hlidka`). General system
 ## Character sheet
 
 - `sheets/default/` is the sheet, built like Daggerheart's (Svelte 5, Vite, the sheet SDK). Run `npm run check` and `npm run build` there after changing it or `schemas/character.json`, and commit `dist/`. Its styles are `styles/sheet.css`, on top of `default.css`.
-- The layout is a first pass: plain bordered boxes standing in for the printed deník's artwork. The deník's design comes later.
+- The layout is a first pass: bordered boxes standing in for the printed deník's artwork. The deník's design comes in steps; so far, a tab panel's title is `PanelTitle` (`src/lib/PanelTitle.svelte`): a Lucide icon (ISC) in a round emblem and the title on a parchment ribbon across the panel's top edge, as the deník prints them. Add new icons to its map.
 - Profession differences (the resource box, the list's columns) live in `layout()` in `src/lib/rules.ts`, keyed by the profession copy's `key` (`data.profession.key`). A Profession entry carries it (`data.key`, set by the module's converter; a specialization has its base's), so the deník follows the chosen profession and there is no picker for it on the sheet.
 - Lists the sheet edits (`weapons`, `skills`, `spells`, `equipment`, `magicItems`, `abilities`) have `"ids": true` and are addressed `data.skills[<id>]`.
 

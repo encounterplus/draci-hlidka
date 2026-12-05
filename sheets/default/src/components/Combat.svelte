@@ -2,6 +2,7 @@
   import type { Character, CharacterSnapshot } from '../lib/character'
   import { set } from '../lib/change'
   import { t, tf } from '../lib/labels'
+  import PanelTitle from '../lib/PanelTitle.svelte'
   import { addFromLibrary, copyKeys } from '../lib/library'
   import { attackNumber, attributeModifier, basicDefense, defenseNumber, fightRoll, isRanged, shieldDefense, signed } from '../lib/rules'
   import Reference from '../lib/Reference.svelte'
@@ -27,7 +28,7 @@
          each rolled with 1k6 -->
     <section class="panel">
       <div class="panel-header">
-        <h3>{t('Character.Weapons')}</h3>
+        <PanelTitle title={t('Character.Weapons')} icon="swords" />
         <div class="actions">
           <button class="outline" onclick={() => addFromLibrary(character, 'data.weapons', 'Item', copyKeys.Weapon)}>{t('Common.FromLibrary')}</button>
           <button class="outline" onclick={() => character.insert('data.weapons', { name: '', properties: ['melee'] })}>{t('Common.Add')}</button>
@@ -78,7 +79,7 @@
 
     <!-- ZBROJ A ŠTÍT: one of each, with its kvalita; ZO = OBR + kvalita zbroje -->
     <section class="panel">
-      <h3>{t('Character.ArmorAndShield')}</h3>
+      <PanelTitle title={t('Character.ArmorAndShield')} icon="shield" />
       <div class="armor-rows">
         {#each [{ path: 'data.armor', entry: data.armor, quality: 'armorQuality', title: 'Character.Armor', keys: copyKeys.Armor }, { path: 'data.shield', entry: data.shield, quality: 'shieldQuality', title: 'Character.Shield', keys: copyKeys.Shield }] as row}
           <div class="armor-row">
@@ -112,7 +113,7 @@
   <div class="column">
     <!-- the deník's reference box, each line a roll where it is one -->
     <section class="panel rules-box">
-      <h3>{t('Character.CombatRules')}</h3>
+      <PanelTitle title={t('Character.CombatRules')} icon="scroll" />
       <dl class="formulas">
         <div>
           <dt>{t('Common.Initiative')}</dt>

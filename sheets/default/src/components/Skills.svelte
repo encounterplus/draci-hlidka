@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Character, CharacterSnapshot } from '../lib/character'
   import { t } from '../lib/labels'
+  import PanelTitle from '../lib/PanelTitle.svelte'
   import { addFromLibrary, copyKeys } from '../lib/library'
   import { attributeKey, attributes, checkRoll, signed, skillTotal } from '../lib/rules'
   import Reference from '../lib/Reference.svelte'
@@ -15,7 +16,7 @@
 <!-- DOVEDNOSTI: hod na dovednost = 1k10 + součet, součet = oprava atributu + stupeň dovednosti -->
 <section class="panel">
   <div class="panel-header">
-    <h3>{t('Common.Skills')}</h3>
+    <PanelTitle title={t('Common.Skills')} icon="hammer" />
     <label class="skill-points">
       <span class="caption">{t('Character.SkillPoints')}</span>
       <input type="number" min="0" use:EP.field={{ store: character, path: 'data.skillPoints' }}>

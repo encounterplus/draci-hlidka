@@ -4,6 +4,7 @@
   import { t, tf } from '../lib/labels'
   import { during } from '../lib/notice.svelte'
   import { deathThreshold, drawMana, layout, newDay, pray, prayers, refill, startingHitPoints } from '../lib/rules'
+  import PanelTitle, { type PanelIcon } from '../lib/PanelTitle.svelte'
   import Pips from '../lib/Pips.svelte'
 
   let { character, snapshot }: { character: Character, snapshot: CharacterSnapshot } = $props()
@@ -12,6 +13,10 @@
   const key = $derived(data.profession?.key)
   const sheet = $derived(layout(key))
   const resource = $derived(sheet.resource ? t(sheet.resource) : '')
+
+  /** The resource box's icon, by profession; mana without one. */
+  const resourceIcons: Record<string, PanelIcon> = { warrior: 'flame', ranger: 'zap', alchemist: 'flask', wizard: 'wand', thief: 'drama', cleric: 'sun' }
+  const resourceIcon = $derived(resourceIcons[key ?? ''] ?? 'droplet')
 
   const hp = $derived(data.hp?.current ?? data.hp?.maximum ?? 0)
   const threshold = $derived(deathThreshold(data))
@@ -62,7 +67,7 @@
 <div class="vitals">
   <!-- ŽIVOTY: Max, Aktuální and the Hranice smrti; the maximum starts at 10 + ODO -->
   <section class="box hit-points" class:unconscious={state === 'unconscious'} class:dead={state === 'dead'}>
-    <h3>{t('Common.HitPoints')}</h3>
+    <PanelTitle title={t('Common.HitPoints')} icon="cross" />
     <div class="row">
       {@render pool('hp', t('Common.HitPoints'), true, String(startingHitPoints(data)))}
       <div class="death-threshold">
@@ -80,13 +85,13 @@
   <!-- the profession's box: MANA, PŘÍZEŇ, DUŠEVNÍ SÍLA, ADRENALIN, MANA and SUROVINY, KOSTÝMY -->
   {#if key === 'thief'}
     <section class="box resource">
-      <h3>{t('Thief.Costumes')}</h3>
+      <PanelTitle title={t('Thief.Costumes')} icon={resourceIcon} />
       <textarea rows="3" aria-label={t('Thief.Costumes')} use:EP.field={{ store: character, path: 'data.costumes' }}></textarea>
     </section>
   {:else}
     <section class="box resource">
       <div class="box-header">
-        <h3>{resource}</h3>
+        <PanelTitle title={resource} icon={resourceIcon} />
         {#if key === 'cleric' || key === 'wizard'}
           <button class="outline small" title={t('Character.NewDayHint')} onclick={() => change(character, newDay)}>{t('Character.NewDay')}</button>
         {/if}

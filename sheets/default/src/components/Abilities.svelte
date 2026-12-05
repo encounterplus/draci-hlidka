@@ -2,6 +2,7 @@
   import type { Character, CharacterSnapshot } from '../lib/character'
   import { label, t } from '../lib/labels'
   import Markdown from '../lib/Markdown.svelte'
+  import PanelTitle from '../lib/PanelTitle.svelte'
   import RemoveButton from '../lib/RemoveButton.svelte'
 
   let { character, snapshot }: { character: Character, snapshot: CharacterSnapshot } = $props()
@@ -33,7 +34,7 @@
      character's own, written here; side by side from a tablet (sheet.css) -->
 <div class="ability-columns">
   <section class="panel">
-    <h3>{t('Character.RaceAndProfession')}</h3>
+    <PanelTitle title={t('Character.RaceAndProfession')} icon="biceps" />
     {#if view.race?.ability?.name}
       {@render card(view.race.ability, `${t('Character.RacialAbility')} · ${view.race.name ?? ''}`)}
     {/if}
@@ -47,7 +48,7 @@
 
   <section class="panel">
     <div class="panel-header">
-      <h3>{t('Character.OtherAbilities')}</h3>
+      <PanelTitle title={t('Character.OtherAbilities')} icon="biceps" />
       <div class="actions">
         <button class="outline" onclick={() => character.insert('data.abilities', { name: '' })}>{t('Common.Add')}</button>
       </div>

@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Character, CharacterSnapshot } from '../lib/character'
   import { t } from '../lib/labels'
+  import PanelTitle from '../lib/PanelTitle.svelte'
   import Markdown from '../lib/Markdown.svelte'
 
   let { character, snapshot }: { character: Character, snapshot: CharacterSnapshot } = $props()
@@ -11,17 +12,17 @@
 
 <!-- POZNÁMKY: the player's notes across the page, then the character's look and story -->
 <section class="panel journal">
-  <h3>{t('Common.Notes')}</h3>
+  <PanelTitle title={t('Common.Notes')} icon="feather" />
   <textarea rows="14" aria-label={t('Common.Notes')} use:EP.field={{ store: character, path: 'data.journal' }}></textarea>
 </section>
 
 <div class="notes-columns">
   <section class="panel">
-    <h3>{t('Character.Appearance')}</h3>
+    <PanelTitle title={t('Character.Appearance')} icon="eye" />
     <textarea rows="6" aria-label={t('Character.Appearance')} use:EP.field={{ store: character, path: 'data.appearance' }}></textarea>
   </section>
   <section class="panel">
-    <h3>{t('Character.Backstory')}</h3>
+    <PanelTitle title={t('Character.Backstory')} icon="book" />
     <textarea rows="6" aria-label={t('Character.Backstory')} use:EP.field={{ store: character, path: 'data.backstory' }}></textarea>
   </section>
 </div>

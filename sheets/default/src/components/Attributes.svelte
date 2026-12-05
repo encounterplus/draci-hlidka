@@ -18,18 +18,20 @@
     {#each attributes as attribute}
       {@const value = data.attributes?.[attribute]}
       <div class="attribute">
-        <span class="name">{t(attributeKey(attribute))}</span>
+        <!-- the name, and the abbreviation in its place when the card is too narrow for it -->
+        <span class="name" title={t(attributeKey(attribute))}><span class="full">{t(attributeKey(attribute))}</span><span class="short">{t(attributeKey(attribute, true))}</span></span>
         <label class="degree">
           <input type="number" min="0" aria-label={`${t(attributeKey(attribute))} – ${t('Character.Degree')}`} use:EP.field={{ store: character, path: `data.attributes.${attribute}` }}>
           <span class="caption">{t('Character.Degree')}</span>
         </label>
-        <div class="modifier shield">
+        <!-- the deník's horned shield: the oprava in its field, the abbreviation on its banner -->
+        <div class="modifier crest">
           <span class="value">
             {#if value !== undefined}
               <RollLink formula={checkRoll(modifier(value))} label={t(attributeKey(attribute))}>{signed(modifier(value))}</RollLink>
             {:else}–{/if}
           </span>
-          <span class="caption">{t(attributeKey(attribute, true))}</span>
+          <span class="abbreviation">{t(attributeKey(attribute, true))}</span>
         </div>
       </div>
     {/each}

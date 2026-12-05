@@ -12,6 +12,7 @@
    6. tables: weapons, skills, spells, items
    7. tab layouts: combat, abilities, equipment, notes
    8. status line and compact widths
+   9. the rest panel
  */
 
 /******** 1. Controls ********/
@@ -23,6 +24,9 @@ main.sheet {
   color-scheme: light;
 
   --box-border: 1.5px solid var(--primary-color);
+  /* the dark ribbon of the panel titles and the attribute names' bands */
+  --ribbon-color: color-mix(in srgb, var(--ink-color) 90%, var(--paper-color));
+  --ribbon-edge-color: #1C1610;
   --box-radius: 0.35rem;
   --box-bg: color-mix(in srgb, var(--primary-bg-color) 65%, transparent);
   --field-bg: color-mix(in srgb, var(--paper-color) 70%, white);
@@ -44,10 +48,10 @@ main.sheet {
   --pico-border-radius: 0.25rem;
 }
 
-/* the content at most 68rem wide and centered, as Daggerheart's sheet; the parchment and its torn
-   edges (main's ::before and ::after) stay the full width of the page */
+/* the content at most 59rem (about 1060px) wide and centered; the parchment and its torn edges
+   (main's ::before and ::after) stay the full width of the page */
 main.sheet > * {
-  max-width: 68rem;
+  max-width: 59rem;
   margin-inline: auto;
 }
 
@@ -199,8 +203,14 @@ main.sheet .shield.big .value {
 .sheet-header {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 0.75rem;
+  gap: 0.5rem 0.75rem;
   margin-bottom: 1rem;
+
+  /* the grid's gap and the boxes' room for their emblems space the attributes and the vitals,
+     not Pico's section margin */
+  > .box {
+    margin-bottom: 0;
+  }
 }
 
 .sheet-title {
@@ -226,6 +236,33 @@ main.sheet .shield.big .value {
   .identity {
     display: grid;
     gap: 0.5rem;
+  }
+
+  /* the name, and the rest's button in the top right corner, level with the name's field */
+  .name-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.75rem;
+
+    .name {
+      flex: 1;
+      min-width: 0;
+      margin: 0;
+    }
+  }
+
+  .rest-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 0.8rem;
+    font-size: 0.95rem;
+    white-space: nowrap;
+
+    svg {
+      width: 1.1rem;
+      height: 1.1rem;
+    }
   }
 
   .name input.title {
@@ -280,18 +317,6 @@ main.sheet .box {
   }
 }
 
-main.sheet .box-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 0.4rem;
-
-  h3 {
-    margin: 0;
-  }
-}
-
 .sheet-attributes {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -302,18 +327,31 @@ main.sheet .box-header {
     grid-template-columns: 1fr;
     justify-items: center;
     gap: 0.3rem;
-    padding: 0.35rem 0.25rem 0.4rem;
+    padding: 0 0 0.4rem;
     border: 1px solid color-mix(in srgb, var(--primary-color) 50%, transparent);
     border-radius: var(--box-radius);
     background: var(--field-bg);
     text-align: center;
   }
 
+  /* the name on a band across the card's top, in the panel titles' dark ribbon */
   .name {
-    font-size: 0.8rem;
+    justify-self: stretch;
+    padding: 0.25rem 0.3rem 0.2rem;
+    overflow: hidden;
+    border-radius: var(--box-radius) var(--box-radius) 0 0;
+    box-shadow: 0 0 0 1px var(--ribbon-edge-color);
+    background: var(--ribbon-color) url("../images/paper6.png");
+    background-size: 256px;
+    background-blend-mode: multiply;
+    color: var(--paper-color);
+    font-size: 0.68rem;
     font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
     text-transform: uppercase;
-    letter-spacing: 0.03em;
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
 
   .degree {
@@ -329,15 +367,178 @@ main.sheet .box-header {
   .modifier .value a {
     text-decoration: none;
   }
+
+  .name .short {
+    display: none;
+  }
+}
+
+/* the five always share one row; a card too narrow for its name (a phone) shows the abbreviation
+   in the band, and the stupeň box fills its width */
+.sheet-attributes .attribute {
+  container: attribute / inline-size;
+}
+
+@container attribute (max-width: 6.5rem) {
+  .sheet-attributes .name {
+    padding-inline: 0.15rem;
+
+    .full {
+      display: none;
+    }
+
+    .short {
+      display: inline;
+    }
+  }
+
+  .sheet-attributes .degree {
+    justify-self: stretch;
+    padding-inline: 0.25rem;
+
+    input {
+      width: 100%;
+    }
+
+    .caption {
+      font-size: 0.6rem;
+      letter-spacing: 0;
+    }
+  }
+}
+
+/* where the five cards have room, each lays out as the deník prints it: the name's band across
+   the card's top, the stupeň box and its caption under it, and the shield on the right,
+   taller than the card: it covers the band's end, rises over the card's top edge and hangs over
+   its right border. Narrower, the cards stay stacked (name, stupeň, shield). The box is the
+   container, named: a query styles only what's inside its container, and the shield is a container
+   of its own */
+.attributes-box {
+  container: attributes / inline-size;
+}
+
+@container attributes (min-width: 47rem) {
+  .sheet-attributes {
+    --crest-width: 4.8rem;
+    /* how far the shield hangs over the card's right border and rises over its top edge */
+    --crest-overhang: 0.75rem;
+    --crest-rise: 0.95rem;
+
+    gap: 0.9rem;
+    /* room for the shields over and under the cards */
+    padding-block: calc(var(--crest-rise) + 0.15rem) 0.85rem;
+  }
+
+  .sheet-attributes .attribute {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr) calc(var(--crest-width) - var(--crest-overhang));
+    justify-items: start;
+    gap: 0;
+    padding: 0;
+    text-align: left;
+
+    .name {
+      grid-column: 1 / -1;
+      /* the text ends where the shield's frame starts, a little inside the image's left edge */
+      padding-right: calc(var(--crest-width) - var(--crest-overhang) - 0.3rem);
+    }
+
+    .degree {
+      grid-column: 1;
+      justify-self: center;
+      display: grid;
+      justify-items: center;
+      gap: 0.15rem;
+      padding: 0.35rem 0.3rem 0.3rem;
+
+      input {
+        width: 3.2rem;
+        padding-block: 0.15rem;
+        font-size: 1rem;
+      }
+    }
+
+    /* taller than the card: over the band's end, the top edge and the bottom one */
+    .crest {
+      position: absolute;
+      top: calc(-1 * var(--crest-rise));
+      right: calc(-1 * var(--crest-overhang));
+      z-index: 1;
+      width: var(--crest-width);
+      max-width: none;
+
+      .abbreviation {
+        font-size: 16cqi;
+      }
+    }
+  }
+}
+
+/* an attribute's oprava on the deník's horned shield (images/attribute-shield.webp: gold metal, ink
+   outline, parchment field and banner); the value sits in the field and the abbreviation on the
+   banner, placed in percentages of the image, and both scale with the shield's width */
+main.sheet .crest {
+  position: relative;
+  container-type: inline-size;
+  width: min(100%, 6.5rem);
+  aspect-ratio: 360 / 479;
+  background: url("../images/attribute-shield.webp") center / contain no-repeat;
+  filter: drop-shadow(0 0.1rem 0.15rem rgb(0 0 0 / 0.25));
+
+  .value,
+  .abbreviation {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    line-height: 1;
+    color: var(--ink-color);
+  }
+
+  .value {
+    inset: 27% 19% 35% 19%;
+    font-size: 30cqi;
+    font-weight: 700;
+  }
+
+  .abbreviation {
+    inset: 68% 18% 13.5% 18%;
+    font-size: 12.5cqi;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
 }
 
 
 /******** 4. Vitals ********/
 
+/* under the attributes: Životy, the resource and an alchemist's Suroviny in a row, as many
+   columns as boxes; on a phone, Životy and the resource side by side and Suroviny under them,
+   their contents compact (section 8) */
 .vitals {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 0.75rem;
+
+  > .box:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 576px) {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+
+    > .box:nth-child(3) {
+      grid-column: auto;
+    }
+  }
+
+  /* the grid's gap and a box's room for its emblem (margin-top) space the boxes, not Pico's
+     section margin */
+  > .box {
+    margin-bottom: 0;
+  }
 }
 
 .vitals .row {
@@ -371,21 +572,6 @@ main.sheet .box-header {
   }
 }
 
-.death-threshold {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  .value {
-    min-width: 3.5rem;
-    padding: 0.2rem 0.4rem;
-    border: var(--box-border);
-    border-radius: 0.25rem;
-    font-weight: 700;
-    text-align: center;
-  }
-}
-
 .hit-points.unconscious {
   border-color: var(--gold-color);
 }
@@ -394,13 +580,14 @@ main.sheet .box-header {
   border-color: var(--red-color);
 }
 
+/* the Hranice smrti in the hint: kept on one line */
+.hit-points .threshold {
+  white-space: nowrap;
+}
+
 .hit-points :is(.unconscious, .dead) strong,
 .hit-points.dead .hint strong {
   color: var(--red-color);
-}
-
-.materials .sub {
-  margin-bottom: 0.2rem;
 }
 
 .prayers,
@@ -514,8 +701,6 @@ main.sheet :is(.panel, .box):has(.panel-title) {
 main.sheet :is(.panel, .box) .panel-title {
   --emblem-size: 2.75rem;
   --ribbon-height: 1.85rem;
-  --ribbon-color: color-mix(in srgb, var(--ink-color) 90%, var(--paper-color));
-  --ribbon-edge-color: #1C1610;
 
   display: flex;
   align-items: center;
@@ -827,17 +1012,6 @@ main.sheet .box {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
-  .sheet-header {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-
-    .sheet-title {
-      grid-column: 1 / -1;
-    }
-  }
-
-  .vitals {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (min-width: 1024px) {
@@ -927,8 +1101,37 @@ main.sheet .box {
 }
 
 @media (max-width: 575px) {
-  .sheet-attributes {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* two vitals boxes side by side, about 10rem wide: narrower fields, and a pool's maximum over
+     its current value when they don't fit beside each other */
+  .vitals {
+    gap: 0.5rem;
+
+    > .box {
+      padding-inline: 0.5rem;
+    }
+
+    /* the boxes' padding is narrower, so the title (its usual size) moves in with it: the emblem
+       stays where it is on other boxes, just over the left border, and the ribbon may run over
+       the right padding */
+    main.sheet & .panel-title {
+      margin-inline: -0.75rem -0.5rem;
+    }
+
+    .row,
+    .pool {
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .pool .maximum input,
+    .pool .stepper input {
+      width: 2.8rem;
+      min-width: 0;
+    }
+
+    button.step {
+      width: 1.5rem;
+    }
   }
 
   .armor-row {
@@ -942,5 +1145,228 @@ main.sheet .box {
   .rules-box dl.formulas > div {
     grid-template-columns: 1fr;
     gap: 0;
+  }
+}
+
+
+/******** 9. The rest panel ********/
+
+/* a panel from the right (lib/Panel, components/Rest), on the sheet's parchment, over the sheet
+   dimmed, not blurred, as Daggerheart's Downtime panel */
+main.sheet dialog.panel-dialog {
+  --pico-modal-overlay-backdrop-filter: none;
+
+  /* the panel's radios, checkboxes and switch in ink, not Pico's blue */
+  --pico-primary-background: var(--ink-color);
+  --pico-primary-border: var(--ink-color);
+  --pico-primary-focus: color-mix(in srgb, var(--primary-color) 35%, transparent);
+  --pico-switch-background-color: color-mix(in srgb, var(--primary-color) 35%, var(--paper-color));
+  --pico-switch-checked-background-color: var(--ink-color);
+  --pico-switch-color: var(--paper-color);
+
+  justify-content: flex-end;
+  align-items: stretch;
+  padding: 0;
+  background: rgb(0 0 0 / 0.35);
+  /* the panel scrolls itself; the overlay only clips it. Not hidden: showModal() focuses the close
+     button while the panel is still off the edge, and a hidden overlay scrolls to it, cancelling the
+     slide */
+  overflow: clip;
+
+  > article {
+    width: min(26rem, 100%);
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 1rem 1.1rem 1.5rem;
+    overflow-y: auto;
+    border-left: 3px solid var(--ribbon-edge-color);
+    border-radius: 0;
+    background: var(--paper-color) url("../images/paper6.png");
+    background-size: 256px;
+    background-blend-mode: multiply;
+    box-shadow: -0.3rem 0 1.5rem rgb(0 0 0 / 0.3);
+    color: var(--ink-color);
+  }
+
+  /* in from the right over a fading dimmer, out the same way: the panel closes the dialog once
+     the closing animations end */
+  &[open] {
+    animation: panel-dim-in 200ms ease-out;
+
+    > article {
+      animation: panel-in 200ms ease-out;
+    }
+  }
+
+  &[open].closing {
+    animation: panel-dim-out 180ms ease-in forwards;
+
+    > article {
+      animation: panel-out 180ms ease-in forwards;
+    }
+  }
+
+  header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin: 0 0 0.75rem;
+    padding: 0;
+    border: none;
+    background: none;
+
+    h2 {
+      flex: 1;
+      margin: 0;
+    }
+  }
+
+  /* not `.close`, which Pico styles in a dialog's header as its own 1rem icon */
+  .dismiss {
+    display: grid;
+    place-items: center;
+    flex: none;
+    padding: 0.2rem;
+    border: none;
+    background: none;
+    color: var(--ink-color);
+
+    svg {
+      display: block;
+      width: 1.4rem;
+      height: 1.4rem;
+    }
+  }
+
+  /* a hint after a radio's or a switch's text, on its line: not Pico's help line under a field */
+  label > input + small,
+  label small {
+    display: inline;
+    width: auto;
+    margin: 0;
+    color: var(--pico-muted-color);
+    font-size: 0.82rem;
+  }
+
+  fieldset.choices {
+    margin-bottom: 0.75rem;
+
+    label {
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+  }
+
+  .hours {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+
+    input {
+      width: 4rem;
+    }
+  }
+
+  label.switch {
+    margin-bottom: 0.75rem;
+  }
+
+  /* what the rest changes, each with its value before and after */
+  .rest-effects {
+    margin: 0 0 0.75rem;
+    padding: 0;
+    border-top: 1px solid color-mix(in srgb, var(--primary-color) 40%, transparent);
+    list-style: none;
+
+    li {
+      margin: 0;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid color-mix(in srgb, var(--primary-color) 40%, transparent);
+      list-style: none;
+    }
+
+    li.disabled {
+      opacity: 0.55;
+    }
+
+    label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      width: 100%;
+      margin: 0;
+    }
+
+    input {
+      margin-top: 0.2rem;
+    }
+
+    /* the name, the change on the right, the hint under them */
+    .effect {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: baseline;
+      gap: 0 0.6rem;
+      flex: 1;
+    }
+
+    .change {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    small {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .hint {
+    margin: 0 0 0.75rem;
+  }
+
+  button.primary {
+    width: 100%;
+    margin-top: 0.25rem;
+    padding: 0.5rem 1rem;
+    border-color: var(--ribbon-edge-color);
+    background: var(--ribbon-color);
+    color: var(--paper-color);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+}
+
+@keyframes panel-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes panel-out {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes panel-dim-in {
+  from {
+    background-color: transparent;
+  }
+}
+
+@keyframes panel-dim-out {
+  to {
+    background-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main.sheet dialog.panel-dialog[open],
+  main.sheet dialog.panel-dialog[open] > article {
+    animation: none !important;
   }
 }

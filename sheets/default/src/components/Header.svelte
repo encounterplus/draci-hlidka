@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Character, CharacterSnapshot } from '../lib/character'
   import { label, t } from '../lib/labels'
+  import { dialogs } from '../lib/dialogs.svelte'
   import { addFromLibrary, copyKeys } from '../lib/library'
   import { calculatedSpeed, carriedWeight } from '../lib/rules'
   import Reference from '../lib/Reference.svelte'
@@ -20,10 +21,18 @@
   {#if portrait}<img class="portrait" alt={t('Character.Portrait')} src={portrait}>{/if}
 
   <div class="identity">
-    <label class="name">
-      <span class="caption">{t('Character.Name')}</span>
-      <input type="text" class="title" use:EP.field={{ store: character, path: 'name' }}>
-    </label>
+    <!-- the name, and in the top right corner a rest: sleep or rest by the hour (components/Rest) -->
+    <div class="name-row">
+      <label class="name">
+        <span class="caption">{t('Character.Name')}</span>
+        <input type="text" class="title" use:EP.field={{ store: character, path: 'name' }}>
+      </label>
+      <button class="outline rest-button" onclick={() => (dialogs.open = 'rest')}>
+        <!-- the icon: Lucide's tent (ISC) -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 21 14 3" /><path d="M20.5 21 10 3" /><path d="M15.5 21 12 15l-3.5 6" /><path d="M2 21h20" /></svg>
+        {t('Rest.Title')}
+      </button>
+    </div>
 
     <div class="choices">
       <div class="choice">

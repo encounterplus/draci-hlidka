@@ -32,17 +32,26 @@ follows the profession's key, `data.profession.key`, which the copy keeps from t
 | Profession | Resource box | List and its columns |
 | --- | --- | --- |
 | Válečník | Adrenalin (no maximum) | Bojové triky: adrenalin, použití |
-| Hraničář | Duševní síla, refilled by sleep | Kouzla: duševní síla, obtížnost |
-| Alchymista | Mana and Suroviny | Recepty: mana, suroviny, základ, obtížnost |
-| Kouzelník | Mana, meditation and draws (úroveň × 1k6 a day) | Kouzla: mana, obtížnost |
+| Hraničář | Duševní síla, full after sleep | Kouzla: duševní síla, obtížnost |
+| Alchymista | Mana, and Suroviny in a box of their own | Recepty: mana, suroviny, základ, obtížnost |
+| Kouzelník | Mana: meditation after sleep, and draws (úroveň × 1k6 a day) | Kouzla: mana, obtížnost |
 | Zloděj | Kostýmy | Triky: četnost, použití, ověření |
 | Klerik | Přízeň, three prayers a day (⅓ each) | Modlitby: přízeň, obtížnost |
 | none | Mana | Kouzla a schopnosti: cena, obtížnost |
 
 Every list has the player's Poznámka column.
 
+The header's Odpočinek button opens the rest panel (`components/Rest.svelte`): spánek (at least
+eight hours: 2 životy, −10 únavy) or odpočinek by the hour (−1 únava an hour, 1 život once a day),
+halved in medium or heavy armor, with a barbarian's Houževnatost (+2 životy). It lists what the rest
+changes, each with its value before and after, and the player unticks what didn't happen. After
+sleep, a ranger's duševní síla is full, a wizard meditates to full mana (not after sleeping in
+armor), a warrior's adrenalin is gone, and a new day brings back a cleric's prayers and a
+wizard's draws.
+
 - `src/lib/` — the store (`character.ts`), labels, the rules the sheet applies (`rules.ts`:
-  modifiers, combat numbers, skill totals, rolls, resource refills), library picking (`library.ts`).
+  modifiers, combat numbers, skill totals, rolls, resource refills, rests), library picking
+  (`library.ts`), the rest panel's frame (`Panel.svelte`, `dialogs.svelte.ts`).
 - `src/components/` — the header (name, basics, attributes, vitals) and the tabs.
 
 Inputs write model paths (`data.hp.current`); displays read the model, except the values

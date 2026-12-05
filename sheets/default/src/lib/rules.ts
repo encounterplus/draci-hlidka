@@ -229,14 +229,6 @@ export function layout(key: ProfessionKey | undefined): Layout {
 
 // REFILLS
 
-/** A pool filled to its maximum: a wizard's meditation, a ranger's sleep. */
-export function refill(data: CharacterData, pool: 'hp' | 'mana' | 'materials') {
-  const current = data[pool]
-  if (current?.maximum !== undefined) {
-    data[pool] = { ...current, current: current.maximum }
-  }
-}
-
 export type Prayer = 'morning' | 'afternoon' | 'evening'
 export const prayers: Prayer[] = ['morning', 'afternoon', 'evening']
 
@@ -264,4 +256,84 @@ export function drawMana(data: CharacterData, rolled: number) {
 export function newDay(data: CharacterData) {
   data.prayers = { morning: false, afternoon: false, evening: false }
   data.manaDraws = 0
+}
+
+// RESTS (Životy a léčení: Spánek, Odpočinek; the professions' refills)
+
+/** Spánek, at least eight hours, or odpočinek, by the hour. */
+export type RestKind = 'sleep' | 'rest'
+
+/**
+ * What a rest changes, each the sheet's rest panel lists with its value before and after:
+ * životy, únava, the profession's resource (a ranger's duševní síla after sleep, a wizard's mana
+ * by meditation after it, a warrior's adrenalin gone), and a new day's prayers or mana draws.
+ */
+export interface RestEffect {
+  key: 'hp' | 'fatigue' | 'mana' | 'adrenalin' | 'newDay'
+  from: number
+  to: number
+  /** Why it can't happen on this rest: a wizard can't meditate after sleeping in armor. */
+  blocked?: 'armor'
+}
+
+/** A barbarian's Houževnatost: 2 životy more on every healing. Content isn't translated, so its name is Czech. */
+export function tough(data: CharacterData) {
+  return /houževnatost/i.test(data.race?.ability?.name ?? '')
+}
+
+/**
+ * What a rest would do. Sleep heals 2 životy and takes 10 Bodů únavy; a rest takes 1 bod an hour
+ * and once a day heals 1 život. Sleeping or resting in medium or heavy armor halves it, rounded
+ * down, and rules out meditation. Only sleep brings back duševní síla and meditation, and a new day.
+ */
+export function restEffects(data: CharacterData, kind: RestKind, hours: number, armor: boolean): RestEffect[] {
+  const effects: RestEffect[] = []
+  const half = (value: number) => (armor ? Math.floor(value / 2) : value)
+  const key = data.profession?.key
+
+  const healing = half(kind === 'sleep' ? 2 : 1)
+  if (healing > 0 && data.hp?.maximum !== undefined) {
+    const from = data.hp.current ?? data.hp.maximum
+    effects.push({ key: 'hp', from, to: Math.max(from, Math.min(from + healing + (tough(data) ? 2 : 0), data.hp.maximum)) })
+  }
+
+  const fatigue = data.fatigue ?? 0
+  effects.push({ key: 'fatigue', from: fatigue, to: Math.max(0, fatigue - half(kind === 'sleep' ? 10 : Math.max(0, hours))) })
+
+  if (kind === 'sleep') {
+    const mana = data.mana?.current ?? 0
+    if ((key === 'ranger' || key === 'wizard') && data.mana?.maximum !== undefined) {
+      effects.push({ key: 'mana', from: mana, to: Math.max(mana, data.mana.maximum), blocked: key === 'wizard' && armor ? 'armor' : undefined })
+    } else if (key === 'warrior') {
+      effects.push({ key: 'adrenalin', from: mana, to: 0 })
+    }
+    if (key === 'wizard') {
+      effects.push({ key: 'newDay', from: data.manaDraws ?? 0, to: 0 })
+    } else if (key === 'cleric') {
+      effects.push({ key: 'newDay', from: prayers.filter((prayer) => data.prayers?.[prayer]).length, to: 0 })
+    }
+  }
+  return effects
+}
+
+/** Applies the chosen effects of a rest (restEffects). */
+export function rest(data: CharacterData, effects: RestEffect[]) {
+  for (const effect of effects) {
+    if (effect.blocked) continue
+    switch (effect.key) {
+      case 'hp':
+        data.hp = { ...data.hp, current: effect.to }
+        break
+      case 'fatigue':
+        data.fatigue = effect.to
+        break
+      case 'mana':
+      case 'adrenalin':
+        data.mana = { ...data.mana, current: effect.to }
+        break
+      case 'newDay':
+        newDay(data)
+        break
+    }
+  }
 }

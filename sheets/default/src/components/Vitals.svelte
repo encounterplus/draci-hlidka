@@ -3,7 +3,7 @@
   import { change, set } from '../lib/change'
   import { t, tf } from '../lib/labels'
   import { during } from '../lib/notice.svelte'
-  import { deathThreshold, drawMana, layout, newDay, pray, prayers, refill, startingHitPoints } from '../lib/rules'
+  import { deathThreshold, drawMana, layout, pray, prayers, startingHitPoints } from '../lib/rules'
   import PanelTitle, { type PanelIcon } from '../lib/PanelTitle.svelte'
   import Pips from '../lib/Pips.svelte'
 
@@ -14,8 +14,9 @@
   const sheet = $derived(layout(key))
   const resource = $derived(sheet.resource ? t(sheet.resource) : '')
 
-  /** The resource box's icon, by profession; mana without one. */
-  const resourceIcons: Record<string, PanelIcon> = { warrior: 'flame', ranger: 'zap', alchemist: 'flask', wizard: 'wand', thief: 'drama', cleric: 'sun' }
+  /** The resource box's icon, by profession; mana without one. An alchemist's mana has the deník's
+      lightning, its flask is the Suroviny box's. */
+  const resourceIcons: Record<string, PanelIcon> = { warrior: 'flame', ranger: 'zap', alchemist: 'zap', wizard: 'wand', thief: 'drama', cleric: 'sun' }
   const resourceIcon = $derived(resourceIcons[key ?? ''] ?? 'droplet')
 
   const hp = $derived(data.hp?.current ?? data.hp?.maximum ?? 0)
@@ -64,25 +65,25 @@
   </div>
 {/snippet}
 
+<!-- Životy, the profession's resource and, for an alchemist, Suroviny: a row under the attributes -->
 <div class="vitals">
-  <!-- ŽIVOTY: Max, Aktuální and the Hranice smrti; the maximum starts at 10 + ODO -->
+  <!-- ŽIVOTY: Max and Aktuální, the maximum starting at 10 + ODO; the Hranice smrti, −(10 + ODO),
+       is calculated, so it's only in the hint -->
   <section class="box hit-points" class:unconscious={state === 'unconscious'} class:dead={state === 'dead'}>
     <PanelTitle title={t('Common.HitPoints')} icon="cross" />
     <div class="row">
       {@render pool('hp', t('Common.HitPoints'), true, String(startingHitPoints(data)))}
-      <div class="death-threshold">
-        <span class="caption">{t('Character.DeathThreshold')}</span>
-        <span class="value">{threshold}</span>
-      </div>
     </div>
     <p class="hint">
       {#if state === 'dead'}<strong>{t('Character.Dead')}</strong>
-      {:else if state === 'unconscious'}<strong>{t('Character.Unconscious')}</strong>
-      {:else}{t('Character.UnconsciousHint')}{/if}
+      {:else}
+        {#if state === 'unconscious'}<strong>{t('Character.Unconscious')}</strong>{:else}{t('Character.UnconsciousHint')}{/if}
+        · <span class="threshold">{t('Character.DeathThresholdName')} <strong>{threshold}</strong></span>
+      {/if}
     </p>
   </section>
 
-  <!-- the profession's box: MANA, PŘÍZEŇ, DUŠEVNÍ SÍLA, ADRENALIN, MANA and SUROVINY, KOSTÝMY -->
+  <!-- the profession's box: MANA, PŘÍZEŇ, DUŠEVNÍ SÍLA, ADRENALIN, KOSTÝMY -->
   {#if key === 'thief'}
     <section class="box resource">
       <PanelTitle title={t('Thief.Costumes')} icon={resourceIcon} />
@@ -90,20 +91,10 @@
     </section>
   {:else}
     <section class="box resource">
-      <div class="box-header">
-        <PanelTitle title={resource} icon={resourceIcon} />
-        {#if key === 'cleric' || key === 'wizard'}
-          <button class="outline small" title={t('Character.NewDayHint')} onclick={() => change(character, newDay)}>{t('Character.NewDay')}</button>
-        {/if}
-      </div>
+      <!-- sleep, meditation and a new day are the rest panel's (components/Rest, the header's button) -->
+      <PanelTitle title={resource} icon={resourceIcon} />
       <div class="row">
         {@render pool('mana', resource, !sheet.uncapped)}
-        {#if key === 'alchemist'}
-          <div class="materials">
-            <span class="caption sub">{t('Resource.Materials')}</span>
-            {@render pool('materials', t('Resource.Materials'))}
-          </div>
-        {/if}
       </div>
 
       {#if key === 'cleric'}
@@ -118,21 +109,27 @@
           {/each}
         </div>
       {:else if key === 'wizard'}
-        <!-- full after sleep and a meditation; úroveň × a 1k6 draw a day -->
+        <!-- full after sleep and a meditation (the rest panel); úroveň × a 1k6 draw a day -->
         <div class="refills">
-          <button class="outline small" onclick={() => change(character, (draft) => refill(draft, 'mana'))}>{t('Wizard.Meditate')}</button>
           <button class="outline small" disabled={(data.manaDraws ?? 0) >= (data.level ?? 1)} onclick={draw}>{t('Wizard.Draw')} (1k6)</button>
           <Pips value={data.manaDraws} boxes={data.level ?? 1} label={t('Wizard.Draws')} onchange={(count) => change(character, (draft) => { draft.manaDraws = count })} />
         </div>
         <p class="hint">{t('Wizard.RefillHint')}</p>
       {:else if key === 'ranger'}
-        <div class="refills">
-          <button class="outline small" onclick={() => change(character, (draft) => refill(draft, 'mana'))}>{t('Ranger.Sleep')}</button>
-          <span class="hint">{t('Ranger.RefillHint')}</span>
-        </div>
+        <p class="hint">{t('Ranger.RefillHint')}</p>
       {:else if key === 'warrior'}
         <p class="hint">{t('Warrior.AdrenalinHint')}</p>
       {/if}
+    </section>
+  {/if}
+
+  <!-- an alchemist's SUROVINY, a box of its own as the deník prints it -->
+  {#if key === 'alchemist'}
+    <section class="box materials">
+      <PanelTitle title={t('Resource.Materials')} icon="flask" />
+      <div class="row">
+        {@render pool('materials', t('Resource.Materials'))}
+      </div>
     </section>
   {/if}
 </div>

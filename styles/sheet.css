@@ -188,30 +188,6 @@ main.sheet .tag {
   vertical-align: middle;
 }
 
-/* a shield: a value with its caption under it (oprava, ZO, Hranice smrti) */
-main.sheet .shield {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-width: 3.2rem;
-  padding: 0.25rem 0.4rem 0.2rem;
-  border: var(--box-border);
-  border-radius: var(--box-radius);
-  background: var(--field-bg);
-
-  .value {
-    font-size: 1.35rem;
-    font-weight: 700;
-    line-height: 1.1;
-  }
-}
-
-main.sheet .shield.big .value {
-  font-size: 1.8rem;
-}
-
-
 /******** 2. The header ********/
 
 .sheet-header {
@@ -1225,18 +1201,23 @@ main.sheet .box {
   }
 }
 
-/* ZBROJ A ŠTÍT: name, kvalita and buttons on a row each */
+/* ZBROJ A ŠTÍT: a row each, the deník's picture (images/armor-icon.webp, shield-icon.webp: gold
+   and ink, as the ZO shield), the name and the kvalita, both captioned, and the remove button. The
+   rows are a subgrid of one grid, so their columns line up whether a row has the button or not */
 .armor-rows {
   display: grid;
-  gap: 0.4rem;
+  grid-template-columns: 2.6rem minmax(0, 1fr) 4.5rem auto;
+  align-items: end;
+  gap: 0.5rem 0.6rem;
 }
 
 .armor-row {
   display: grid;
-  grid-template-columns: 4.5rem 1fr 4.5rem auto auto;
-  align-items: center;
-  gap: 0.5rem;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: end;
 
+  .name,
   .quality {
     display: flex;
     flex-direction: column;
@@ -1244,18 +1225,112 @@ main.sheet .box {
 
     input {
       width: 100%;
+      margin: 0;
+    }
+  }
+
+  /* a library copy's name, a link, as tall as the field it stands for (36.6px at the root's 18px),
+     so its caption lines up with the kvalita's */
+  .name strong {
+    display: flex;
+    align-items: center;
+    height: 2.04rem;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  /* beside the fields, centered on them */
+  .remove {
+    grid-column: 4;
+    align-self: end;
+    margin-bottom: 0.35rem;
+  }
+}
+
+main.sheet .armor-icon {
+  grid-column: 1;
+  align-self: center;
+  width: 100%;
+  aspect-ratio: 1;
+  background: center / contain no-repeat;
+
+  &.armor {
+    background-image: url("../images/armor-icon.webp");
+  }
+
+  &.shield {
+    background-image: url("../images/shield-icon.webp");
+  }
+}
+
+/* the rows and ZO on the deník's shield beside them, the hint under both; on a phone the shield
+   under the rows, the hint beside it */
+.armor-layout {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "rows rows"
+    "crest hint";
+  align-items: center;
+  gap: 0.6rem 1rem;
+
+  .armor-rows {
+    grid-area: rows;
+  }
+
+  /* under the rows, smaller: only as tall as the hint's line or two beside it needs */
+  .defense-crest {
+    grid-area: crest;
+    width: 3.4rem;
+  }
+
+  > .hint {
+    grid-area: hint;
+    margin: 0;
+  }
+
+  @media (min-width: 576px) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "rows crest"
+      "hint hint";
+
+    .defense-crest {
+      width: 4.8rem;
     }
   }
 }
 
-.defense-summary {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-top: 0.6rem;
+/* ZO on the deník's shield (images/defense-shield.webp: the deník's frame in the attribute
+   shields' gold metal and ink outline, the field parchment): the caption at the top of the field,
+   the value in its middle, placed in percentages of the image and sized with the shield's width */
+main.sheet .defense-crest {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 360 / 426;
+  background: url("../images/defense-shield.webp") center / contain no-repeat;
+  filter: drop-shadow(0 0.1rem 0.15rem rgb(0 0 0 / 0.25));
 
-  .hint {
+  .caption,
+  .value {
+    position: absolute;
+    display: grid;
+    place-items: center;
     margin: 0;
+    line-height: 1;
+  }
+
+  .caption {
+    inset: 14% 20% auto;
+    font-size: 15cqi;
+  }
+
+  .value {
+    inset: 30% 14% 22%;
+    font-size: 40cqi;
+    font-weight: 700;
+    color: var(--ink-color);
   }
 }
 
@@ -1511,14 +1586,6 @@ main.sheet .box {
 
     button.step {
       width: 1.5rem;
-    }
-  }
-
-  .armor-row {
-    grid-template-columns: 1fr 4.5rem;
-
-    > .caption {
-      grid-column: 1 / -1;
     }
   }
 

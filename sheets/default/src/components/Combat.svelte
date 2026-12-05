@@ -2,6 +2,7 @@
   import type { Character, CharacterSnapshot } from '../lib/character'
   import { set } from '../lib/change'
   import { t, tf } from '../lib/labels'
+  import { report } from '../lib/notice.svelte'
   import PanelTitle from '../lib/PanelTitle.svelte'
   import { addFromLibrary, copyKeys } from '../lib/library'
   import { attackNumber, attributeModifier, basicDefense, defenseNumber, fightRoll, isRanged, shieldDefense, signed } from '../lib/rules'
@@ -14,6 +15,25 @@
   const data = $derived(snapshot.model.data)
   const initiative = $derived(attributeModifier(data, 'dexterity'))
   const defense = $derived(basicDefense(data))
+
+  /** Picks an item from the library and puts it in the armor or the shield slot, by its category
+      (or, without one, by the kvalita it has); anything else is refused in the status line. */
+  async function addArmorOrShield() {
+    const entry = await EP.pick({ entity: 'Item' })
+    if (!entry) return
+    const { entries } = await EP.query({ entity: 'Item', ids: [entry.id], keys: ['data.category', 'data.armorQuality', 'data.shieldQuality'], limit: 1 })
+    // the keys asked for come nested under `data`, as stored: `data.category` is `data.category`
+    const item = (entries[0]?.data ?? {}) as { category?: string, armorQuality?: number, shieldQuality?: number }
+    const slot = item.category === 'shield' || item.category === 'armor' ? item.category
+      : item.shieldQuality !== undefined ? 'shield'
+      : item.armorQuality !== undefined ? 'armor'
+      : null
+    if (!slot) {
+      report(tf('Character.NotArmorOrShield', { name: entry.name }))
+      return
+    }
+    await character.embed(`data.${slot}`, entry, slot === 'armor' ? copyKeys.Armor : copyKeys.Shield).catch(() => {})
+  }
 
   /** Marks a weapon shot or thrown (Útočné číslo with OBR) or swung (with SIL). */
   function setRanged(id: string, properties: string[] = [], ranged: boolean) {
@@ -77,33 +97,46 @@
       <p class="hint">{t('Character.DamageHint')}</p>
     </section>
 
-    <!-- ZBROJ A ŠTÍT: one of each, with its kvalita; ZO = OBR + kvalita zbroje -->
+    <!-- ZBROJ A ŠTÍT: one of each, with its kvalita; ZO = OBR + kvalita zbroje. One Z knihovny
+         button for both, the picked item going where its category says -->
     <section class="panel">
-      <PanelTitle title={t('Character.ArmorAndShield')} icon="shield" />
-      <div class="armor-rows">
-        {#each [{ path: 'data.armor', entry: data.armor, quality: 'armorQuality', title: 'Character.Armor', keys: copyKeys.Armor }, { path: 'data.shield', entry: data.shield, quality: 'shieldQuality', title: 'Character.Shield', keys: copyKeys.Shield }] as row}
-          <div class="armor-row">
-            <span class="caption">{t(row.title)}</span>
-            {#if row.entry?.reference}
-              <strong class="name"><Reference entry={row.entry} /></strong>
-            {:else}
-              <input type="text" class="name" aria-label={t(row.title)} placeholder={t('Common.Name')} use:EP.field={{ store: character, path: `${row.path}.name` }}>
-            {/if}
-            <label class="quality">
-              <span class="caption">{t('Character.Quality')}</span>
-              <input type="number" aria-label={`${t(row.title)} – ${t('Character.Quality')}`} use:EP.field={{ store: character, path: `${row.path}.${row.quality}` }}>
-            </label>
-            <button class="outline small" onclick={() => addFromLibrary(character, row.path, 'Item', row.keys, false)}>{t('Common.FromLibrary')}</button>
-            {#if row.entry?.name || row.entry?.reference}
-              <RemoveButton name={row.entry?.name} onremove={() => character.remove(row.path)} />
-            {/if}
-          </div>
-        {/each}
+      <div class="panel-header">
+        <PanelTitle title={t('Character.ArmorAndShield')} icon="shield" />
+        <div class="actions">
+          <button class="outline" onclick={addArmorOrShield}>{t('Common.FromLibrary')}</button>
+        </div>
       </div>
-      <div class="defense-summary">
-        <div class="shield big">
-          <span class="value">{defense}</span>
+      <!-- the rows, and ZO on the deník's shield beside them (from 576px; under them on a phone,
+           with the hint) -->
+      <div class="armor-layout">
+        <!-- each row the deník's picture, the name and the kvalita, both captioned, and a remove
+             button; the rows share their columns, so the fields line up -->
+        <div class="armor-rows">
+          {#each [{ slot: 'armor', entry: data.armor, quality: 'armorQuality', title: 'Character.Armor' }, { slot: 'shield', entry: data.shield, quality: 'shieldQuality', title: 'Character.Shield' }] as row}
+            {@const path = `data.${row.slot}`}
+            <div class="armor-row">
+              <span class="armor-icon {row.slot}" aria-hidden="true"></span>
+              <div class="name">
+                <span class="caption">{t(row.title)}</span>
+                {#if row.entry?.reference}
+                  <strong><Reference entry={row.entry} /></strong>
+                {:else}
+                  <input type="text" aria-label={t(row.title)} placeholder={t('Common.Name')} use:EP.field={{ store: character, path: `${path}.name` }}>
+                {/if}
+              </div>
+              <label class="quality">
+                <span class="caption">{t('Character.Quality')}</span>
+                <input type="number" aria-label={`${t(row.title)} – ${t('Character.Quality')}`} use:EP.field={{ store: character, path: `${path}.${row.quality}` }}>
+              </label>
+              {#if row.entry?.name || row.entry?.reference}
+                <RemoveButton name={row.entry?.name} onremove={() => character.remove(path)} />
+              {/if}
+            </div>
+          {/each}
+        </div>
+        <div class="defense-crest" title={t('Monster.BasicDefense')}>
           <span class="caption">{t('Abr.BasicDefense')}</span>
+          <span class="value">{defense}</span>
         </div>
         <p class="hint">{t('Character.BasicDefenseHint')}</p>
       </div>

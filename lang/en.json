@@ -80,6 +80,7 @@
   "Character.NoSkills": "No skills.",
   "Character.NoSpells": "Nothing yet.",
   "Character.NoWeapons": "No weapons.",
+  "Character.NotArmorOrShield": "{name} is neither armor nor a shield",
   "Character.NotSaved": "Not saved: {reason}",
   "Character.Note": "Note",
   "Character.NothingCarried": "Nothing carried.",

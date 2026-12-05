@@ -23,7 +23,7 @@
     const reference = data.profession?.reference
     if (!reference) return
     const { entries } = await EP.query({ entity: 'Profession', where: { name: data.profession?.name ?? '' }, keys: ['data.equipment', 'data.money'], limit: 1 })
-    const items = (entries[0]?.data?.['data.equipment'] ?? []) as { name?: string, quantity?: number }[]
+    const items = (entries[0]?.data?.equipment ?? []) as { name?: string, quantity?: number }[]
     if (!items.length) return
     if (!(await EP.confirm(tf('Character.AddStartingEquipmentConfirm', { count: items.length }), { action: t('Common.Add') }))) return
     for (const item of items) {

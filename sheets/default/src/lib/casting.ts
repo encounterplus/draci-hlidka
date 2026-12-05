@@ -2,18 +2,21 @@ import type { Character, CharacterSnapshot } from './character'
 import { dialogs } from './dialogs.svelte'
 import { t, tf } from './labels'
 import { during, report } from './notice.svelte'
-import { attributeKey, cast, castCheck, castCosts, checkRoll, difficultyNumber, layout, poolCurrent, signed, type Pool, type Spell } from './rules'
+import { armorPenalty, attributeKey, cast, castCheck, castCosts, checkRoll, difficultyNumber, layout, poolCurrent, signed, type Pool, type Spell } from './rules'
 
 /** A pool's name: the profession's resource (Mana, Přízeň…) or Suroviny. */
 export function poolName(snapshot: CharacterSnapshot, pool: Pool) {
   return pool === 'materials' ? t('Resource.Materials') : t(layout(snapshot.model.data.profession?.key).resource ?? 'Common.Mana')
 }
 
-/** The check a cast rolls, as the panel names it: `Sesílání kouzel (INT) +5`. */
+/** The check a cast rolls, as the panel names it: `Sesílání kouzel (INT) +5`, with the armor's
+    penalty where it applies: `Sesílání kouzel (INT) +1 (zbroj −4)`. */
 export function checkLabel(snapshot: CharacterSnapshot) {
   const data = snapshot.model.data
   const check = layout(data.profession?.key).check
-  return check ? `${check.skill} (${t(attributeKey(check.attribute, true))}) ${signed(castCheck(data, check))}` : ''
+  if (!check) return ''
+  const penalty = check.armor ? armorPenalty(data) : 0
+  return `${check.skill} (${t(attributeKey(check.attribute, true))}) ${signed(castCheck(data, check))}${penalty ? ` (${tf('Spell.ArmorPenalty', { penalty })})` : ''}`
 }
 
 /**

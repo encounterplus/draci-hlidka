@@ -173,7 +173,7 @@ export interface Layout {
   cast?: string
   /** The profession skill a cast is checked with (Ověření: Sesílání kouzel (INT) vs. Obtížnost),
       by its name in the library; none for a warrior, whose tricks ride on an attack or a defense. */
-  check?: { skill: string, attribute: Attribute }
+  check?: CastCheck
   /** What an entry written by hand starts with: its type and the resources it costs, as content names them. */
   entry: { type: 'spell' | 'trick' | 'recipe', costs: string[] }
 }
@@ -210,7 +210,7 @@ export function layout(key: ProfessionKey | undefined): Layout {
     case 'wizard':
       return {
         list: 'SpellList.Wizard', tab: 'SpellTab.Spells', resource: 'Resource.Mana', cast: 'Spell.Cast',
-        check: { skill: 'Sesílání kouzel', attribute: 'intelligence' },
+        check: { skill: 'Sesílání kouzel', attribute: 'intelligence', armor: true },
         columns: [costColumn(t('Resource.Mana')), difficulty],
         entry: { type: 'spell', costs: ['Mana'] }
       }
@@ -288,14 +288,32 @@ export function cast(data: CharacterData, amounts: Partial<Record<Pool, number>>
   }
 }
 
+/** The profession skill a cast is checked with; `armor`: medium or heavy armor hinders it (a wizard's gestures). */
+export interface CastCheck {
+  skill: string
+  attribute: Attribute
+  armor?: boolean
+}
+
 /**
- * A cast's check: 1k10 + the attribute's oprava + the skill's stupeň, against the entry's Obtížnost.
- * The stupeň is the skill's on the character's list; a profession skill not listed there is the
- * profession's, at the 3rd stupeň the rules give it.
+ * What the character's armor takes from a check it hinders: its kvalita, in medium or heavy armor
+ * (Kouzelník: "dostává k Sesílání kouzel postih odpovídající kvalitě dané zbroje"); nothing in light
+ * armor, or armor whose weight class isn't known (one written by hand, or copied before the copy
+ * kept it).
  */
-export function castCheck(data: CharacterData, check: { skill: string, attribute: Attribute }) {
+export function armorPenalty(data: CharacterData) {
+  const heavy = ['medium', 'heavy', 'very_heavy'].includes(data.armor?.weightClass ?? '')
+  return heavy ? Math.max(data.armor?.armorQuality ?? 0, 0) : 0
+}
+
+/**
+ * A cast's check: 1k10 + the attribute's oprava + the skill's stupeň, against the entry's Obtížnost,
+ * less the armor's penalty where it hinders the skill. The stupeň is the skill's on the character's
+ * list; a profession skill not listed there is the profession's, at the 3rd stupeň the rules give it.
+ */
+export function castCheck(data: CharacterData, check: CastCheck) {
   const listed = data.skills?.find((skill) => skill.name?.trim().toLowerCase() === check.skill.toLowerCase())
-  return attributeModifier(data, check.attribute) + (listed?.value ?? 3)
+  return attributeModifier(data, check.attribute) + (listed?.value ?? 3) - (check.armor ? armorPenalty(data) : 0)
 }
 
 /** An Obtížnost as a number, when it's one ("6"); "X" and the like are the PJ's. */

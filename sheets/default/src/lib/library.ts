@@ -26,7 +26,7 @@ export const copyKeys = {
   Race: ['size', 'speed', 'ability'],
   Profession: ['key', 'parent', 'abilities'],
   Weapon: ['properties', 'attack', 'damage', 'defense', 'damageTypes', 'weight'],
-  Armor: ['armorQuality', 'weight'],
+  Armor: ['armorQuality', 'weightClass', 'weight'],
   Shield: ['shieldQuality', 'weight'],
   Skill: ['attributes', 'knowledge'],
   Spell: ['type', 'profession', 'level', 'costs', 'base', 'difficulty', 'frequency', 'usage', 'check'],

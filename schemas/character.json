@@ -85,6 +85,8 @@
       "ref": "Item",
       "properties": {
         "armorQuality": "integer",
+        // light, medium or heavy: a wizard's medium or heavy armor costs Sesílání kouzel its kvalita
+        "weightClass": "WeightClass",
         "weight": { "type": "number", "min": 0 }
       }
     },

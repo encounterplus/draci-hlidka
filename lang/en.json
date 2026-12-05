@@ -365,6 +365,7 @@
   "Speed.Water": "Swimming",
   "Spell.AdditionalCost": "Extra",
   "Spell.AdditionalDifficulty": "Extra difficulty",
+  "Spell.ArmorPenalty": "armor −{penalty}",
   "Spell.Base": "Base",
   "Spell.Brew": "Brew",
   "Spell.Cast": "Cast",

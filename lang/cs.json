@@ -365,6 +365,7 @@
   "Speed.Water": "Plavání",
   "Spell.AdditionalCost": "Navíc",
   "Spell.AdditionalDifficulty": "Obtížnost navíc",
+  "Spell.ArmorPenalty": "zbroj −{penalty}",
   "Spell.Base": "Základ",
   "Spell.Brew": "Vyrobit",
   "Spell.Cast": "Seslat",

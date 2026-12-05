@@ -95,6 +95,15 @@
       <PanelTitle title={resource} icon={resourceIcon} />
       <div class="row">
         {@render pool('mana', resource, !sheet.uncapped)}
+        {#if key === 'wizard'}
+          <!-- beside the pool: úroveň × a 1k6 draw a day, the button over its checkboxes; full
+               after sleep and a meditation (the rest panel). Where it wraps under the pool, the
+               checkboxes go beside the button, which on a phone leaves out its dice (sheet.css) -->
+          <div class="refills">
+            <button class="outline small" disabled={(data.manaDraws ?? 0) >= (data.level ?? 1)} title={`${t('Wizard.Draw')} (1k6)`} onclick={draw}>{t('Wizard.Draw')} <span class="dice">(1k6)</span></button>
+            <Pips value={data.manaDraws} boxes={data.level ?? 1} label={t('Wizard.Draws')} onchange={(count) => change(character, (draft) => { draft.manaDraws = count })} />
+          </div>
+        {/if}
       </div>
 
       {#if key === 'cleric'}
@@ -109,11 +118,6 @@
           {/each}
         </div>
       {:else if key === 'wizard'}
-        <!-- full after sleep and a meditation (the rest panel); úroveň × a 1k6 draw a day -->
-        <div class="refills">
-          <button class="outline small" disabled={(data.manaDraws ?? 0) >= (data.level ?? 1)} onclick={draw}>{t('Wizard.Draw')} (1k6)</button>
-          <Pips value={data.manaDraws} boxes={data.level ?? 1} label={t('Wizard.Draws')} onchange={(count) => change(character, (draft) => { draft.manaDraws = count })} />
-        </div>
         <p class="hint">{t('Wizard.RefillHint')}</p>
       {:else if key === 'ranger'}
         <p class="hint">{t('Ranger.RefillHint')}</p>

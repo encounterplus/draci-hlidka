@@ -822,8 +822,7 @@ main.sheet .hit-points.dead {
   color: var(--red-color);
 }
 
-.prayers,
-.refills {
+.prayers {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -843,8 +842,49 @@ main.sheet .hit-points.dead {
   }
 }
 
-.refills .hint {
-  flex-basis: auto;
+/* a wizard's draws, in the pool's row: the button over its checkboxes, one column */
+.refills {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+
+  button {
+    margin: 0;
+  }
+}
+
+/* where the row is too narrow for the pool and the draws side by side (a phone and 576px to
+   767px), the draws wrap under the pool: there the checkboxes go beside the button. The width is
+   the pool, the row's gap and the column's in Czech (about 312px); in English, whose button is
+   wider, a slightly wider row still wraps them in a column */
+.vitals .resource .row {
+  container: resource-row / inline-size;
+}
+
+@container resource-row (max-width: 17.4rem) {
+  /* the button on one line, on a phone without its dice (in its tooltip and the hint), so three
+     checkboxes fit beside it; at a high level, or under 375px, the ones that don't fit wrap */
+  .refills {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+
+    button {
+      white-space: nowrap;
+    }
+
+    @media (max-width: 575px) {
+      .dice {
+        display: none;
+      }
+    }
+
+    .pips {
+      flex-wrap: wrap;
+    }
+  }
 }
 
 .pips {
@@ -1032,18 +1072,34 @@ main.sheet .table-responsive {
   overflow-x: auto;
 }
 
+/* clean tables: the column labels in the captions' style on the paper, no header band and no
+   rules; every other row a darker shade */
 main.sheet table {
   margin-bottom: 0;
 
   td, th {
-    padding: 0.2rem 0.3rem;
+    padding: 0.25rem 0.3rem;
     vertical-align: middle;
   }
 
   th {
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     text-transform: uppercase;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.04em;
+  }
+
+  /* as specific as default.css's header band, which this replaces */
+  thead :is(td, th) {
+    padding-block: 0.5rem 0.1rem;
+    background: none;
+    color: var(--primary-color);
+  }
+
+  /* every other row a darker shade of the paper, fading in at its top and bottom edges */
+  tbody tr:nth-child(odd) {
+    --row-shade: color-mix(in srgb, var(--primary-color) 14%, transparent);
+    --row-fade: 0.35rem;
+    background: linear-gradient(transparent, var(--row-shade) var(--row-fade), var(--row-shade) calc(100% - var(--row-fade)), transparent);
   }
 
   td input:not([type=checkbox]),
@@ -1066,7 +1122,6 @@ main.sheet table {
   td.total {
     font-weight: 700;
     font-size: 1.05rem;
-    background: color-mix(in srgb, var(--primary-color) 14%, transparent);
   }
 
   .note {

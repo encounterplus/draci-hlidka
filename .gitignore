@@ -1,6 +1,9 @@
 # Local app cache: written by Encounter+ when it loads the system
 cache/
 
+# Portraits and tokens the app saves for characters while testing
+characters/
+
 # The publisher's rulebooks converted to Markdown (© Black Tower): a local development reference,
 # never committed or released
 rules/

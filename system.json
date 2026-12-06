@@ -6,6 +6,7 @@
   "name" : "Dračí Hlídka",
   "shortDescr" : "Česká hra na hrdiny od Black Tower.",
   "shortName" : "Dračí Hlídka",
+  "repository" : "https://github.com/encounterplus/draci-hlidka",
   "version" : "0.1.0",
   "website" : "https://www.dracihlidka.cz"
 }

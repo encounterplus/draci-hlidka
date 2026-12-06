@@ -4,6 +4,7 @@
   "type": "system",
   "version": "0.1.0",
   "description": "Česká hra na hrdiny od Black Tower.",
+  "download": "https://github.com/encounterplus/draci-hlidka/releases/download/0.1.0/draci-hlidka.system",
   "compatibility": {
     "minimum": "5.2.0"
   }

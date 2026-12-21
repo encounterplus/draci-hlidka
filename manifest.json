@@ -3,7 +3,7 @@
   "name": "Dračí Hlídka",
   "type": "system",
   "version": "0.9.1",
-  "description": "Česká hra na hrdiny od Black Tower.",
+  "description": "Czech fantasy roleplaying game by Black Tower.",
   "download": "https://github.com/encounterplus/draci-hlidka/releases/download/0.9.1/draci-hlidka.system",
   "compatibility": {
     "minimum": "5.2.0"
@@ -13,7 +13,7 @@
       "id": "draci-hlidka-lite",
       "type": "module",
       "manifest": "https://github.com/encounterplus/draci-hlidka-lite/releases/latest/download/manifest.json",
-      "reason": "Ukázková pravidla zdarma: rasy, povolání, dovednosti, kouzla, výbava, nestvůry a dobrodružství Kalmarova kletba."
+      "reason": "Free lite rules in Czech: races, professions, skills, spells, equipment, monsters and the sample adventure Kalmarova kletba."
     }
   ]
 }

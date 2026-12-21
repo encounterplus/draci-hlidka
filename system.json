@@ -1,10 +1,10 @@
 {
   "author" : "Black Tower",
   "banner" : "dh-banner.png",
-  "descr" : "Dračí Hlídka je česká hra na hrdiny. Vytvoř si postavu jedné ze sedmi ras a šesti povolání a vydej se s družinou do divočiny, podzemních kobek a ruin zapomenutých měst. Hází se k10 na ověření a k6 v boji; životy, mana a zvláštní schopnosti povolání rozhodují, kdo se z dobrodružství vrátí.",
+  "descr" : "Dračí Hlídka (\"Dragon Watch\") is a Czech fantasy roleplaying game. Create a character and set out with your party into the wilderness, underground dungeons and the ruins of forgotten cities. The system includes an interactive character sheet and support for monsters, NPCs, companions, races, professions, skills, spells and equipment. The interface is available in Czech and English. The system is in public testing.\n\nDračí Hlídka je česká hra na hrdiny. Vytvoř si postavu a vydej se s družinou do divočiny, podzemních kobek a ruin zapomenutých měst. Systém obsahuje interaktivní osobní deník a podporu pro nestvůry, cizí postavy, přítelíčky, rasy, povolání, dovednosti, kouzla a výbavu. Systém je ve veřejném testování. Češtinu zapneš v nastavení systému.",
   "id" : "draci-hlidka",
   "name" : "Dračí Hlídka",
-  "shortDescr" : "Česká hra na hrdiny od Black Tower.",
+  "shortDescr" : "Czech fantasy roleplaying game by Black Tower.",
   "shortName" : "Dračí Hlídka",
   "repository" : "https://github.com/encounterplus/draci-hlidka",
   "version" : "0.9.1",
